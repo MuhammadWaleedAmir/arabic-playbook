@@ -113,6 +113,13 @@ for s in speeches:
 for sid, ts in extras_used.items():
     warn(f"{sid} uses extra words (not in lessons, added at Waleed's request): {sorted(ts)}")
 
+# 5. the service worker cache list and version must match the files
+import subprocess
+sw = subprocess.run([sys.executable, str(Path(__file__).with_name("sw_version.py")), "--check"],
+                    capture_output=True, text=True)
+if sw.returncode:
+    err(sw.stdout.strip() or "sw.js check failed")
+
 for m in warns:
     print("warn ", m)
 for m in errors:

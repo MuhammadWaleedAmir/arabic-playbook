@@ -1,0 +1,15 @@
+{
+  "name": "Arabic Playbook",
+  "short_name": "Arabic",
+  "description": "Arabic vocabulary, practice dialogues and speeches for Al-Arabiyya Bayna Yadayka. Works offline.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fdfaf3",
+  "theme_color": "#1f6f5c",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

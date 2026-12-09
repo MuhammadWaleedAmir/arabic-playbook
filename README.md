@@ -1,6 +1,6 @@
 # Arabic Playbook
 
-An offline-first Arabic study app (for the textbook Al-Arabiyya Bayna Yadayka). Plain HTML, CSS and JavaScript, no build step, hosted on GitHub Pages. Stages 1 (data) and 2 (app shell) are done.
+An offline-first Arabic study app (for the textbook Al-Arabiyya Bayna Yadayka). Plain HTML, CSS and JavaScript, no build step, hosted on GitHub Pages. Stages 1 to 3 (data, app shell, offline) are done.
 
 ## Data (`data/`)
 - `words.json`: the one word bank. One entry per form and meaning.
@@ -12,7 +12,8 @@ An offline-first Arabic study app (for the textbook Al-Arabiyya Bayna Yadayka). 
 ```
 python3 tools/extract.py    # rebuild data from source/arabic-vocab-practice.html
 python3 tools/enrich.py     # add unit, lemma, type, Urdu
-python3 tools/validate.py   # run before every commit
+python3 tools/sw_version.py # after ANY change to an app file: new offline cache version
+python3 tools/validate.py   # run before every commit (also checks sw.js is up to date)
 ```
 - `tools/urdu.json`: Urdu by word id (not reviewed by a native speaker).
 - `tools/overrides.json`: hand fixes per word id (for example `"extra": true`).
@@ -28,4 +29,4 @@ Put a JSON file in `inbox/`, then ask Claude to add it. It reuses word IDs, adds
 GitHub Pages from the repo root. All paths are relative. (Not set up yet.)
 
 ## Tests
-`python3 tests/ui_test.py` (Playwright for Python). Screenshots go to `test-results/`.
+`python3 tests/ui_test.py` and `python3 tests/offline_test.py` (Playwright for Python). Screenshots go to `test-results/`.

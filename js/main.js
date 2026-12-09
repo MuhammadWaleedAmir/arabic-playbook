@@ -80,4 +80,9 @@ async function start() {
   }
 }
 
+// ---- offline: the service worker caches the app on the first visit ----
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch((err) => console.warn("Service worker failed:", err));
+}
+
 start();

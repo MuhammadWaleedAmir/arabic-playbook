@@ -1,0 +1,62 @@
+// Service worker: caches the whole app on the first visit so it works with no internet.
+// The VERSION and ASSETS lines are written by tools/sw_version.py. Do not edit them by hand.
+// Run `python3 tools/sw_version.py` after any change to an app file.
+/* BEGIN GENERATED */
+const VERSION = "405eb5a7b0";
+const ASSETS = [
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./css/app.css",
+  "./js/data.js",
+  "./js/dom.js",
+  "./js/main.js",
+  "./js/views.js",
+  "./data/dialogues.json",
+  "./data/speeches.json",
+  "./data/units.json",
+  "./data/vocab_groups.json",
+  "./data/words.json",
+  "./fonts/Amiri-Bold.ttf",
+  "./fonts/Amiri-Regular.ttf",
+  "./fonts/Inter-Variable.ttf",
+  "./fonts/NotoNastaliqUrdu-Variable.ttf",
+  "./icons/apple-touch-icon.png",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "./icons/icon-maskable-512.png"
+];
+/* END GENERATED */
+
+const CACHE = `arabic-playbook-${VERSION}`;
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
+});
+
+// Remove caches of older versions
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith("arabic-playbook-") && k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim()));
+});
+
+// Cache first. If a file is not cached yet, fetch it and keep it. Pages fall back to index.html.
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
+  event.respondWith((async () => {
+    const cached = await caches.match(req, { ignoreSearch: true });
+    if (cached) return cached;
+    try {
+      const res = await fetch(req);
+      if (res.ok) (await caches.open(CACHE)).put(req, res.clone());
+      return res;
+    } catch (err) {
+      if (req.mode === "navigate") return (await caches.match("./index.html")) || Response.error();
+      return Response.error();
+    }
+  })());
+});
