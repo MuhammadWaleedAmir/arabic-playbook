@@ -2,7 +2,7 @@
 // The VERSION and ASSETS lines are written by tools/sw_version.py. Do not edit them by hand.
 // Run `python3 tools/sw_version.py` after any change to an app file.
 /* BEGIN GENERATED */
-const VERSION = "16b357744a";
+const VERSION = "5c92ad8f7f";
 const ASSETS = [
   "./",
   "./index.html",
@@ -44,7 +44,11 @@ const CACHE = `arabic-playbook-${VERSION}`;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
+    caches.open(CACHE).then((cache) => Promise.all(ASSETS.map(async (url) => {
+      const res = await fetch(url, { cache: "reload" });   // skip the browser's HTTP cache so a new version never stores old files
+      if (!res.ok) throw new Error(`${url}: ${res.status}`);
+      await cache.put(url, res);
+    }))).then(() => self.skipWaiting()));
 });
 
 // Remove caches of older versions

@@ -4,7 +4,7 @@ import { renderVocab, renderPractice, renderSpeeches, renderGrammar } from "./vi
 import { renderHome } from "./home.js";
 import { renderDictionary, setupWordCard } from "./dict.js";
 import { buildIndex, setupNav } from "./nav.js";
-import { renderProfile, renderMySpeech } from "./profile.js";
+import { renderProfile, renderMySpeech, setupProfileCard } from "./profile.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -18,7 +18,7 @@ function showArea(area) {
   if (area === current) return;
   if (current) scroll[current] = window.scrollY;
   $$(".panel").forEach((p) => { p.hidden = p.id !== area; });
-  $$(".areas [data-area], .bottombar [data-area]").forEach((b) => b.setAttribute("aria-current", b.dataset.area === area ? "page" : "false"));
+  $$(".areas [data-area], .pcard[data-area], .bottombar [data-area]").forEach((b) => b.setAttribute("aria-current", b.dataset.area === area ? "page" : "false"));
   current = area;
   window.scrollTo({ top: scroll[area] || 0, behavior: "instant" });
   measureToolbar();
@@ -98,6 +98,7 @@ async function start() {
     renderGrammar($("#grammar"), data);
     renderDictionary($("#dictionary"), data);
     renderProfile($("#profile"), data);
+    setupProfileCard();
     renderMySpeech($("#my-speech"), data);
     setupWordCard(data);
     setupToolbars();

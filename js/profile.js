@@ -337,7 +337,7 @@ export function renderMySpeech(slot, data) {
         h("span", { class: "tile t4", "aria-hidden": "true" }, icon(ICON.profile)),
         h("div", { class: "me-cta-text" },
           h("p", { class: "sec-title" }, "Make your own speech"),
-          h("p", { class: "card-sub" }, "Answer a few questions in My profile. The app writes a speech about your day, with words from the lessons only.")),
+          h("p", { class: "card-sub" }, "Set up your speech in My profile. The app writes a speech about your day, with words from the lessons only.")),
         h("button", { type: "button", class: "pill", "data-area": "profile" }, "Go to My profile")));
       return;
     }
@@ -357,3 +357,19 @@ export function renderMySpeech(slot, data) {
   draw();
 }
 
+
+// the profile card at the top of the sidebar: initial, name and how far you are
+export function setupProfileCard() {
+  const card = $(".pcard");
+  if (!card) return;
+  const paint = () => {
+    const p = loadProfile();
+    const name = (p.name_en || "").trim();
+    const n = answeredSteps(p);
+    $(".pcard-avatar", card).textContent = name ? [...name][0].toUpperCase() : "?";
+    $(".pcard-name", card).textContent = name || "Your profile";
+    $(".pcard-sub", card).textContent = n ? `${n} of 4 steps done` : "Set up your speech";
+  };
+  paint();
+  document.addEventListener("profile", paint);
+}

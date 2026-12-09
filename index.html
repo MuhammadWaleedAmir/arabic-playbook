@@ -36,6 +36,12 @@
       </button>
     </div>
 
+    <button type="button" class="pcard" data-area="profile" aria-label="My profile">
+      <span class="pcard-avatar" aria-hidden="true">?</span>
+      <span class="pcard-text"><span class="pcard-name">Your profile</span><span class="pcard-sub">Set up your speech</span></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+
     <div class="search">
       <label for="search" class="sr-only">Search topics</label>
       <input id="search" type="search" placeholder="Search topics" autocomplete="off" enterkeyhint="go">
@@ -76,20 +82,12 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM4 21V5M9 8h6"/></svg>
         <span>Dictionary</span><span class="count" data-count="dictionary"></span>
       </button>
-      <button type="button" data-area="profile">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
-        <span>My profile</span>
-      </button>
     </nav>
     <!-- phone drawer only: areas that are not in the bottom bar -->
     <nav class="areas phone-only" aria-label="More areas">
       <button type="button" data-area="dictionary">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM4 21V5M9 8h6"/></svg>
         <span>Dictionary</span><span class="count" data-count="dictionary"></span>
-      </button>
-      <button type="button" data-area="profile">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
-        <span>My profile</span>
       </button>
     </nav>
 
