@@ -55,7 +55,7 @@
     --line: #27272e; --line-strong: #383842; --accent: #7cc4ff; --accent-2: #6fe0a6; --accent-ink: #07131f;
     --accent-soft: #1a2535; --gold: #f3b56b; --you: #18212d; --you-line: #263446; --ok: #6be39a; --bad: #ff8a7a;
     --pill-bg: #ededf0; --pill-ink: #111114; --seg-on: #ececef; --seg-on-ink: #111114; --seg-on-tb: #ececef; --glass: rgba(5, 5, 6, .74);
-    --grad: linear-gradient(90deg, #f27c8e, #b79be2 24%, #68b6f6 48%, #4fd6c8 72%, #5ee28a);
+    --grad: linear-gradient(90deg, #f27c8e, #b79be2 36%, #68b6f6 56%, #4fd6c8 72%, #5ee28a);
     --dot-on: #5cb9f6; --dot-off: #33333b; --ring: #b8a6f5; --ring-track: #2e2b3d;
     --shadow-card: none; --shadow-lift: 0 18px 40px -18px rgba(0, 0, 0, .9); --shadow-pill: none;
     --t1-bg: #2f2745; --t1: #c4a8ff; --t2-bg: #1f2f44; --t2: #82c2ff; --t3-bg: #43282a; --t3: #ff9583;
@@ -67,7 +67,7 @@
   --line: #27272e; --line-strong: #383842; --accent: #7cc4ff; --accent-2: #6fe0a6; --accent-ink: #07131f;
   --accent-soft: #1a2535; --gold: #f3b56b; --you: #18212d; --you-line: #263446; --ok: #6be39a; --bad: #ff8a7a;
   --pill-bg: #ededf0; --pill-ink: #111114; --seg-on: #ececef; --seg-on-ink: #111114; --seg-on-tb: #ececef; --glass: rgba(5, 5, 6, .74);
-  --grad: linear-gradient(90deg, #f27c8e, #b79be2 24%, #68b6f6 48%, #4fd6c8 72%, #5ee28a);
+  --grad: linear-gradient(90deg, #f27c8e, #b79be2 36%, #68b6f6 56%, #4fd6c8 72%, #5ee28a);
   --dot-on: #5cb9f6; --dot-off: #33333b; --ring: #b8a6f5; --ring-track: #2e2b3d;
   --shadow-card: none; --shadow-lift: 0 18px 40px -18px rgba(0, 0, 0, .9); --shadow-pill: none;
   --t1-bg: #2f2745; --t1: #c4a8ff; --t2-bg: #1f2f44; --t2: #82c2ff; --t3-bg: #43282a; --t3: #ff9583;

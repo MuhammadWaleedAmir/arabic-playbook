@@ -23,19 +23,91 @@
 .delta { color: var(--muted); font-size: var(--fs-sm); }
 .delta strong, .stat-delta strong { color: var(--accent); font-weight: 600; margin-right: 4px; }
 
-/* course bar: gradient fill with a glow, a thumb, then the empty track */
-.meter { position: relative; display: flex; gap: 12px; height: 52px; margin: var(--s2) 0 var(--s4); font-size: var(--fs-sm); font-weight: 500; font-variant-numeric: tabular-nums; }
+/* course bar: the fill shows --grad from its start up to the colour at min(1, percent / 65), stretched over the fill,
+   so a high percent ends in green and a low one stays pink or red. A haze of the same colours under it.
+   The fill and the empty track meet under a white (dark) or black (light) handle. Near the top and the bottom each
+   end rounds off and then flows back into the handle with an S curve, so the bar is pinched at the handle like a bow tie.
+   The two ends are cut with small SVG masks (a 30 x 100 box, 100 = bar height), so every size follows the bar height (--h). */
+.meter {
+  --h: 60px; --r-out: calc(var(--h) * .2); --capw: calc(var(--h) * .3); --mark-w: max(4px, calc(var(--h) * .075));
+  --fillw: clamp(calc(var(--capw) + 40px), calc(100% * var(--pct, 0) / 100), calc(100% - var(--capw) - 56px));
+  --end: calc(min(100, var(--pct, 0) * 100 / 65) * 1%);     /* where the fill's end colour sits on --grad */
+  --cap-fill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0A21 21 0 0 1 21 21C21 24.6 22.4 27 25.2 27H30V73H25.2C22.4 73 21 75.4 21 79A21 21 0 0 1 0 100Z' fill='%23000'/%3E%3C/svg%3E");
+  --cap-track: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0A21 21 0 0 1 21 21C21 24.6 22.4 27 25.2 27H30V73H25.2C22.4 73 21 75.4 21 79A21 21 0 0 1 0 100Z' fill='%23000' transform='matrix%28-1 0 0 1 30 0%29'/%3E%3C/svg%3E");
+  /* light theme tokens (dark ones below) */
+  --soften: rgba(255, 255, 255, .16); --sheen: rgba(255, 255, 255, .22); --fill-ink: #121214; --fill-edge: transparent; --fill-line: none;
+  --track: var(--surface-2); --track-edge: transparent; --track-line: none; --track-top: transparent; --spill: .5; --glow: .6; --mark: #111216;
+  position: relative; isolation: isolate; display: flex; height: var(--h); margin: var(--s2) 0 var(--s4);
+  font-size: var(--fs-sm); font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1;
+}
+.meter-fill, .meter-rest {
+  position: relative; display: flex; align-items: flex-end; padding-bottom: 10px;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+}
 .meter-fill {
-  position: relative; display: flex; align-items: flex-end; padding: 0 0 8px 12px; border-radius: 14px; color: #121214;
-  width: max(48px, calc(var(--pct, 0) * 1% - 6px)); background: var(--grad); background-size: calc(100% * 100 / max(var(--pct, 1), 8)) 100%;
+  flex: 0 0 auto; width: var(--fillw); padding-left: 12px; color: var(--fill-ink);
+  border-radius: var(--r-out) 0 0 var(--r-out);
+  background:
+    var(--fill-line) right top / var(--capw) 100% no-repeat,                    /* edge line along the S curve (dark) */
+    radial-gradient(55% 90% at 100% 50%, var(--sheen), transparent 70%),     /* soft sheen near the end */
+    linear-gradient(var(--soften), var(--soften)),
+    var(--grad) 0 0 / calc(100% * 65 / clamp(4, var(--pct, 0), 65)) 100%;
+  box-shadow: inset 0 0 0 1px var(--fill-edge);
+  -webkit-mask-image: var(--cap-fill), linear-gradient(#000, #000); mask-image: var(--cap-fill), linear-gradient(#000, #000);
+  -webkit-mask-size: var(--capw) 100%, calc(100% - var(--capw) + 1px) 100%; mask-size: var(--capw) 100%, calc(100% - var(--capw) + 1px) 100%;
+  -webkit-mask-position: right top, left top; mask-position: right top, left top;
   transition: width .5s ease;
 }
-/* soft glow under the fill */
-.meter-fill::before { content: ""; position: absolute; z-index: -1; left: 8%; right: 8%; top: 45%; height: 70%; background: inherit; filter: blur(18px); opacity: .55; border-radius: inherit; }
-/* thumb between fill and track */
-.meter-fill::after { content: ""; position: absolute; right: -8px; top: 6px; bottom: 6px; width: 3px; border-radius: 3px; background: var(--ink); }
-.meter-rest { flex: 1; display: flex; align-items: flex-end; justify-content: flex-end; padding: 0 12px 8px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line-strong); }
-.meter { isolation: isolate; }   /* keeps the glow above the card background */
+.meter-rest {
+  flex: 1 1 auto; min-width: 0; justify-content: flex-end; padding-right: 12px; color: var(--ink); overflow: hidden;
+  border-radius: 0 var(--r-out) var(--r-out) 0;
+  background: var(--track-line) left top / var(--capw) 100% no-repeat, var(--track);
+  box-shadow: inset 0 0 0 1px var(--track-edge), inset 0 2px 0 -1px var(--track-top);
+  -webkit-mask-image: var(--cap-track), linear-gradient(#000, #000); mask-image: var(--cap-track), linear-gradient(#000, #000);
+  -webkit-mask-size: var(--capw) 100%, calc(100% - var(--capw) + 1px) 100%; mask-size: var(--capw) 100%, calc(100% - var(--capw) + 1px) 100%;
+  -webkit-mask-position: left top, right top; mask-position: left top, right top;
+}
+/* haze of the same colours under the fill (on the bar, so the fill's mask does not cut it) */
+.meter::before {
+  content: ""; position: absolute; z-index: -1; left: 1%; width: calc(var(--fillw) - 2%); top: 40%; height: 85%;
+  background: var(--grad); background-size: calc(100% * 65 / clamp(4, var(--pct, 0), 65)) 100%;
+  border-radius: var(--r-out); filter: blur(18px); opacity: var(--glow); transition: width .5s ease;
+}
+/* the handle: a pill on the seam, about 78% of the bar height */
+.meter::after {
+  content: ""; position: absolute; z-index: 2; top: 11%; bottom: 11%; width: var(--mark-w); left: calc(var(--fillw) - var(--mark-w) / 2);
+  border-radius: 99px; background: var(--mark); transition: left .5s ease;
+}
+/* the fill's end colour spills into the left of the track and fades out */
+.meter-rest::before {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 42%; z-index: 0; pointer-events: none;
+  background: var(--grad); background-size: 100000% 100%; background-position: var(--end) 0;
+  --fade: linear-gradient(90deg, #000, rgba(0, 0, 0, .55) 30%, rgba(0, 0, 0, .18) 62%, transparent);
+  -webkit-mask-image: var(--fade); mask-image: var(--fade);
+  opacity: var(--spill);
+}
+.meter-rest > *, .meter-fill > * { position: relative; z-index: 1; }
+@media (max-width: 559px) { .meter { --h: 52px; } }
+/* dark: lighter dark glass track with a clear light edge, white handle; both edges follow the S curve into the handle */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .meter {
+    --soften: transparent; --sheen: rgba(255, 255, 255, .14); --fill-ink: #fff; --fill-edge: rgba(255, 255, 255, .3);
+    --fill-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0A21 21 0 0 1 21 21C21 24.6 22.4 27 25.2 27M25.2 73C22.4 73 21 75.4 21 79A21 21 0 0 1 0 100' fill='none' stroke='rgba%28255%2C255%2C255%2C.3%29' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+    --track: linear-gradient(90deg, #2b2c30, #1c1c20); --track-edge: rgba(255, 255, 255, .28); --track-top: rgba(255, 255, 255, .06);
+    --track-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0A21 21 0 0 1 21 21C21 24.6 22.4 27 25.2 27M25.2 73C22.4 73 21 75.4 21 79A21 21 0 0 1 0 100' fill='none' stroke='rgba%28255%2C255%2C255%2C.28%29' stroke-width='2' vector-effect='non-scaling-stroke' transform='matrix%28-1 0 0 1 30 0%29'/%3E%3C/svg%3E");
+    --spill: .32; --glow: .45; --mark: #f3f3f6;
+  }
+  :root:not([data-theme="light"]) .meter-fill { text-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
+}
+:root[data-theme="dark"] .meter {
+  --soften: transparent; --sheen: rgba(255, 255, 255, .14); --fill-ink: #fff; --fill-edge: rgba(255, 255, 255, .3);
+  --fill-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0A21 21 0 0 1 21 21C21 24.6 22.4 27 25.2 27M25.2 73C22.4 73 21 75.4 21 79A21 21 0 0 1 0 100' fill='none' stroke='rgba%28255%2C255%2C255%2C.3%29' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  --track: linear-gradient(90deg, #2b2c30, #1c1c20); --track-edge: rgba(255, 255, 255, .28); --track-top: rgba(255, 255, 255, .06);
+  --track-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0A21 21 0 0 1 21 21C21 24.6 22.4 27 25.2 27M25.2 73C22.4 73 21 75.4 21 79A21 21 0 0 1 0 100' fill='none' stroke='rgba%28255%2C255%2C255%2C.28%29' stroke-width='2' vector-effect='non-scaling-stroke' transform='matrix%28-1 0 0 1 30 0%29'/%3E%3C/svg%3E");
+  --spill: .32; --glow: .45; --mark: #f3f3f6;
+}
+:root[data-theme="dark"] .meter-fill { text-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
+@media (prefers-reduced-motion: reduce) { .meter-fill, .meter::before, .meter::after { transition: none; } }
 
 /* daily study activity: inner panel with month dots */
 .activity { display: grid; gap: var(--s4); padding: var(--s4); border-radius: var(--r2); background: var(--surface-2); }
@@ -77,20 +149,46 @@
 /* ---- progress flower ---- */
 .trends .card-head { margin-bottom: 0; }
 .flower-wrap { display: grid; place-items: center; padding: var(--s3) 0; }
-.flower { width: min(100%, 360px); height: auto; overflow: visible; }
+.flower {
+  width: min(100%, 360px); height: auto; overflow: visible;
+  --glass-0: #f9fafc; --glass-1: #ffffff; --glass-edge: rgba(17, 18, 22, .07); --seam: #ffffff;
+  --heart-bg: #ffffff; --heart: #111216;
+}
 /* the svg sets stroke on everything; petals and text need their own */
-.flower path, .flower text { stroke: none; }
-.flower .petal-base { fill: var(--surface-2); }
-.flower .petal-fill { stroke: var(--line-strong); stroke-width: 1; stroke-opacity: .7; }
-.flower .c0 { stop-color: #43cf7c; } .flower .c1 { stop-color: #4ea6f2; } .flower .c2 { stop-color: #f0708a; }
-.flower .cs { stop-color: #9f9ab8; }
+.flower path, .flower text, .flower circle { stroke: none; }
+.flower .g0 { stop-color: var(--glass-0); } .flower .g1 { stop-color: var(--glass-1); }
+.flower .fl-base path { fill: url(#fl-glass); }
+.flower .fl-base { filter: drop-shadow(0 8px 22px rgba(40, 52, 75, .10)); }
+/* glow colour comes from the petal's score (set in charts.js), light or dark scale */
+.flower .b { fill: var(--c, var(--c-l, #9f9ab8)); }
+.flower .b.soon { fill: var(--muted); }
+.flower .fl-glow { opacity: var(--glow, 1); }
+.flower .fl-glow circle { transition: opacity .6s ease, r .6s ease; }
+.flower .fl-edge path { fill: none; stroke: var(--glass-edge); stroke-width: 1; }
+.flower .fl-seams line { stroke: var(--seam); stroke-width: 1.6; stroke-linecap: round; }
 .flower text { text-anchor: middle; fill: var(--ink); font-family: "Inter", sans-serif; font-feature-settings: normal; letter-spacing: -.01em; }
-.flower .pv { font-size: 26px; font-weight: 600; }
-.flower .pl { font-size: 13px; font-weight: 500; fill: var(--muted); }
-.flower .soon .pv { font-size: 15px; font-weight: 600; fill: var(--muted); }
-.flower .soon .pl { fill: var(--muted); }
-.flower .heart-bg { fill: var(--pill-bg); }
-.flower .heart { fill: var(--pill-ink); }
+.flower .pv { font-size: 19px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.flower .pl { font-size: 11.5px; font-weight: 400; fill: var(--ink); fill-opacity: .62; }
+.flower .soon .pv { font-size: 14px; fill: var(--muted); }
+.flower .heart-bg { fill: var(--heart-bg); stroke: var(--glass-edge); stroke-width: 1; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .18)); }
+.flower .heart { fill: var(--heart); }
+/* dark: smoky glass petals, teal and green on top, blue on the left, pink and red toward the bottom */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .flower {
+    --glass-0: rgba(255, 255, 255, .03); --glass-1: rgba(255, 255, 255, .075); --glass-edge: rgba(255, 255, 255, .09); --seam: #16161a;
+    --heart-bg: #0b0b0d; --heart: #f3f3f6; --glow: .9;
+  }
+  :root:not([data-theme="light"]) .flower .fl-base { filter: none; }
+  :root:not([data-theme="light"]) .flower .b { --c: var(--c-d); }
+}
+:root[data-theme="dark"] .flower {
+  --glass-0: rgba(255, 255, 255, .03); --glass-1: rgba(255, 255, 255, .075); --glass-edge: rgba(255, 255, 255, .09); --seam: #16161a;
+  --heart-bg: #0b0b0d; --heart: #f3f3f6; --glow: .9;
+}
+:root[data-theme="dark"] .flower .fl-base { filter: none; }
+:root[data-theme="dark"] .flower .b { --c: var(--c-d); }
+@media (prefers-reduced-motion: reduce) { .flower .fl-glow { opacity: var(--glow, 1); }
+.flower .fl-glow circle { transition: none; } }
 .soon-note { text-align: center; }
 
 /* ---- unit path ---- */
@@ -189,7 +287,6 @@
   .units-card { order: 5; grid-column: 1 / -1; }
   .path { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; align-items: start; }
 }
-.flower .c5 { stop-color: #e2b13c; }
 
 /* big text (200%): nothing on Home may push the page sideways */
 .legend { flex-wrap: wrap; }
