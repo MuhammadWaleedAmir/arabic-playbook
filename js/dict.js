@@ -45,6 +45,11 @@ export function tappable(ar, ids, wordById) {
   return alignWords(ar, ids, wordById).map((p) => (p.id ? wordSpan(p.id, p.text) : p.text));
 }
 
+// a small speaker button for any Arabic text (the click is handled in setupWordCard)
+export const speakBtn = (text, label = "Speak") =>
+  h("button", { type: "button", class: "icon-btn speak-mini", "data-speak": text, "aria-label": label },
+    icon("M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6"));
+
 // ---- speak: browser speech, needs an Arabic voice on the device ----
 export function speak(text) {
   if (!("speechSynthesis" in window)) return false;
@@ -156,7 +161,7 @@ export function setupWordCard(data) {
     const sp = e.target.closest("[data-speak]");
     if (sp) {
       const ok = speak(sp.dataset.speak);
-      const note = sp.closest(".wcard, .dict-row")?.querySelector(".wc-voice, .dr-voice");
+      const note = sp.closest(".wcard, .dict-row, .speak-row")?.querySelector(".wc-voice, .dr-voice");
       if (note) note.hidden = ok;
       return;
     }

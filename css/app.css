@@ -81,10 +81,10 @@
   --ur-font: "Noto Nastaliq Urdu", serif;   /* later: Urdu meanings */
   --fs-xs: .75rem; --fs-sm: .875rem; --fs-md: 1rem; --fs-lg: 1.125rem; --fs-xl: 1.5rem; --fs-2xl: 2rem;
   --fs-num: clamp(2.25rem, 7vw, 3.5rem);   /* big dashboard numbers */
-  --ar-sm: 1.55rem;  /* tables */
-  --ar-md: 1.95rem;  /* dialogue and speech lines, phone */
-  --ar-lg: 2.35rem;  /* dialogue and speech lines, desktop */
-  --ar-xl: 3.2rem;   /* later: presenting mode */
+  --ar-sm: calc(1.55rem * var(--ar-scale, 1));  /* tables */
+  --ar-md: calc(1.95rem * var(--ar-scale, 1));  /* dialogue and speech lines, phone */
+  --ar-lg: calc(2.35rem * var(--ar-scale, 1));  /* dialogue and speech lines, desktop */
+  --ar-xl: calc(3.2rem * var(--ar-scale, 1));   /* later: presenting mode */
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
   --pad: 20px;       /* card padding, phone */
   --r1: 12px; --r2: 18px; --r-card: 24px; --r3: 999px;

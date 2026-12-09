@@ -115,9 +115,10 @@
 }
 /* desktop: questions on the left, the speech on the right, sticky so it stays in view */
 @media (min-width: 1100px) {
-  .pf-layout { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "main prev" "data prev"; }
+  .pf-layout { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "main prev" "read prev" "data prev"; }
   .pf-main { grid-area: main; }
   .pf-data { grid-area: data; }
+  .pf-read { grid-area: read; }
   .pf-preview { grid-area: prev; }
   .pf-preview { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; }
 }
@@ -129,3 +130,11 @@
 .me-cta .card-sub { margin-top: 2px; }
 details.sec.me { box-shadow: var(--shadow-card), inset 0 0 0 2px var(--t3-bg); }
 .me-edit { margin: 0 0 var(--s3); }
+
+/* reading size: two controls and a live sample */
+.pf-read { display: grid; gap: var(--s3); }
+.pf-read .pf-size { display: grid; gap: var(--s2); }
+.pf-read .pf-size > span { font-weight: 600; }
+.pf-read .seg { flex-wrap: wrap; justify-self: start; }
+.pf-sample { padding: var(--s4); border-radius: var(--r2); background: var(--surface-2); display: grid; gap: var(--s2); }
+.pf-sample p { margin: 0; }

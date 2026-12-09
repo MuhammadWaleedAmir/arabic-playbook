@@ -1,6 +1,6 @@
 // Draws Vocabulary, Practice and Speeches from the data. Nothing here knows any Arabic text.
 import { h } from "./dom.js";
-import { tappable, wordSpan } from "./dict.js";
+import { tappable, wordSpan, speakBtn } from "./dict.js";
 
 export const secId = (id) => `sec-${id}`;
 
@@ -116,7 +116,7 @@ function bubble(line, wordById) {
     h("p", { class: "prompt pen" }, line.en),
     h("p", { class: "ar-copy", lang: "ar", dir: "rtl" }, tappable(line.ar, line.words, wordById)),
     h("details", { class: "answer" }, h("summary", {}, "Show answer"),
-      h("p", { class: "arabic-answer", lang: "ar", dir: "rtl" }, tappable(line.ar, line.words, wordById)),
+      h("p", { class: "arabic-answer", lang: "ar", dir: "rtl" }, line.ar),   // the table below has the meanings
       wordTable(line.words, wordById)));
 }
 
@@ -134,7 +134,10 @@ export function speechSentence(s, i, wordById) {
     h("div", { class: "num" }, i + 1),
     h("div", { class: "line-main" },
       h("p", { class: "prompt pen" }, s.en),
-      h("p", { class: "arabic-answer", lang: "ar", dir: "rtl" }, tappable(s.ar, s.words, wordById)),
+      h("div", { class: "speak-row" },
+        h("p", { class: "arabic-answer", lang: "ar", dir: "rtl" }, tappable(s.ar, s.words, wordById)),
+        speakBtn(s.ar, "Speak this sentence"),
+        h("p", { class: "dr-voice", hidden: true, role: "status" }, "No Arabic voice found on this device.")),
       h("details", { class: "answer" }, h("summary", {}, "Word by word"), wordTable(s.words, wordById))));
 }
 
@@ -145,7 +148,10 @@ export function speechSection(sp, item, meta, wordById, extra = []) {
     ...extra,
     ...sp.notes.map(note),
     h("details", { class: "answer whole" }, h("summary", {}, "Show the whole speech in one go"),
-      h("p", { class: "arabic-answer", lang: "ar", dir: "rtl" }, whole)),
+      h("div", { class: "speak-row" },
+        h("p", { class: "arabic-answer", lang: "ar", dir: "rtl" }, tappable(whole, sp.sentences.flatMap((s) => s.words), wordById)),
+        speakBtn(whole, "Speak the whole speech"),
+        h("p", { class: "dr-voice", hidden: true, role: "status" }, "No Arabic voice found on this device."))),
     ...sp.sentences.map((s, j) => speechSentence(s, j, wordById)),
   ], "card");
 }

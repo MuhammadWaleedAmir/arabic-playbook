@@ -4,11 +4,13 @@ import { renderVocab, renderPractice, renderSpeeches, renderGrammar } from "./vi
 import { renderHome } from "./home.js";
 import { renderDictionary, setupWordCard } from "./dict.js";
 import { buildIndex, setupNav } from "./nav.js";
+import { applySizes } from "./prefs.js";
 import { renderProfile, renderMySpeech, setupProfileCard } from "./profile.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const root = document.documentElement;
+applySizes();   // saved reading sizes, before anything is drawn
 
 // ---- areas: Home, Vocabulary, Practice, Speeches, Grammar, Dictionary, My profile. Each keeps its own scroll position ----
 const scroll = {};

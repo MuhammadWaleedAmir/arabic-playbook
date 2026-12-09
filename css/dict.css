@@ -65,3 +65,9 @@ td.wa .w { display: inline-block; padding: 0 4px; }
   .dr-ar { font-size: var(--ar-sm); text-align: left; }
 }
 @media (min-width: 1400px) { .dict-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* a small speaker next to Arabic passages and sentences */
+.speak-row { display: flex; align-items: flex-start; gap: var(--s2); flex-wrap: wrap; }
+.speak-row .arabic-answer { flex: 1 1 0; min-width: 0; }
+.speak-row .dr-voice { flex-basis: 100%; }
+.speak-mini { flex: none; min-width: 40px; min-height: 40px; box-shadow: none; background: var(--surface-2); }

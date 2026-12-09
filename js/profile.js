@@ -4,6 +4,7 @@
 import { h } from "./dom.js";
 import { icon, ICON, head, speechSection } from "./views.js";
 import { tappable } from "./dict.js";
+import { SIZES, getSize, setSize } from "./prefs.js";
 import {
   loadProfile, saveProfile, clearProfile, hasProfile,
   downloadProfile, readProfileFile, HOURS, CHOICES, buildSpeech,
@@ -225,7 +226,28 @@ export function renderProfile(root, data) {
       h("button", { type: "button", class: "pill ghost danger", "data-pf": "clear" }, icon("M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"), "Clear answers")),
     msg);
 
-  const layout = h("div", { class: "pf-layout" }, h("div", { class: "pf-main" }, intro, flow), prev, backup);
+  // reading size: changes the whole app at once, the sample shows it live
+  const sizeRow = (kind, label) => {
+    const seg = h("div", { class: "seg", role: "group", "aria-label": label },
+      ...SIZES[kind].map(([t, v]) => h("button", { type: "button", "data-size": `${kind}:${v}`, "aria-pressed": String(getSize(kind) === v) }, t)));
+    return h("div", { class: "pf-size" }, h("span", {}, label), seg);
+  };
+  const reading = h("section", { class: "card pf-read", "aria-labelledby": "pf-read-title" },
+    h("h3", { id: "pf-read-title" }, "Reading size"),
+    h("p", { class: "card-sub" }, "Pick a size that is easy on your eyes. It changes the whole app, and the sample below changes with it."),
+    sizeRow("ar", "Arabic size"), sizeRow("ui", "Text size"),
+    h("div", { class: "pf-sample" },
+      h("p", { class: "arabic-answer", lang: "ar", dir: "rtl" }, "السَّلَامُ عَلَيْكُمْ. أَهْلًا وَسَهْلًا."),
+      h("p", {}, "Peace be upon you. Welcome.")));
+  reading.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-size]");
+    if (!b) return;
+    const [kind, v] = b.dataset.size.split(":");
+    setSize(kind, Number(v));
+    reading.querySelectorAll(`[data-size^="${kind}:"]`).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  });
+
+  const layout = h("div", { class: "pf-layout" }, h("div", { class: "pf-main" }, intro, flow), prev, reading, backup);
   root.append(
     head("profile", 4, "steps", "My profile", "A few questions about your life. Your answers turn into your own speech, with words from the lessons only.", "answered"),
     layout);
