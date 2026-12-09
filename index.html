@@ -6,33 +6,113 @@
 <title>Arabic Playbook</title>
 <meta name="description" content="Arabic vocabulary, practice dialogues and speeches for Al-Arabiyya Bayna Yadayka.">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1f6f5c">
+<meta name="theme-color" content="#e4e9f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#050506" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/shell.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/content.css">
 <script type="module" src="js/main.js"></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<header>
-  <h1>Arabic Playbook</h1>
-  <p>Al-Arabiyya Bayna Yadayka: vocabulary, practice dialogues and speeches</p>
-  <button type="button" id="theme-btn" class="tb theme" aria-label="Change theme">Theme: auto</button>
-</header>
+<div class="app">
+  <!-- Sidebar on desktop, slide-out drawer ("Contents") on phones -->
+  <aside id="sidebar" class="sidebar" aria-label="Contents">
+    <div class="brand">
+      <span class="logo" aria-hidden="true" lang="ar">ع</span>
+      <div class="brand-text">
+        <p class="brand-name">Arabic Playbook</p>
+        <p class="brand-sub">Al-Arabiyya Bayna Yadayka</p>
+      </div>
+      <button type="button" class="theme-btn icon-btn desk-only"><span class="theme-label sr-only">Theme: auto</span></button>
+      <button type="button" id="close-drawer" class="icon-btn phone-only" aria-label="Close contents">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
 
-<nav class="tabs" role="tablist" aria-label="Sections">
-  <button class="tab-btn active" role="tab" id="tab-vocab" aria-controls="vocab" aria-selected="true" data-target="vocab">Vocabulary</button>
-  <button class="tab-btn" role="tab" id="tab-practice" aria-controls="practice" aria-selected="false" data-target="practice">Practice Test</button>
-  <button class="tab-btn" role="tab" id="tab-speech" aria-controls="speech" aria-selected="false" data-target="speech">Speeches</button>
+    <div class="search">
+      <label for="search" class="sr-only">Search topics</label>
+      <input id="search" type="search" placeholder="Search topics" autocomplete="off" enterkeyhint="go">
+      <kbd class="kbd-hint desk-only" aria-hidden="true">Ctrl K</kbd>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 16.5 20 20M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14z"/></svg>
+    </div>
+
+    <a class="continue" href="#">
+      <span class="continue-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+      <span class="continue-text">
+        <span class="continue-label">Start here</span>
+        <span class="continue-title"></span>
+        <span class="continue-meta"></span>
+      </span>
+    </a>
+
+    <nav class="areas desk-only" aria-label="Areas">
+      <button type="button" data-area="home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7M6 10v10h12V10"/></svg><span>Home</span>
+      </button>
+      <button type="button" data-area="vocab">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h5a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-5a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h6z"/></svg>
+        <span>Vocabulary</span><span class="count" data-count="vocab"></span>
+      </button>
+      <button type="button" data-area="practice">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+        <span>Practice Test</span><span class="count" data-count="practice"></span>
+      </button>
+      <button type="button" data-area="speech">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        <span>Speeches</span><span class="count" data-count="speech"></span>
+      </button>
+    </nav>
+
+    <nav class="outline" aria-labelledby="outline-title">
+      <h2 id="outline-title" class="side-label">Units</h2>
+      <ol id="unit-list" class="list"></ol>
+      <ol id="outline" class="list" hidden></ol>
+      <p id="outline-empty" class="empty" hidden>No topics match. Try a unit number or an English word.</p>
+    </nav>
+
+  </aside>
+  <div id="scrim" class="scrim" hidden></div>
+
+  <main id="main" class="app-main" tabindex="-1">
+    <!-- Phone only: slim top bar with the theme button -->
+    <div class="topline phone-only">
+      <span class="logo" aria-hidden="true" lang="ar">ع</span>
+      <p class="brand-name">Arabic Playbook</p>
+      <button type="button" class="theme-btn icon-btn"><span class="theme-label sr-only">Theme: auto</span></button>
+    </div>
+    <section id="home" class="panel" aria-labelledby="h-home"></section>
+    <section id="vocab" class="panel" aria-labelledby="h-vocab" hidden></section>
+    <section id="practice" class="panel" aria-labelledby="h-practice" hidden></section>
+    <section id="speech" class="panel" aria-labelledby="h-speech" hidden></section>
+    <div id="status" class="status" role="status">
+      <span class="sr-only">Loading...</span>
+      <span class="skel w60"></span><span class="skel w90"></span><span class="skel card"></span><span class="skel card"></span>
+    </div>
+  </main>
+</div>
+
+<!-- Phone only: bottom bar with the four areas and the contents drawer -->
+<nav class="bottombar phone-only" aria-label="Areas">
+  <button type="button" id="tab-home" data-area="home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7M6 10v10h12V10"/></svg><span>Home</span>
+  </button>
+  <button type="button" id="tab-vocab" data-area="vocab">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h5a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-5a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h6z"/></svg><span>Words</span>
+  </button>
+  <button type="button" id="tab-practice" data-area="practice">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Practice</span>
+  </button>
+  <button type="button" id="tab-speech" data-area="speech">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Speeches</span>
+  </button>
+  <button type="button" id="menu-btn" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span>
+  </button>
 </nav>
-
-<main>
-  <section id="vocab" class="panel active" role="tabpanel" aria-labelledby="tab-vocab"></section>
-  <section id="practice" class="panel hide-ar" role="tabpanel" aria-labelledby="tab-practice" hidden></section>
-  <section id="speech" class="panel" role="tabpanel" aria-labelledby="tab-speech" hidden></section>
-  <p id="status" class="note" role="status">Loading...</p>
-</main>
-
-<footer>Al-Arabiyya Bayna Yadayka</footer>
 </body>
 </html>

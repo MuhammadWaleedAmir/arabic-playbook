@@ -1,10 +1,58 @@
-// Draws the three tabs from the data. Nothing here knows any Arabic text.
+// Draws Vocabulary, Practice and Speeches from the data. Nothing here knows any Arabic text.
 import { h } from "./dom.js";
 
-const section = (title, body, cls = "") =>
-  h("details", { class: `sec ${cls}`.trim() }, h("summary", {}, title), h("div", { class: "sec-body" }, body));
+export const secId = (id) => `sec-${id}`;
 
-const note = (text) => h("div", { class: "note" }, text);
+// Small inline SVG icon from a path string (no image files needed)
+export function icon(d, cls = "") {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  if (cls) svg.setAttribute("class", cls);
+  const p = document.createElementNS(ns, "path");
+  p.setAttribute("d", d);
+  svg.append(p);
+  return svg;
+}
+export const ICON = {
+  chev: "m9 6 6 6-6 6",
+  check: "m5 12 5 5 9-10",
+  vocab: "M4 4h5a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-5a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h6z",
+  practice: "M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z",
+  speech: "M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3",
+  search: "M16.5 16.5 20 20M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14z",
+  play: "M8 5v14l11-7z",
+  star: "m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z",
+  path: "M5 21V4M5 4h11l-2 4 2 4H5",
+  flame: "M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 2 1.5 3 2.5 3 0-3-1-5 0-8z",
+};
+const TINT = { vocab: "t1", practice: "t2", speech: "t3" };
+
+// One collapsible section: tinted area tile, title and meta, "opened" check, round chevron.
+// Title and unit come from the shared index (nav.js).
+function section(item, meta, body, cls = "") {
+  return h("details", { class: `sec ${cls}`.trim(), id: secId(item.id), "data-unit": item.unit },
+    h("summary", {},
+      h("span", { class: `tile ${TINT[item.area]}`, "aria-hidden": "true" }, icon(ICON[item.area])),
+      h("span", { class: "sec-text" },
+        h("span", { class: "sec-title" }, item.title),
+        h("span", { class: "sec-meta" }, meta)),
+      h("span", { class: "seen", title: "Opened before" }, icon(ICON.check), h("span", { class: "sr-only" }, "opened before")),
+      h("span", { class: "chev" }, icon(ICON.chev))),
+    h("div", { class: "sec-body" }, body));
+}
+
+const note = (text) => h("p", { class: "note" }, text);
+// Page head card: title and lead on the left, a big "opened" number on the right
+const head = (id, total, word, title, lead) => h("header", { class: "phead card" },
+  h("div", { class: "phead-text" },
+    h("p", { class: "level kicker" }, icon(ICON[id]), `${total} ${word}`),
+    h("h2", { id: `h-${id}` }, title),
+    h("p", { class: "lead" }, lead)),
+  h("div", { class: "phead-stat" },
+    h("p", { class: "stat-num", "data-opened": id }, "0"),
+    h("p", { class: "stat-cap" }, `of ${total} opened`)));
 
 // ---- word by word table, generated from the word bank ----
 function wordTable(ids, wordById) {
@@ -15,90 +63,101 @@ function wordTable(ids, wordById) {
       h("td", { class: "wt" }, w.tr),
       h("td", { class: "we" }, w.en));
   });
-  return h("table", { class: "wordtable" },
+  return h("div", { class: "wordwrap" }, h("table", { class: "wordtable" },
     h("thead", {}, h("tr", {}, h("th", {}, "Arabic"), h("th", {}, "Translit"), h("th", {}, "English"))),
-    h("tbody", {}, rows));
+    h("tbody", {}, rows)));
 }
 
-// ---- Vocabulary ----
+// ---- Vocabulary (groups arrive sorted by unit, see data.js) ----
 function vocabRows(group, wordById) {
   return group.rows.map((r) => {
-    if (r.word) {
-      const w = wordById.get(r.word);
-      return h("tr", {}, h("td", { class: "ar", lang: "ar" }, w.ar), h("td", { class: "tr" }, w.tr), h("td", {}, w.en));
-    }
-    const ws = r.words.map((id) => wordById.get(id));
-    return h("tr", {}, h("td", { class: "ar", lang: "ar" }, ws.map((w) => w.ar).join(" / ")),
-      h("td", { class: "tr" }, ws.map((w) => w.tr).join(" / ")), h("td", {}, r.en));
+    const ws = r.word ? [wordById.get(r.word)] : r.words.map((id) => wordById.get(id));
+    return h("tr", {},
+      h("td", { class: "ar", lang: "ar", dir: "rtl" }, ws.map((w) => w.ar).join(" / ")),
+      h("td", { class: "tr" }, ws.map((w) => w.tr).join(" / ")),
+      h("td", { class: "en" }, r.en || ws[0].en));
   });
 }
 
-function vocabGroup(group, wordById) {
+function vocabGroup(group, data) {
   let table;
   if (group.kind === "grid") {
     const rows = group.rows.map((cells) => h("tr", {}, cells.map((c) =>
-      c.ar != null ? h("td", { class: "ar", lang: "ar" }, c.ar) : h("td", {}, c.en))));
-    table = h("table", {}, h("thead", {}, h("tr", {}, group.headers.map((t) => h("th", {}, t)))), h("tbody", {}, rows));
+      c.ar != null ? h("td", { class: "ar", lang: "ar", dir: "rtl" }, c.ar) : h("td", {}, c.en))));
+    table = h("table", { class: "vtable grid" },
+      h("thead", {}, h("tr", {}, group.headers.map((t) => h("th", {}, t)))), h("tbody", {}, rows));
   } else {
-    table = h("table", {},
-      h("thead", {}, h("tr", {}, h("th", {}, "Arabic"), h("th", {}, "Transliteration"), h("th", {}, "English"))),
-      h("tbody", {}, vocabRows(group, wordById)));
+    table = h("table", { class: "vtable" },
+      h("thead", {}, h("tr", {}, h("th", {}, "Arabic"), h("th", {}, "How to say it"), h("th", {}, "English"))),
+      h("tbody", {}, vocabRows(group, data.wordById)));
   }
-  return section(group.title, [group.note && note(group.note), h("div", { class: "tablewrap" }, table)]);
+  const item = data.index.get(group.id);
+  return section(item, `Unit ${item.unit} · ${group.rows.length} rows`,
+    [group.note && note(group.note), h("div", { class: "tablewrap" }, table)]);
 }
 
 export function renderVocab(root, data) {
-  root.append(toolbar(false),
-    note("Tap or click a word to hear yourself say it out loud before checking. Tables are grouped by topic."),
-    ...data.vocab_groups.map((g) => vocabGroup(g, data.wordById)));
+  root.append(
+    head("vocab", data.vocab_groups.length, "topics", "Vocabulary", "Words grouped by topic, in unit order. Say each word out loud before you look at the meaning."),
+    toolbar(false),
+    ...data.vocab_groups.map((g) => vocabGroup(g, data)));
 }
 
-// ---- Practice (dialogues) ----
-function dialogueLine(line, wordById) {
-  return h("div", { class: "line" },
-    h("span", { class: "speaker" }, line.who),
-    h("div", { class: "prompt" }, h("span", { class: "pn" }, `${line.n}. `), h("span", { class: "pen" }, line.en)),
-    h("div", { class: "ar-copy", lang: "ar", dir: "rtl" }, line.ar),
+// ---- Practice: a chat. A is your partner (left), B is you (right) ----
+function bubble(line, wordById) {
+  const you = line.who === "B";
+  return h("div", { class: `line bubble ${you ? "you" : "them"}` },
+    h("p", { class: "who" }, you ? `You (B) · ${line.n}` : `Partner (${line.who}) · ${line.n}`),
+    h("p", { class: "prompt pen" }, line.en),
+    h("p", { class: "ar-copy", lang: "ar", dir: "rtl" }, line.ar),
     h("details", { class: "answer" }, h("summary", {}, "Show answer"),
-      h("div", { class: "arabic-answer", lang: "ar", dir: "rtl" }, line.ar),
+      h("p", { class: "arabic-answer", lang: "ar", dir: "rtl" }, line.ar),
       wordTable(line.words, wordById)));
 }
 
 export function renderPractice(root, data) {
-  root.append(toolbar(true),
-    note("Two people only: A is your partner. B is you. Say the Arabic out loud from the English line, then tap the answer to check. Go through it once as B, then switch and play A."),
-    ...data.dialogues.map((d, i) =>
-      section(`Scene ${i + 1} — ${d.title}`, d.lines.map((l) => dialogueLine(l, data.wordById)), "scene")));
+  root.append(
+    head("practice", data.dialogues.length, "scenes", "Practice Test", "Your partner speaks on the left. You are B, on the right. Read the English, say the Arabic out loud, then check."),
+    toolbar(true),
+    ...data.dialogues.map((d) => section(data.index.get(d.id), `Unit ${d.unit} · ${d.lines.length} lines`,
+      h("div", { class: "chat" }, d.lines.map((l) => bubble(l, data.wordById))), "card")));
 }
 
-// ---- Speeches ----
+// ---- Speeches: numbered sentences ----
 function speechSentence(s, i, wordById) {
-  return h("div", { class: "line" },
-    h("div", { class: "prompt" }, h("span", { class: "pn" }, `${i + 1}. `), h("span", { class: "pen" }, s.en)),
-    h("div", { class: "arabic-answer", lang: "ar", dir: "rtl" }, s.ar),
-    h("details", { class: "answer" }, h("summary", {}, "Word by word"), wordTable(s.words, wordById)));
+  return h("div", { class: "line sent" },
+    h("div", { class: "num" }, i + 1),
+    h("div", { class: "line-main" },
+      h("p", { class: "prompt pen" }, s.en),
+      h("p", { class: "arabic-answer", lang: "ar", dir: "rtl" }, s.ar),
+      h("details", { class: "answer" }, h("summary", {}, "Word by word"), wordTable(s.words, wordById))));
 }
 
 export function renderSpeeches(root, data) {
-  root.append(toolbar(true),
-    ...data.speeches.map((sp, i) => {
+  root.append(
+    head("speech", data.speeches.length, "speeches", "Speeches", "Read one sentence at a time, out loud. About 9 seconds per sentence."),
+    toolbar(true),
+    ...data.speeches.map((sp) => {
       const whole = sp.sentences.map((s) => s.ar).join(" ");
-      const minutes = sp.minutes ? ` (about ${sp.minutes} minutes)` : "";
-      return section(`Part ${i + 1}: ${sp.title}${minutes}`, [
+      const mins = sp.minutes ? ` · about ${sp.minutes} min` : "";
+      return section(data.index.get(sp.id), `Unit ${sp.unit} · ${sp.sentences.length} sentences${mins}`, [
         ...sp.notes.map(note),
-        h("details", { class: "answer" }, h("summary", {}, "Show the whole speech in one go"),
-          h("div", { class: "arabic-answer", lang: "ar", dir: "rtl" }, whole)),
+        h("details", { class: "answer whole" }, h("summary", {}, "Show the whole speech in one go"),
+          h("p", { class: "arabic-answer", lang: "ar", dir: "rtl" }, whole)),
         ...sp.sentences.map((s, j) => speechSentence(s, j, data.wordById)),
-      ], "scene");
+      ], "card");
     }));
 }
 
 // ---- toolbar: Expand all, Collapse all, and the English / Arabic checkboxes ----
+const chip = (kind, text) => h("label", { class: "chip" },
+  h("input", { type: "checkbox", "data-show": kind }), h("span", {}, text));
+
 function toolbar(withChecks) {
   return h("div", { class: "toolbar" },
-    h("button", { type: "button", class: "tb", "data-act": "expand" }, "Expand all"),
-    h("button", { type: "button", class: "tb", "data-act": "collapse" }, "Collapse all"),
-    withChecks && h("span", { class: "tbsep" }),
-    withChecks && h("label", { class: "tbl" }, h("input", { type: "checkbox", "data-show": "en" }), " English"),
-    withChecks && h("label", { class: "tbl" }, h("input", { type: "checkbox", "data-show": "ar" }), " Arabic"));
+    h("div", { class: "seg", role: "group", "aria-label": "Sections" },
+      h("button", { type: "button", "data-act": "expand" }, "Expand all"),
+      h("button", { type: "button", "data-act": "collapse" }, "Collapse all")),
+    withChecks && h("div", { class: "seg", role: "group", "aria-label": "Show" },
+      chip("en", "English"), chip("ar", "Arabic")));
 }

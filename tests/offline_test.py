@@ -54,10 +54,10 @@ def main():
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(url)
-        page.wait_for_selector("#vocab details.sec")
+        page.wait_for_selector("#vocab details.sec", state="attached")  # Home is the first page now
         page.evaluate("navigator.serviceWorker.ready.then(() => true)")
         page.reload()                                      # now the worker controls the page
-        page.wait_for_selector("#vocab details.sec")
+        page.wait_for_selector("#vocab details.sec", state="attached")  # Home is the first page now
         check(page.evaluate("navigator.serviceWorker.controller !== null"), "service worker controls the page")
 
         cached = page.evaluate("""async () => {
@@ -73,7 +73,7 @@ def main():
         # --- offline ---
         ctx.set_offline(True)
         page.reload()
-        page.wait_for_selector("#vocab details.sec", timeout=10000)
+        page.wait_for_selector("#vocab details.sec", state="attached", timeout=10000)
         check(page.locator("#vocab details.sec").count() == 34, "offline: vocabulary loads from cache")
         page.click("#tab-practice")
         page.locator("#practice details.sec > summary").first.click()

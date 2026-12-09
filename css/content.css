@@ -1,0 +1,159 @@
+/* Content: page head card, toolbar, section cards, tables, chat (Practice) and sentences (Speeches).
+   Study content stays calm: no glow, gradient or tint touches the Arabic text. */
+
+/* ---- page head: a card with the area title and a big "opened" number ---- */
+.phead { display: flex; gap: var(--s4); align-items: flex-end; justify-content: space-between; flex-wrap: wrap; margin: var(--s2) 0 12px; }
+.phead-text { flex: 1 1 320px; min-width: 0; }
+.kicker { margin-bottom: var(--s3); }
+.phead h2 { margin: 0 0 var(--s2); font-size: var(--fs-2xl); line-height: 1.1; letter-spacing: -.03em; }
+.lead { color: var(--muted); max-width: 60ch; }
+.phead-stat { text-align: right; }
+.phead-stat .stat-num { font-size: clamp(2rem, 7vw, 3rem); font-weight: 500; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.phead-stat .stat-cap { color: var(--muted); font-size: var(--fs-sm); }
+.note { background: var(--surface-2); border-radius: var(--r1); padding: var(--s3) var(--s4); font-size: var(--fs-sm); margin: 0 0 var(--s3); }
+
+/* ---- sticky toolbar: two segmented pill controls on a glass strip ---- */
+.toolbar {
+  position: sticky; top: 0; z-index: 30; display: flex; flex-wrap: wrap; gap: var(--s2);
+  margin: 0 -12px 12px; padding: var(--s2) 12px;
+  background: var(--bg); background: var(--glass); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
+}
+.toolbar .seg { --seg-on: var(--seg-on-tb); background: var(--surface); border-color: transparent; box-shadow: var(--shadow-card); }
+.toolbar .seg > button { color: var(--ink); }
+.toolbar .seg > button:hover { background: var(--surface-2); }
+.toolbar .seg > button:active { background: var(--surface-3); }
+
+/* small phones: tighter pills so the toolbar stays on one row */
+@media (max-width: 420px) {
+  .toolbar { gap: 6px; }
+  .seg { padding: 4px 3px; gap: 0; }
+  .seg > button, .chip span { padding: 0 10px; gap: 6px; font-size: .84rem; }
+}
+
+/* ---- collapsible sections: big rounded cards ---- */
+details.sec {
+  margin: 0 0 10px; background: var(--surface); border-radius: var(--r-card); box-shadow: var(--shadow-card);
+  scroll-margin-top: calc(var(--tbh, 0px) + var(--s3)); transition: box-shadow var(--fast), transform var(--fast);
+}
+details.sec:not([open]):hover { box-shadow: var(--shadow-lift); transform: translateY(-1px); }
+details.sec > summary {
+  display: flex; align-items: center; gap: var(--s3); min-height: 76px; padding: var(--s3) var(--s4);
+  cursor: pointer; list-style: none; border-radius: var(--r-card);
+}
+details.sec > summary::-webkit-details-marker { display: none; }
+.sec-text { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.sec-title { font-weight: 500; font-size: var(--fs-lg); line-height: 1.3; letter-spacing: -.01em; }
+.sec-meta { font-size: var(--fs-sm); color: var(--muted); }
+.chev {
+  flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--surface-2); color: var(--muted); transition: background var(--fast), color var(--fast);
+}
+.chev svg { width: 16px; height: 16px; stroke-width: 2.2; transform: rotate(90deg); transition: transform .18s cubic-bezier(.2, .7, .3, 1); }
+details.sec > summary:hover .chev { color: var(--ink); background: var(--surface-3); }
+details[open] > summary .chev { background: var(--pill-bg); color: var(--pill-ink); }
+details[open] > summary .chev svg { transform: rotate(-90deg); }
+.seen { display: none; color: var(--ok); }
+.seen svg { stroke-width: 2.4; }
+details.sec.is-seen .seen { display: inline-flex; }
+.sec-body { padding: 0 var(--s4) var(--s4); animation: rise .16s ease-out; }
+@keyframes rise { from { opacity: 0; transform: translateY(-4px); } }
+
+/* ---- vocabulary tables: inside a tinted inner panel ---- */
+.tablewrap { overflow-x: auto; border-radius: var(--r2); background: var(--surface-2); }
+table { width: 100%; border-collapse: collapse; }
+.vtable th { font-size: var(--fs-xs); font-weight: 500; color: var(--muted); text-align: left; padding: var(--s3) var(--s4) var(--s2); }
+.vtable td { padding: var(--s2) var(--s4); border-top: 1px solid var(--line-strong); vertical-align: middle; font-size: var(--fs-sm); }
+:root .vtable td { border-top-color: color-mix(in srgb, var(--line-strong) 60%, transparent); }
+.vtable td.ar { font-size: var(--ar-sm); line-height: 1.8; text-align: right; }
+.vtable td.tr { color: var(--gold); font-style: italic; }
+.vtable:not(.grid) td.ar { width: 38%; }
+.vtable tbody tr { transition: background var(--fast); }
+.vtable tbody tr:hover { background: var(--surface-3); }
+/* narrow phones: Arabic on one side, "how to say it" above the English on the other */
+@media (max-width: 559px) {
+  .vtable:not(.grid) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .vtable:not(.grid) tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "ar tr" "ar en"; border-top: 1px solid var(--line); }
+  .vtable:not(.grid) tbody tr:first-child { border-top: 0; }
+  .vtable:not(.grid) td { border: 0; }
+  .vtable:not(.grid) td.ar { grid-area: ar; width: auto; align-self: center; padding-left: var(--s3); }
+  .vtable:not(.grid) td.tr { grid-area: tr; padding-bottom: 0; align-self: end; }
+  .vtable:not(.grid) td.en { grid-area: en; padding-top: 2px; align-self: start; }
+}
+
+/* ---- Arabic text: big, airy, right aligned, plain ink ---- */
+.arabic-answer, .ar-copy { margin: var(--s2) 0 0; direction: rtl; text-align: right; font-size: var(--ar-md); line-height: 2; overflow-wrap: break-word; color: var(--ink); }
+.prompt { font-size: var(--fs-md); max-width: 70ch; }
+
+/* ---- Practice: chat bubbles. Partner left, you (B) right ---- */
+.chat { display: flex; flex-direction: column; gap: var(--s3); padding-top: var(--s1); }
+.bubble { max-width: 92%; min-width: 0; padding: var(--s3) var(--s4) var(--s4); border-radius: 22px; background: var(--surface-2); }
+.bubble.them { align-self: flex-start; border-top-left-radius: 8px; }
+.bubble.you { align-self: flex-end; border-top-right-radius: 8px; background: var(--you); box-shadow: inset 0 0 0 1px var(--you-line); }
+.who { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-xs); font-weight: 500; color: var(--muted); margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+.who::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--t2); }
+.bubble.you .who { color: var(--accent); }
+.bubble.you .who::before { background: var(--accent); }
+
+/* ---- Speeches: number tile + text ---- */
+.sent { display: grid; grid-template-columns: 32px 1fr; gap: var(--s3); padding: var(--s4) 0; border-top: 1px solid var(--line); }
+.sec-body > .note + .sent, .sec-body > .whole + .sent { border-top: 0; }
+.num {
+  display: grid; place-items: center; width: 32px; height: 32px; margin-top: 1px; border-radius: 11px;
+  background: var(--t3-bg); color: var(--t3); font-size: var(--fs-xs); font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.line-main { min-width: 0; }
+.whole .arabic-answer { font-size: var(--ar-sm); line-height: 2.1; padding: var(--s3) var(--s4); background: var(--surface-2); border-radius: var(--r2); }
+
+/* ---- "Show answer" and "Word by word": soft pill buttons ---- */
+details.answer { margin-top: var(--s2); }
+details.answer > summary {
+  display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap); padding: 0 var(--s4) 0 14px;
+  cursor: pointer; list-style: none; border-radius: var(--r3); background: var(--surface);
+  color: var(--ink); font-size: var(--fs-sm); font-weight: 500; box-shadow: inset 0 0 0 1px var(--line-strong); transition: background var(--fast), box-shadow var(--fast);
+}
+.sent details.answer > summary, .sec-body > details.answer > summary { background: var(--surface-2); box-shadow: none; }
+details.answer > summary::-webkit-details-marker { display: none; }
+details.answer > summary::before { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform var(--fast); }
+details.answer[open] > summary::before { transform: rotate(45deg); }
+details.answer > summary:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+details.answer[open] > summary { background: var(--pill-bg); color: var(--pill-ink); box-shadow: none; }
+details.answer.whole { margin: 0 0 var(--s2); }
+
+/* word by word table (same columns as always) */
+.wordwrap { overflow-x: auto; margin-top: var(--s3); }
+table.wordtable { font-size: var(--fs-sm); }
+table.wordtable th { color: var(--muted); font-size: var(--fs-xs); font-weight: 500; padding: 4px var(--s2); border-bottom: 1px solid var(--line-strong); text-align: left; }
+table.wordtable td { padding: 6px var(--s2); border-bottom: 1px solid var(--line); vertical-align: middle; }
+table.wordtable tr:last-child td { border-bottom: 0; }
+table.wordtable td.wa { direction: rtl; text-align: right; font-size: 1.45rem; white-space: nowrap; }
+table.wordtable td.wt { color: var(--gold); font-style: italic; white-space: nowrap; }
+
+/* ---- English / Arabic switches ---- */
+#practice.hide-ar .ar-copy { display: none; }
+#practice:not(.hide-ar) details.answer > .arabic-answer { display: none; }   /* already shown above */
+#speech.hide-ar .line-main > .arabic-answer, #speech.hide-ar .sec-body > details.answer { display: none; }
+.hide-en .pen { display: none; }
+
+@media (min-width: 700px) {
+  .phead h2 { font-size: 2.5rem; }
+  details.sec > summary { padding: var(--s4) var(--s5) var(--s4) var(--s4); }
+  .sec-body { padding: 0 var(--s5) var(--s5); }
+  .arabic-answer, .ar-copy { font-size: var(--ar-lg); }
+  .bubble { max-width: min(80%, 760px); }
+  .sent { grid-template-columns: 40px 1fr; }
+}
+
+/* ---- wide screens: closed sections sit in two columns; an open section spans the full width ---- */
+@media (min-width: 1400px) {
+  .panel:not(#home) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; align-items: start; }
+  .panel:not(#home) > :not(details.sec), .panel:not(#home) > details.sec[open] { grid-column: 1 / -1; }
+  .toolbar { justify-self: stretch; }
+  /* chat keeps a readable column inside the wide card */
+  .chat { max-width: 1040px; margin-inline: auto; }
+  .bubble { min-width: min(100%, 440px); }
+  /* speeches: English on the left, the Arabic beside it, word by word below */
+  .sent .line-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); column-gap: var(--s6); align-items: start; }
+  .sent .line-main > details.answer { grid-column: 1 / -1; }
+  .sent .line-main > .arabic-answer { margin-top: 0; }
+  .hide-en .sent .line-main > .arabic-answer { grid-column: 1 / -1; }
+}

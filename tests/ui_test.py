@@ -1,14 +1,23 @@
 #!/usr/bin/env python3
 """UI check with Playwright (python). Starts its own static server.
-Run: python3 tests/ui_test.py   Screenshots go to test-results/ (ignored by git)."""
+Run: python3 tests/ui_test.py
+Screenshots: test-results/final2/{phone|desktop}-{light|dark}-{1-home,2-vocab-open,3-practice,4-speech,5-nav}.png
+(test-results/ is ignored by git)."""
 import functools, http.server, socketserver, sys, threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "test-results"
-OUT.mkdir(exist_ok=True)
+OUT = ROOT / "test-results" / "final2"
+OUT.mkdir(parents=True, exist_ok=True)
+SIZES = {"phone": {"width": 390, "height": 844}, "desktop": {"width": 1280, "height": 900}}
 fails = []
+
+# colour token pairs that must pass WCAG AA (4.5 for text)
+PAIRS = [("--ink", "--bg"), ("--ink", "--surface"), ("--muted", "--bg"), ("--muted", "--surface"), ("--muted", "--surface-2"),
+         ("--accent", "--surface"), ("--accent", "--bg"), ("--accent", "--accent-soft"), ("--accent", "--you"),
+         ("--accent-ink", "--accent"), ("--accent-ink", "--accent-2"), ("--gold", "--surface"), ("--gold", "--surface-2"),
+         ("--ink", "--you"), ("--ink", "--surface-2"), ("--ok", "--surface")]
 
 
 def check(cond, msg):
@@ -23,10 +32,132 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 
 
 def serve():
-    handler = functools.partial(Quiet, directory=str(ROOT))
-    srv = socketserver.TCPServer(("127.0.0.1", 0), handler)
+    srv = socketserver.TCPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(ROOT)))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv, srv.server_address[1]
+
+
+def contrast(a, b):
+    def lum(x):
+        x = x.strip().lstrip("#")
+        c = [int(x[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+        c = [v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4 for v in c]
+        return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+    hi, lo = sorted((lum(a), lum(b)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def no_sideways(page):
+    return page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1")
+
+
+def area(page, name):   # bottom bar on phones, sidebar on desktop
+    page.locator(f"[data-area={name}]:visible").first.click()
+
+
+def run(b, base, name, scheme):
+    tag = f"{name} {scheme}"
+    shot = lambda what: page.screenshot(path=str(OUT / f"{name}-{scheme}-{what}.png"))
+    ctx = b.new_context(viewport=SIZES[name], color_scheme=scheme, reduced_motion="reduce",
+                        service_workers="block")   # the offline test covers the worker
+    page = ctx.new_page()
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("console", lambda m: m.type == "error" and errors.append(m.text))
+    page.goto(base)
+    page.wait_for_selector("#home .unit.near")
+
+    # Home: unit path and continue card
+    check(page.locator("#home .path > .unit:visible").count() == 5, f"{tag}: home shows the next 5 units first")
+    page.click("#home .show-all")
+    check(page.locator("#home .path > .unit:visible").count() == 25, f"{tag}: home shows 25 units after Show all")
+    check(page.locator("#home .show-all").inner_text() == "Show fewer", f"{tag}: button turns into Show fewer")
+    page.click("#home .show-all")
+    check(page.locator("#home .path > .unit:visible").count() == 5, f"{tag}: Show fewer goes back to 5 units")
+    check(page.locator("#home .continue").is_visible(), f"{tag}: home continue card")
+    check(no_sideways(page), f"{tag}: no sideways scroll on home")
+    shot("1-home")
+
+    for fg, bg in PAIRS:
+        a, c = page.evaluate(f"['{fg}','{bg}'].map(v => getComputedStyle(document.documentElement).getPropertyValue(v))")
+        r = contrast(a, c)
+        check(r >= 4.5, f"{tag}: contrast {fg} on {bg} = {r:.2f}")
+
+    # Vocabulary: 34 groups, sorted by unit, collapsed, expand and collapse all
+    area(page, "vocab")
+    groups = page.locator("#vocab details.sec")
+    check(groups.count() == 34, f"{tag}: 34 vocab groups")
+    units = [int(u) for u in groups.evaluate_all("els => els.map(e => e.dataset.unit)")]
+    check(units == sorted(units), f"{tag}: vocab groups in unit order")
+    check(page.locator("#vocab details.sec[open]").count() == 0, f"{tag}: vocab collapsed by default")
+    page.click("#vocab [data-act=expand]")
+    check(page.locator("#vocab details.sec:not([open])").count() == 0, f"{tag}: expand all")
+    check(no_sideways(page), f"{tag}: no sideways scroll with all vocab open")
+    page.click("#vocab [data-act=collapse]")
+    check(page.locator("#vocab details.sec[open]").count() == 0, f"{tag}: collapse all")
+    page.locator("#vocab details.sec > summary").first.click()
+    page.evaluate("window.scrollTo(0, 0)")
+    shot("2-vocab-open")
+
+    # Practice: 25 scenes, Arabic starts off, answer shows Arabic and the word table
+    area(page, "practice")
+    check(page.locator("#practice details.sec").count() == 25, f"{tag}: 25 scenes")
+    check(not page.locator("#practice [data-show=ar]").is_checked(), f"{tag}: practice Arabic starts off")
+    check(page.locator("#practice [data-show=en]").is_checked(), f"{tag}: practice English starts on")
+    page.locator("#practice details.sec > summary").first.click()
+    line = page.locator("#practice .line").first
+    check(not line.locator(".ar-copy").is_visible(), f"{tag}: Arabic hidden in practice")
+    line.locator("details.answer > summary").click()
+    check(line.locator(".arabic-answer").is_visible(), f"{tag}: Show answer shows Arabic")
+    check(line.locator("table.wordtable tbody tr").count() == 2, f"{tag}: word table rows")
+    page.locator("#practice [data-show=ar]").check()
+    check(line.locator(".ar-copy").is_visible(), f"{tag}: Arabic checkbox shows Arabic")
+    page.locator("#practice [data-show=en]").uncheck()
+    check(not line.locator(".pen").is_visible(), f"{tag}: English checkbox hides English")
+    page.locator("#practice [data-show=en]").check()
+    page.evaluate("window.scrollTo(0, document.querySelector('#practice details.sec').offsetTop - 70)")
+    shot("3-practice")
+    check(no_sideways(page), f"{tag}: no sideways scroll in practice")
+
+    # Speeches: 4, both on, long whole speech does not overflow
+    area(page, "speech")
+    check(page.locator("#speech details.sec").count() == 4, f"{tag}: 4 speeches")
+    check(page.locator("#speech [data-show=ar]").is_checked() and page.locator("#speech [data-show=en]").is_checked(),
+          f"{tag}: speeches start with both on")
+    page.locator("#speech details.sec > summary").first.click()
+    sp = page.locator("#speech details.sec").first
+    sp.locator("details.whole > summary").click()
+    check(no_sideways(page), f"{tag}: no sideways scroll with the whole speech open")
+    page.locator("#speech [data-show=ar]").uncheck()
+    check(not sp.locator(".sent .arabic-answer").first.is_visible(), f"{tag}: speech Arabic checkbox hides Arabic")
+    page.locator("#speech [data-show=ar]").check()
+    sp.locator("details.whole > summary").click()
+    page.evaluate("window.scrollTo(0, 0)")
+    shot("4-speech")
+
+    # Navigation: drawer on phones, search, continue after reload
+    if page.locator("#menu-btn").is_visible():
+        page.click("#menu-btn")
+        check(page.locator("#sidebar").is_visible(), f"{tag}: drawer opens")
+    page.locator("#search").fill("family")
+    page.wait_for_timeout(100)
+    shot("5-nav")
+    page.locator("#search").press("Enter")
+    page.wait_for_timeout(200)
+    check(page.locator("#vocab").is_visible() and page.locator("#vocab details.sec[open]").count() >= 1,
+          f"{tag}: search Enter opens the Family group")
+    page.goto(base)
+    page.wait_for_selector("#home .unit.near")
+    cont = page.locator("#home .continue-title").inner_text()
+    check("Family" in cont, f"{tag}: continue shows the last section ({cont!r})")
+
+    # 200% text must not scroll sideways
+    page.evaluate("document.documentElement.style.fontSize = '200%'")
+    area(page, "practice")
+    check(no_sideways(page), f"{tag}: no sideways scroll at 200% text")
+
+    check(not errors, f"{tag}: no console errors {errors[:2]}")
+    ctx.close()
 
 
 def main():
@@ -34,58 +165,9 @@ def main():
     base = f"http://127.0.0.1:{port}/index.html"
     with sync_playwright() as p:
         b = p.chromium.launch()
-        for name, size in (("phone", {"width": 390, "height": 844}), ("desktop", {"width": 1280, "height": 900})):
-            ctx = b.new_context(viewport=size)
-            page = ctx.new_page()
-            errors = []
-            page.on("pageerror", lambda e: errors.append(str(e)))
-            page.on("console", lambda m: m.type == "error" and errors.append(m.text))
-            page.goto(base)
-            page.wait_for_selector("#vocab details.sec")
-            check(page.locator("#vocab details.sec").count() == 34, f"{name}: 34 vocab groups")
-            check(page.locator("#vocab details.sec[open]").count() == 0, f"{name}: vocab collapsed by default")
-            page.click("#vocab [data-act=expand]")
-            check(page.locator("#vocab details.sec:not([open])").count() == 0, f"{name}: expand all")
-            page.screenshot(path=str(OUT / f"{name}-vocab.png"))
-            page.click("#vocab [data-act=collapse]")
-            check(page.locator("#vocab details.sec[open]").count() == 0, f"{name}: collapse all")
-            # no horizontal scroll on the page
-            check(page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"), f"{name}: no sideways scroll")
-
-            page.click("#tab-practice")
-            check(page.locator("#practice details.sec").count() == 25, f"{name}: 25 scenes")
-            check(not page.locator("#practice [data-show=ar]").is_checked(), f"{name}: practice Arabic starts off")
-            check(page.locator("#practice [data-show=en]").is_checked(), f"{name}: practice English starts on")
-            page.locator("#practice details.sec > summary").first.click()
-            line = page.locator("#practice .line").first
-            check(not line.locator(".ar-copy").is_visible(), f"{name}: Arabic hidden in practice")
-            line.locator("details.answer > summary").click()
-            check(line.locator(".arabic-answer").is_visible(), f"{name}: Show answer shows Arabic")
-            check(line.locator("table.wordtable tbody tr").count() == 2, f"{name}: word table rows")
-            page.screenshot(path=str(OUT / f"{name}-practice.png"))
-            page.locator("#practice [data-show=ar]").check()
-            check(line.locator(".ar-copy").is_visible(), f"{name}: Arabic checkbox shows Arabic")
-            page.locator("#practice [data-show=en]").uncheck()
-            check(not line.locator(".pen").is_visible(), f"{name}: English checkbox hides English")
-            page.screenshot(path=str(OUT / f"{name}-practice-ar.png"))
-
-            page.click("#tab-speech")
-            check(page.locator("#speech details.sec").count() == 4, f"{name}: 4 speeches")
-            check(page.locator("#speech [data-show=ar]").is_checked() and page.locator("#speech [data-show=en]").is_checked(),
-                  f"{name}: speeches start with both on")
-            page.locator("#speech details.sec > summary").first.click()
-            page.screenshot(path=str(OUT / f"{name}-speech.png"))
-            check(not errors, f"{name}: no console errors {errors[:2]}")
-            ctx.close()
-
-            if name == "phone":   # dark mode screenshot
-                ctx = b.new_context(viewport=size, color_scheme="dark")
-                page = ctx.new_page()
-                page.goto(base)
-                page.wait_for_selector("#vocab details.sec")
-                page.click("#vocab [data-act=expand]")
-                page.screenshot(path=str(OUT / "phone-vocab-dark.png"))
-                ctx.close()
+        for name in SIZES:
+            for scheme in ("light", "dark"):
+                run(b, base, name, scheme)
         b.close()
     srv.shutdown()
     print("\nFAILED" if fails else "\nall ok", len(fails) or "")

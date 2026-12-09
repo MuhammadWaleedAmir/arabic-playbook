@@ -1,0 +1,191 @@
+/* Home: bento dashboard. Hero (continue, course bar, activity), stats, areas, unit path, progress flower. */
+
+.hello { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s4); flex-wrap: wrap; padding: var(--s3) 4px var(--s4); }
+.hello h2 { font-size: var(--fs-2xl); line-height: 1.15; }
+.hello-ar { font-size: var(--ar-md); line-height: 1.5; color: var(--ink); }
+.lead { color: var(--muted); }
+
+.bento { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+
+/* ---- hero: continue + course bar + activity ---- */
+.hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+.continue.big { position: static; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 0; background: none; border-radius: var(--r2); }
+.continue.big:hover { background: none; }
+.continue.big:hover .continue-title { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.continue-head { display: flex; align-items: center; gap: 10px; font-size: var(--fs-lg); color: var(--ink); padding-right: 96px; }
+.continue-head svg { width: 18px; height: 18px; color: var(--muted); }
+.fill-icon path { fill: currentColor; stroke: none; }
+.continue.big .continue-label { font-size: inherit; color: inherit; font-weight: 500; }
+.continue.big .continue-title { margin-top: var(--s3); font-size: clamp(1.75rem, 6vw, 3rem); font-weight: 500; line-height: 1.1; letter-spacing: -.03em; }
+.continue.big .continue-meta { font-size: var(--fs-sm); margin-top: 6px; }
+.continue-go { position: absolute; top: var(--pad); right: var(--pad); padding: 0 14px 0 20px; }
+.continue-go svg { width: 16px; height: 16px; stroke-width: 2.2; }
+.delta { color: var(--muted); font-size: var(--fs-sm); }
+.delta strong, .stat-delta strong { color: var(--accent); font-weight: 600; margin-right: 4px; }
+
+/* course bar: gradient fill with a glow, a thumb, then the empty track */
+.meter { position: relative; display: flex; gap: 12px; height: 52px; margin: var(--s2) 0 var(--s4); font-size: var(--fs-sm); font-weight: 500; font-variant-numeric: tabular-nums; }
+.meter-fill {
+  position: relative; display: flex; align-items: flex-end; padding: 0 0 8px 12px; border-radius: 14px; color: #121214;
+  width: max(48px, calc(var(--pct, 0) * 1% - 6px)); background: var(--grad); background-size: calc(100% * 100 / max(var(--pct, 1), 8)) 100%;
+  transition: width .5s ease;
+}
+/* soft glow under the fill */
+.meter-fill::before { content: ""; position: absolute; z-index: -1; left: 8%; right: 8%; top: 45%; height: 70%; background: inherit; filter: blur(18px); opacity: .55; border-radius: inherit; }
+/* thumb between fill and track */
+.meter-fill::after { content: ""; position: absolute; right: -8px; top: 6px; bottom: 6px; width: 3px; border-radius: 3px; background: var(--ink); }
+.meter-rest { flex: 1; display: flex; align-items: flex-end; justify-content: flex-end; padding: 0 12px 8px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line-strong); }
+.meter { isolation: isolate; }   /* keeps the glow above the card background */
+
+/* daily study activity: inner panel with month dots */
+.activity { display: grid; gap: var(--s4); padding: var(--s4); border-radius: var(--r2); background: var(--surface-2); }
+.legend { display: flex; gap: var(--s4); font-size: var(--fs-sm); color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.legend .dot { width: 7px; height: 7px; }
+.act-body { display: grid; gap: var(--s4); align-items: end; }
+.act-body h3 { font-size: 1.375rem; line-height: 1.2; min-width: 6em; }
+.months { display: flex; gap: clamp(10px, 3vw, 22px); justify-content: space-between; }
+.month-name { font-size: var(--fs-sm); color: var(--muted); margin-bottom: var(--s2); }
+.dots { display: grid; grid-template-columns: repeat(7, 7px); gap: 7px clamp(4px, 1.4vw, 7px); }
+.dot { display: block; width: 6px; height: 6px; border-radius: 50%; background: var(--dot-off); }
+.dot.on { background: var(--dot-on); box-shadow: 0 0 8px color-mix(in srgb, var(--dot-on) 60%, transparent); width: 7px; height: 7px; }
+.dot.pad { visibility: hidden; }
+.dot.future { opacity: .35; }
+
+/* ---- stat cards: big number, muted caption, small coloured delta ---- */
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.stat { display: flex; flex-direction: column; gap: 2px; padding: var(--s4) var(--s4) var(--s5); }
+.stat .tile { width: 36px; height: 36px; border-radius: 11px; margin-bottom: var(--s3); }
+.stat .tile svg { width: 18px; height: 18px; }
+.stat-num { font-size: clamp(2rem, 8vw, 2.75rem); font-weight: 500; line-height: 1.05; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.stat-cap { color: var(--muted); font-size: var(--fs-sm); }
+.stat-delta { font-size: var(--fs-xs); color: var(--muted); margin-top: 6px; }
+.stat-delta.up { color: var(--accent); font-weight: 500; }
+
+/* ---- list rows: tinted tile, title and sub, number on the right ---- */
+.rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.row {
+  display: flex; align-items: center; gap: var(--s4); width: 100%; min-height: 64px; padding: 8px 10px; margin: 0 -10px; width: calc(100% + 20px);
+  border: 0; border-radius: var(--r2); background: none; text-align: left; transition: background var(--fast), box-shadow var(--fast), transform var(--fast);
+}
+.row:hover { background: var(--surface); box-shadow: var(--shadow-lift); transform: translateY(-2px); }
+.row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+.row-title { font-weight: 500; }
+.row-sub { color: var(--muted); font-size: var(--fs-sm); }
+.row-num { font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* ---- progress flower ---- */
+.trends .card-head { margin-bottom: 0; }
+.flower-wrap { display: grid; place-items: center; padding: var(--s3) 0; }
+.flower { width: min(100%, 360px); height: auto; overflow: visible; }
+/* the svg sets stroke on everything; petals and text need their own */
+.flower path, .flower text { stroke: none; }
+.flower .petal-base { fill: var(--surface-2); }
+.flower .petal-fill { stroke: var(--line-strong); stroke-width: 1; stroke-opacity: .7; }
+.flower .c0 { stop-color: #43cf7c; } .flower .c1 { stop-color: #4ea6f2; } .flower .c2 { stop-color: #f0708a; }
+.flower .cs { stop-color: #9f9ab8; }
+.flower text { text-anchor: middle; fill: var(--ink); font-family: "Inter", sans-serif; font-feature-settings: normal; letter-spacing: -.01em; }
+.flower .pv { font-size: 26px; font-weight: 600; }
+.flower .pl { font-size: 13px; font-weight: 500; fill: var(--muted); }
+.flower .soon .pv { font-size: 15px; font-weight: 600; fill: var(--muted); }
+.flower .soon .pl { fill: var(--muted); }
+.flower .heart-bg { fill: var(--pill-bg); }
+.flower .heart { fill: var(--pill-ink); }
+.soon-note { text-align: center; }
+
+/* ---- unit path ---- */
+.home-search { margin: 0 0 var(--s4); }
+.path { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.path.only-started > .unit:not(.is-started) { display: none; }
+/* first view: only the next 5 units. Search and the Started filter show all that match */
+.path.collapsed:not(.searching):not(.only-started) > .unit:not(.near) { display: none; }
+.show-all-wrap { display: flex; justify-content: center; margin-top: var(--s4); }
+.path.searching + .show-all-wrap, .path.only-started + .show-all-wrap { display: none; }
+.unit { scroll-margin: var(--s6); border-radius: var(--r2); margin: 0 -10px; transition: background var(--fast), box-shadow var(--fast), transform var(--fast); }
+.unit:hover { background: var(--surface); box-shadow: var(--shadow-lift); transform: translateY(-1px); }
+.unit.open { background: var(--surface-2); box-shadow: none; transform: none; }
+.unit h3 { font-size: inherit; letter-spacing: 0; }
+/* the row is one big button: tile, topic and progress, chip, ring, chevron */
+.unit-row {
+  display: grid; grid-template-columns: 44px minmax(0, 1fr) auto auto; grid-template-areas: "tile text ring chev" "tile level ring chev";
+  align-items: center; column-gap: var(--s3); row-gap: 4px; width: 100%; min-height: 68px; padding: 10px;
+  border: 0; border-radius: var(--r2); background: none; text-align: left;
+}
+.unit-row .tile { grid-area: tile; }
+.unit-text { grid-area: text; min-width: 0; display: flex; flex-direction: column; }
+.unit-topic { font-size: var(--fs-lg); font-weight: 500; line-height: 1.3; letter-spacing: -.01em; }
+.unit-progress { font-size: var(--fs-sm); color: var(--muted); }
+.unit-row .level { grid-area: level; justify-self: start; }
+.unit-ring { grid-area: ring; display: flex; align-items: center; gap: var(--s2); font-size: var(--fs-sm); }
+.unit-ring .pct { min-width: 2.6em; }
+.unit-row .chev { grid-area: chev; width: 32px; height: 32px; }
+.unit-row[aria-expanded="true"] .chev { background: var(--pill-bg); color: var(--pill-ink); }
+.unit-row[aria-expanded="true"] .chev svg { transform: rotate(-90deg); }
+/* closed units hide their links, except when a search matches one of them */
+.unit:not(.open) .uchips { display: none; }
+.unit:has(.uchip.is-hit) .uchips { display: flex; }
+
+/* links to each topic of the unit */
+.uchips { list-style: none; margin: 0 0 0 66px; padding: 0 10px 12px 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.uchip {
+  display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap); padding: 0 14px 0 12px; max-width: 100%;
+  border-radius: var(--r3); color: var(--ink); text-decoration: none; background: var(--surface-2); font-size: var(--fs-sm);
+  border: 1px solid transparent; transition: background var(--fast), border-color var(--fast);
+}
+.uchip:hover { background: var(--surface-3); }
+.uchip > svg { width: 16px; height: 16px; color: var(--muted); }
+.uchip-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.uchip-seen { display: none; color: var(--ok); }
+.uchip-seen svg { width: 16px; height: 16px; stroke-width: 2.4; }
+.uchip.is-seen .uchip-seen { display: inline-flex; }
+.uchip.is-hit { border-color: var(--accent); background: var(--accent-soft); }
+
+/* phones: chips go under the tile too */
+@media (max-width: 559px) {
+  .uchips { margin-left: 0; padding-left: 10px; }
+  .unit-row .level, .unit-ring .pct { display: none; }
+  .trends { order: 1; }       /* phones: the overview comes before the long unit list */
+  .units-card { order: 2; }
+  .unit-row { grid-template-areas: "tile text ring chev" "tile text ring chev"; }
+}
+
+/* ---- tablet and up: bento grid ---- */
+@media (min-width: 700px) {
+  .hello h2 { font-size: 2.25rem; }
+  .bento { gap: 16px; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .hero, .units-card, .stats { grid-column: 1 / -1; }
+  /* tablets: study areas and the chart side by side, under the stats */
+  .areas-card, .trends { grid-column: span 6; }
+  .hero { order: 1; } .stats { order: 2; } .areas-card { order: 3; } .trends { order: 4; } .units-card { order: 5; }
+  .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .act-body { grid-template-columns: auto minmax(0, 1fr); gap: var(--s4); }
+  .months { justify-content: flex-end; }
+  .activity { padding: var(--s5); }
+}
+@media (min-width: 1100px) {
+  .hero { grid-column: span 8; }
+  .areas-card { grid-column: span 4; order: 2; }
+  .stats { order: 3; } .units-card { order: 4; } .trends { order: 5; }
+  .units-card { grid-column: span 7; }
+  .unit-row { grid-template-columns: 44px minmax(0, 1fr) auto auto auto; grid-template-areas: "tile text level ring chev"; min-height: 64px; }
+  .unit-row .level { justify-self: end; }
+  .trends { grid-column: span 5; align-self: start; position: sticky; top: 16px; }
+}
+@media (min-width: 900px) {
+  .home-search { display: none; }   /* the sidebar has search on desktop */
+}
+
+/* planned areas in the "Study areas" card */
+.row.soon { margin: 0; width: 100%; padding: 8px 0; }
+.row.soon:hover { background: none; box-shadow: none; transform: none; }
+.row.soon .tile, .row.soon .row-title { opacity: .7; }
+
+/* ---- very wide screens: continue, areas and chart in one row; stats; then the unit path in two columns ---- */
+@media (min-width: 1500px) {
+  .hero { order: 1; grid-column: span 6; }
+  .areas-card { order: 2; grid-column: span 3; }
+  .trends { order: 3; grid-column: span 3; position: static; align-self: stretch; }
+  .stats { order: 4; }
+  .units-card { order: 5; grid-column: 1 / -1; }
+  .path { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; align-items: start; }
+}
