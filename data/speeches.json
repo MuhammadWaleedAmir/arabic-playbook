@@ -1,7 +1,7 @@
 [
  {
   "id": "s1",
-  "title": "My classroom (about 3 minutes)",
+  "title": "My classroom",
   "minutes": 3,
   "personal": false,
   "unit": 21,
@@ -240,7 +240,7 @@
  },
  {
   "id": "s2",
-  "title": "My house and my room (about 3 minutes)",
+  "title": "My house and my room",
   "minutes": 3,
   "personal": false,
   "unit": 21,
@@ -455,7 +455,7 @@
  },
  {
   "id": "s3",
-  "title": "My university, in the past (about 5 minutes, lesson words only)",
+  "title": "My university, in the past",
   "minutes": 5,
   "personal": true,
   "unit": 23,
@@ -848,7 +848,7 @@
  },
  {
   "id": "s4",
-  "title": "My day and my work (about 4 minutes, lesson words only)",
+  "title": "My day and my work",
   "minutes": 4,
   "personal": true,
   "unit": 24,

@@ -1,6 +1,6 @@
 # Arabic Playbook
 
-An offline-first Arabic study app (for the textbook Al-Arabiyya Bayna Yadayka). Plain HTML, CSS and JavaScript, no build step, hosted on GitHub Pages. Stage 1 (data) is done. The app itself comes next.
+An offline-first Arabic study app (for the textbook Al-Arabiyya Bayna Yadayka). Plain HTML, CSS and JavaScript, no build step, hosted on GitHub Pages. Stages 1 (data) and 2 (app shell) are done.
 
 ## Data (`data/`)
 - `words.json`: the one word bank. One entry per form and meaning.
@@ -19,10 +19,13 @@ python3 tools/validate.py   # run before every commit
 - `lemma` is a stem key, not a root. `type` is a first guess.
 
 ## Run locally
-`python3 -m http.server` in this folder, then open http://localhost:8000 (the app arrives in stage 2).
+`python3 -m http.server` in this folder, then open http://localhost:8000 .
 
 ## Add content
 Put a JSON file in `inbox/`, then ask Claude to add it. It reuses word IDs, adds new words, runs the validator and moves the file to `inbox/done/`.
 
 ## Deploy
 GitHub Pages from the repo root. All paths are relative. (Not set up yet.)
+
+## Tests
+`python3 tests/ui_test.py` (Playwright for Python). Screenshots go to `test-results/`.

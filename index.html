@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arabic Playbook</title>
+<meta name="description" content="Arabic vocabulary, practice dialogues and speeches for Al-Arabiyya Bayna Yadayka.">
+<link rel="stylesheet" href="css/app.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+
+<header>
+  <h1>Arabic Playbook</h1>
+  <p>Al-Arabiyya Bayna Yadayka: vocabulary, practice dialogues and speeches</p>
+  <button type="button" id="theme-btn" class="tb theme" aria-label="Change theme">Theme: auto</button>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Sections">
+  <button class="tab-btn active" role="tab" id="tab-vocab" aria-controls="vocab" aria-selected="true" data-target="vocab">Vocabulary</button>
+  <button class="tab-btn" role="tab" id="tab-practice" aria-controls="practice" aria-selected="false" data-target="practice">Practice Test</button>
+  <button class="tab-btn" role="tab" id="tab-speech" aria-controls="speech" aria-selected="false" data-target="speech">Speeches</button>
+</nav>
+
+<main>
+  <section id="vocab" class="panel active" role="tabpanel" aria-labelledby="tab-vocab"></section>
+  <section id="practice" class="panel hide-ar" role="tabpanel" aria-labelledby="tab-practice" hidden></section>
+  <section id="speech" class="panel" role="tabpanel" aria-labelledby="tab-speech" hidden></section>
+  <p id="status" class="note" role="status">Loading...</p>
+</main>
+
+<footer>Al-Arabiyya Bayna Yadayka</footer>
+</body>
+</html>

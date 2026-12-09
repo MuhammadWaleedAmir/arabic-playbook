@@ -285,7 +285,7 @@ def main():
         mins = re.search(r"about (\d+) minutes", title)
         body = sc.find("div", "sec-body")
         notes = [clean(n.text()) for n in body.children("div", "note")]
-        s = {"id": f"s{i}", "title": re.sub(r"^Part \d+:\s*", "", title),
+        s = {"id": f"s{i}", "title": re.sub(r"\s*\(about \d+ minutes[^)]*\)", "", re.sub(r"^Part \d+:\s*", "", title)),
              "minutes": int(mins.group(1)) if mins else None,
              "personal": i >= 3, "unit": None,
              "notes": notes,
