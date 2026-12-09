@@ -1,6 +1,6 @@
 # Arabic Playbook
 
-An offline-first Arabic study app (for the textbook Al-Arabiyya Bayna Yadayka). Plain HTML, CSS and JavaScript, no build step, hosted on GitHub Pages. Stages 1 to 5 (data, app shell, offline, redesign, grammar) are done.
+An offline-first Arabic study app (for the textbook Al-Arabiyya Bayna Yadayka). Plain HTML, CSS and JavaScript, no build step, hosted on GitHub Pages. All stages are done: data, app shell, offline, redesign, grammar, dictionary, personalization, study tools.
 
 ## Data (`data/`)
 - `words.json`: the one word bank. One entry per form and meaning.
@@ -34,3 +34,14 @@ GitHub Pages from the repo root. All paths are relative. (Not set up yet.)
 
 ## Dictionary (stage 6)
 Tap or hover any Arabic word to see a card (Arabic, how to say it, English, Urdu, unit, speak). The Dictionary area searches Arabic, English and Urdu. Language setting: English, Urdu or both. Code: js/dict.js, css/dict.css.
+
+## Personalization (stage 7)
+My profile asks a few skippable questions and builds your own speech from the answers (js/personal.js, js/profile.js). Answers stay in the browser; Download and Load profile move them. Reading size (Arabic and text) is set there too (js/prefs.js).
+
+## Study tools (stage 8)
+- Flashcards (js/cards.js, js/srs.js): spaced repetition with Leitner boxes, 10 new cards a day, a "Words to fix" list for missed words. Progress is saved in the browser.
+- Presenting mode (js/present.js): the Present button in a speech opens big Arabic, one sentence at a time, a countdown timer, English hidden until you ask.
+- Audio: the speaker buttons are switched off (SPEAK in js/dict.js). Per-word recorded audio is planned.
+
+## Local server
+`python3 tools/serve.py` serves the app with no caching, so the browser always shows the latest files.

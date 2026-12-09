@@ -3,6 +3,7 @@ import { loadData } from "./data.js";
 import { renderVocab, renderPractice, renderSpeeches, renderGrammar } from "./views.js";
 import { renderHome } from "./home.js";
 import { renderDictionary, setupWordCard } from "./dict.js";
+import { renderCards } from "./cards.js";
 import { buildIndex, setupNav } from "./nav.js";
 import { applySizes } from "./prefs.js";
 import { renderProfile, renderMySpeech, setupProfileCard } from "./profile.js";
@@ -101,13 +102,14 @@ async function start() {
     renderSpeeches($("#speech"), data);
     renderGrammar($("#grammar"), data);
     renderDictionary($("#dictionary"), data);
+    renderCards($("#cards"), data);
     renderProfile($("#profile"), data);
     setupProfileCard();
     renderMySpeech($("#my-speech"), data);
     setupWordCard(data);
     setupToolbars();
     $$("[data-count]").forEach((el) => {
-      el.textContent = el.dataset.count === "dictionary" ? data.words.length.toLocaleString("en") : items.filter((it) => it.area === el.dataset.count).length;
+      el.textContent = el.dataset.count === "dictionary" || el.dataset.count === "cards" ? data.words.length.toLocaleString("en") : items.filter((it) => it.area === el.dataset.count).length;
     });
     setupNav(data, items, showArea);
     measureToolbar();

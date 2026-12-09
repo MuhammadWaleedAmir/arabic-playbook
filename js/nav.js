@@ -5,7 +5,7 @@ import { logDay } from "./home.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
-export const AREA_NAMES = { home: "Home", vocab: "Vocabulary", practice: "Practice", speech: "Speeches", grammar: "Grammar", dictionary: "Dictionary", profile: "My profile" };
+export const AREA_NAMES = { home: "Home", vocab: "Vocabulary", practice: "Practice", speech: "Speeches", grammar: "Grammar", dictionary: "Dictionary", cards: "Flashcards", profile: "My profile" };
 const LAST_KEY = "ap-last";
 const SEEN_KEY = "ap-seen";
 
@@ -49,7 +49,7 @@ export function setupNav(data, items, showArea) {
   function filter() {
     const q = (inputs[0].value || "").trim().toLowerCase();
     const hit = (it) => text(it).includes(q);
-    const onHome = (area === "home" || area === "dictionary" || area === "profile") && !q;
+    const onHome = (area === "home" || area === "dictionary" || area === "cards" || area === "profile") && !q;
     let shown = 0;
     $$("li", outline).forEach((li) => {
       const it = byId.get(li.dataset.id);

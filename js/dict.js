@@ -149,7 +149,7 @@ function setLang(v) {
 }
 
 // ---- meaning lines: English and/or Urdu, depending on the setting ----
-const meanings = (w) => [
+export const meanings = (w) => [
   h("p", { class: "m-en" }, w.en),
   w.ur && h("p", { class: "m-ur", lang: "ur", dir: "rtl" }, w.ur),
 ];

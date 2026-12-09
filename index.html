@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="css/dict.css">
 <link rel="stylesheet" href="css/profile.css">
 <link rel="stylesheet" href="css/about.css">
+<link rel="stylesheet" href="css/cards.css">
 <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -83,12 +84,20 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM4 21V5M9 8h6"/></svg>
         <span>Dictionary</span><span class="count" data-count="dictionary"></span>
       </button>
+      <button type="button" data-area="cards">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h12v12H4zM8 3h12v12"/></svg>
+        <span>Flashcards</span><span class="count" data-count="cards"></span>
+      </button>
     </nav>
     <!-- phone drawer only: areas that are not in the bottom bar -->
     <nav class="areas phone-only" aria-label="More areas">
       <button type="button" data-area="dictionary">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM4 21V5M9 8h6"/></svg>
         <span>Dictionary</span><span class="count" data-count="dictionary"></span>
+      </button>
+      <button type="button" data-area="cards">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h12v12H4zM8 3h12v12"/></svg>
+        <span>Flashcards</span><span class="count" data-count="cards"></span>
       </button>
     </nav>
 
@@ -118,6 +127,7 @@
     <section id="speech" class="panel" aria-labelledby="h-speech" hidden></section>
     <section id="grammar" class="panel" aria-labelledby="h-grammar" hidden></section>
     <section id="dictionary" class="panel" aria-labelledby="h-dictionary" hidden></section>
+    <section id="cards" class="panel" aria-labelledby="h-cards" hidden></section>
     <section id="profile" class="panel" aria-labelledby="h-profile" hidden></section>
     <div id="status" class="status" role="status">
       <span class="sr-only">Loading...</span>

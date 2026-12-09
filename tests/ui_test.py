@@ -263,6 +263,79 @@ def run_profile(b, base, name, scheme):
     ctx.close()
 
 
+def run_study(b, base, name, scheme):
+    """Stage 8: flashcards (queue, rating, Again comes back, mistakes list, done) and presenting mode."""
+    tag = f"{name} {scheme} study"
+    ctx = b.new_context(viewport=SIZES[name], color_scheme=scheme, reduced_motion="reduce", service_workers="block")
+    page = ctx.new_page()
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("console", lambda m: m.type == "error" and errors.append(m.text))
+    page.goto(base)
+    page.wait_for_selector("#home .unit.near")
+    if page.locator("#menu-btn").is_visible():
+        page.click("#menu-btn")
+    area(page, "cards")
+    check(page.locator("#cards").is_visible(), f"{tag}: Flashcards opens")
+    check(page.locator("#cards .fc-stat").first.inner_text().split()[0] == "0", f"{tag}: nothing due on day one")
+    check("10" in page.locator("#cards .fc-go").inner_text(), f"{tag}: 10 new cards offered")
+    page.click("#cards .fc-go")
+    check(page.locator("#cards .fc-ar").is_visible(), f"{tag}: first card shows Arabic")
+    check(page.locator("#cards .fc-rate").count() == 0, f"{tag}: answer is hidden at first")
+    page.click("#cards .fc-flip")
+    check(page.locator("#cards .fc-rate").count() == 3, f"{tag}: three rating buttons after Show answer")
+    check(page.locator("#cards .fc-back .fc-tr").count() == 1, f"{tag}: back shows how to say it")
+    page.click("#cards [data-g=again]")
+    check(page.locator("#cards .fc-count").inner_text() == "10 left", f"{tag}: Again keeps the card in the session")
+    for _ in range(40):
+        if page.locator("#cards .fc-done").count():
+            break
+        if page.locator("#cards .fc-flip").count():
+            page.keyboard.press("Space")
+        page.keyboard.press("2")
+    check(page.locator("#cards .fc-done").is_visible(), f"{tag}: session finishes")
+    page.click("#cards .fc-done .pill")
+    check(page.locator("#cards .fc-go").count() == 0, f"{tag}: nothing more today after 10 new cards")
+    check(page.locator("#cards .fc-list li").count() == 1, f"{tag}: a missed card stays in Words to fix until it is known")
+    check(no_sideways(page), f"{tag}: flashcards no sideways scroll")
+    # a word missed and left unknown shows up in "Words to fix"
+    page.evaluate("localStorage.clear()")
+    page.reload()
+    page.wait_for_selector("#home .unit.near")
+    if page.locator("#menu-btn").is_visible():
+        page.click("#menu-btn")
+    area(page, "cards")
+    page.click("#cards .fc-go")
+    page.click("#cards .fc-flip")
+    page.click("#cards [data-g=again]")
+    page.click("#cards .fc-top .icon-btn")
+    check(page.locator("#cards .fc-list li").count() == 1, f"{tag}: a missed word waits in Words to fix")
+
+    # presenting mode
+    area(page, "speech")
+    page.locator("#speech details.sec > summary").first.click()
+    page.locator("#speech .present-btn").first.click()
+    dlg = page.locator(".pr-dialog")
+    check(dlg.is_visible() and page.locator(".pr-ar").inner_text().strip() != "", f"{tag}: presenting mode shows big Arabic")
+    check(not page.locator(".pr-en").is_visible(), f"{tag}: English is hidden at first")
+    first = page.locator(".pr-ar").inner_text()
+    page.click(".pr-foot .pr-nav >> nth=1")
+    check(page.locator(".pr-ar").inner_text() != first and page.locator(".pr-count").inner_text().startswith("2 /"), f"{tag}: Next moves to sentence 2")
+    page.keyboard.press("e")
+    check(page.locator(".pr-en").is_visible(), f"{tag}: E shows English")
+    page.click(".pr-play")
+    page.wait_for_timeout(1300)
+    check(page.locator(".pr-timer").inner_text() in ("2:59", "2:58"), f"{tag}: timer counts down from 3:00")
+    check(no_sideways(page), f"{tag}: presenting no sideways scroll")
+    page.keyboard.press("Escape")
+    check(not dlg.is_visible(), f"{tag}: Escape closes presenting mode")
+    page.evaluate("document.documentElement.style.fontSize = '200%'")
+    area(page, "home")
+    check(no_sideways(page), f"{tag}: Home has no sideways scroll at 200% text")
+    check(not errors, f"{tag}: no console errors {errors[:2]}")
+    ctx.close()
+
+
 def run_about(b, base, name, scheme):
     """About the developer: Home card and sidebar chip open one dialog, Escape closes it, no empty links."""
     tag = f"{name} {scheme} about"
@@ -321,6 +394,7 @@ def main():
                 run(b, base, name, scheme)
                 run_profile(b, base, name, scheme)
                 run_about(b, base, name, scheme)
+                run_study(b, base, name, scheme)
         b.close()
     srv.shutdown()
     print("\nFAILED" if fails else "\nall ok", len(fails) or "")

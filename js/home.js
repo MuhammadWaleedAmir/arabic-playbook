@@ -7,6 +7,7 @@ import { flower, updateFlower, activity, streak, dayKey } from "./charts.js";
 import { lookedCount } from "./dict.js";
 import { answeredSteps } from "./profile.js";
 import { aboutCard, shareCard } from "./about.js";
+import { startedCount } from "./srs.js";
 
 const KIND = { vocab: "Words", practice: "Dialogue", speech: "Speech", grammar: "Grammar" };
 const AREAS = [
@@ -15,12 +16,11 @@ const AREAS = [
   { id: "speech", name: "Speeches", tint: "t3", unit: "speeches" },
   { id: "grammar", name: "Grammar", tint: "t4", unit: "topics" },
   { id: "dictionary", name: "Dictionary", tint: "t5", unit: "words", sub: "words looked up" },
+  { id: "cards", name: "Flashcards", tint: "t5", unit: "words", sub: "words started" },
   { id: "profile", name: "My profile", tint: "t3", unit: "steps", sub: "steps answered" },
 ];
 // planned areas, shown greyed out so students know what is coming
-const SOON = [
-  { name: "Flashcards", sub: "Review words every day", tint: "t5", icon: "M4 7h12v12H4zM8 3h12v12" },
-];
+const SOON = [];
 const DAYS_KEY = "ap-days";
 const BARS = "M6 18v-4M12 18V10M18 18V6";
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -71,7 +71,7 @@ function areasCard(items, words) {
         h("span", { class: `tile ${a.tint}` }, icon(ICON[a.id])),
         h("span", { class: "row-text" }, h("span", { class: "row-title" }, a.name),
           h("span", { class: "row-sub" }, h("span", { "data-opened": a.id }, "0"), ` ${a.sub || "opened"}`)),
-        h("span", { class: "row-num" }, a.id === "dictionary" ? words : a.id === "profile" ? 4 : items.filter((it) => it.area === a.id).length, h("span", { class: "sr-only" }, ` ${a.unit}`))))),
+        h("span", { class: "row-num" }, a.id === "dictionary" || a.id === "cards" ? words : a.id === "profile" ? 4 : items.filter((it) => it.area === a.id).length, h("span", { class: "sr-only" }, ` ${a.unit}`))))),
       SOON.map((a) => h("li", { class: "row soon" },
         h("span", { class: `tile ${a.tint}` }, icon(a.icon)),
         h("span", { class: "row-text" }, h("span", { class: "row-title" }, a.name), h("span", { class: "row-sub" }, a.sub)),
@@ -83,7 +83,7 @@ function trendsCard() {
     h("div", { class: "card-head" }, h("h2", { id: "trends-title" }, icon(ICON.star), "Progress overview")),
     h("div", { class: "flower-wrap" }),
     h("ul", { class: "sr-only", id: "trends-list" }),
-    h("p", { class: "card-sub soon-note" }, "Flashcards are coming soon."));
+    h("p", { class: "card-sub soon-note" }, "Each petal fills as you study that area."));
 }
 
 // A unit row: number tile, topic, topic count chip, ring. Below it: links to each topic.
@@ -194,6 +194,7 @@ export function renderHome(root, data, items) {
   // looking up a word updates the Dictionary numbers and petal
   const again = () => update(root, data, items, new Set(JSON.parse(localStorage.getItem("ap-seen") || "[]")), fl);
   document.addEventListener("lookup", again);
+  document.addEventListener("cards", again);
   document.addEventListener("profile", again);   // My profile answers count on the Study areas row
 }
 
@@ -206,7 +207,7 @@ function petals(items, seen, words) {
   };
   return [
     { label: "Vocabulary", value: share("vocab") }, { label: "Practice", value: share("practice") },
-    { label: "Speeches", value: share("speech") }, { label: "Flashcards", value: null },
+    { label: "Speeches", value: share("speech") }, { label: "Flashcards", value: Math.min(1, startedCount() / words) },
     { label: "Dictionary", value: lookedShare(words) }, { label: "Grammar", value: share("grammar") },
   ];
 }
@@ -241,7 +242,7 @@ function update(root, data, items, seen, fl) {
   $("#act-summary").textContent = `You studied on ${act.count} days in the last three months.`;
 
   AREAS.forEach((a) => $$(`[data-opened="${a.id}"]`).forEach((el) => {
-    el.textContent = a.id === "dictionary" ? lookedCount() : a.id === "profile" ? answeredSteps() : items.filter((it) => it.area === a.id && seen.has(it.id)).length;
+    el.textContent = a.id === "dictionary" ? lookedCount() : a.id === "cards" ? startedCount() : a.id === "profile" ? answeredSteps() : items.filter((it) => it.area === a.id && seen.has(it.id)).length;
   }));
   const ps = petals(items, seen, data.words.length);
   updateFlower(fl, ps);

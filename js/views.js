@@ -1,6 +1,7 @@
 // Draws Vocabulary, Practice and Speeches from the data. Nothing here knows any Arabic text.
 import { h } from "./dom.js";
 import { tappable, wordSpan, speakBtn } from "./dict.js";
+import { presentButton } from "./present.js";
 
 export const secId = (id) => `sec-${id}`;
 
@@ -28,6 +29,7 @@ export const ICON = {
   path: "M5 21V4M5 4h11l-2 4 2 4H5",
   grammar: "M4 5h16M4 10h10M4 15h16M4 20h8",
   dictionary: "M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM4 21V5M9 8h6",
+  cards: "M4 7h12v12H4zM8 3h12v12",
   flame: "M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 2 1.5 3 2.5 3 0-3-1-5 0-8z",
   profile: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0",
 };
@@ -147,6 +149,7 @@ export function speechSection(sp, item, meta, wordById, extra = []) {
   return section(item, meta, [
     ...extra,
     ...sp.notes.map(note),
+    h("div", { class: "present-row" }, presentButton(sp), h("p", { class: "ab-muted" }, "Practise out loud: big Arabic, one sentence at a time, with a timer.")),
     h("details", { class: "answer whole" }, h("summary", {}, "Show the whole speech in one go"),
       h("div", { class: "speak-row" },
         h("p", { class: "arabic-answer", lang: "ar", dir: "rtl" }, tappable(whole, sp.sentences.flatMap((s) => s.words), wordById)),

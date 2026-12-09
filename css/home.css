@@ -190,3 +190,13 @@
   .path { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; align-items: start; }
 }
 .flower .c5 { stop-color: #e2b13c; }
+
+/* big text (200%): nothing on Home may push the page sideways */
+.legend { flex-wrap: wrap; }
+.activity { overflow-x: auto; }
+.rows .row { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.row-text { min-width: 0; }
+.rows, .path { grid-template-columns: minmax(0, 1fr); }
+.unit, .unit-row, .row-text, .unit-text { min-width: 0; }
+.uchips { flex-wrap: wrap; }
+.uchips li, .uchip { min-width: 0; max-width: 100%; }
