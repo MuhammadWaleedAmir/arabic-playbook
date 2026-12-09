@@ -1,0 +1,1112 @@
+[
+ {
+  "id": "s1",
+  "title": "My classroom (about 3 minutes)",
+  "minutes": 3,
+  "personal": false,
+  "unit": 21,
+  "notes": [
+   "20 sentences. Speak each one slowly, about 9 seconds per sentence, and you reach 3 minutes. Tap Word by word if a sentence feels hard."
+  ],
+  "sentences": [
+   {
+    "en": "Peace be upon you. I am Muhammad.",
+    "ar": "السَّلَامُ عَلَيْكُمْ. أَنَا مُحَمَّدٌ.",
+    "words": [
+     "w_as_salamu",
+     "w_alaykum_upon_you",
+     "w_ana_i_am",
+     "w_muhammadun"
+    ]
+   },
+   {
+    "en": "This is my classroom.",
+    "ar": "هَذَا صَفِّي.",
+    "words": [
+     "w_hadha",
+     "w_saffi"
+    ]
+   },
+   {
+    "en": "The classroom is big and beautiful.",
+    "ar": "الصَّفُّ كَبِيرٌ وَجَمِيلٌ.",
+    "words": [
+     "w_as_saffu",
+     "w_kabirun",
+     "w_wa_jamilun"
+    ]
+   },
+   {
+    "en": "In the classroom there is a teacher and students.",
+    "ar": "فِي الصَّفِّ مُعَلِّمٌ وَطُلَّابٌ.",
+    "words": [
+     "w_fi",
+     "w_as_saffi",
+     "w_muallimun",
+     "w_wa_tullabun"
+    ]
+   },
+   {
+    "en": "The teacher is in front of the students.",
+    "ar": "الْمُعَلِّمُ أَمَامَ الطُّلَّابِ.",
+    "words": [
+     "w_al_muallimu",
+     "w_amama",
+     "w_at_tullabi"
+    ]
+   },
+   {
+    "en": "On the board there are words and questions.",
+    "ar": "عَلَى اللَّوْحَةِ كَلِمَاتٌ وَأَسْئِلَةٌ.",
+    "words": [
+     "w_ala",
+     "w_al_lawhati",
+     "w_kalimatun",
+     "w_wa_asilatun"
+    ]
+   },
+   {
+    "en": "The student writes in the notebook with the pen.",
+    "ar": "الطَّالِبُ يَكْتُبُ فِي الدَّفْتَرِ بِالْقَلَمِ.",
+    "words": [
+     "w_at_talibu",
+     "w_yaktubu",
+     "w_fi",
+     "w_ad_daftari",
+     "w_bil_qalami"
+    ]
+   },
+   {
+    "en": "My bag is on the chair.",
+    "ar": "حَقِيبَتِي عَلَى الْكُرْسِيِّ.",
+    "words": [
+     "w_haqibati",
+     "w_ala",
+     "w_al_kursiyyi"
+    ]
+   },
+   {
+    "en": "In the bag there are books, a notebook and a pen.",
+    "ar": "فِي الْحَقِيبَةِ كُتُبٌ وَدَفْتَرٌ وَقَلَمٌ.",
+    "words": [
+     "w_fi",
+     "w_al_haqibati",
+     "w_kutubun",
+     "w_wa_daftarun",
+     "w_wa_qalamun"
+    ]
+   },
+   {
+    "en": "Study is five days in the week.",
+    "ar": "الدِّرَاسَةُ خَمْسَةُ أَيَّامٍ فِي الْأُسْبُوعِ.",
+    "words": [
+     "w_ad_dirasatu",
+     "w_khamsatu",
+     "w_ayyamin",
+     "w_fi",
+     "w_al_usbui"
+    ]
+   },
+   {
+    "en": "Saturday, Sunday, Monday, Tuesday and Wednesday.",
+    "ar": "يَوْمُ السَّبْتِ وَيَوْمُ الْأَحَدِ وَيَوْمُ الْإِثْنَيْنِ وَيَوْمُ الثُّلَاثَاءِ وَيَوْمُ الْأَرْبِعَاءِ.",
+    "words": [
+     "w_yawmu_day_of",
+     "w_as_sabti",
+     "w_wa_yawmu",
+     "w_al_ahadi",
+     "w_wa_yawmu",
+     "w_al_ithnayni",
+     "w_wa_yawmu",
+     "w_ath_thulathai",
+     "w_wa_yawmu",
+     "w_al_arbiai"
+    ]
+   },
+   {
+    "en": "The holiday is Thursday and Friday.",
+    "ar": "الْعُطْلَةُ يَوْمُ الْخَمِيسِ وَيَوْمُ الْجُمُعَةِ.",
+    "words": [
+     "w_al_utlatu",
+     "w_yawmu_day_of",
+     "w_al_khamisi_thursday",
+     "w_wa_yawmu",
+     "w_al_jumuati"
+    ]
+   },
+   {
+    "en": "The subjects: Islamic culture, Arabic, maths, science and computer.",
+    "ar": "الْمَوَادُّ الدِّرَاسِيَّةُ: الثَّقَافَةُ الْإِسْلَامِيَّةُ وَاللُّغَةُ الْعَرَبِيَّةُ وَالرِّيَاضِيَّاتُ وَالْعُلُومُ وَالْحَاسُوبُ.",
+    "words": [
+     "w_al_mawaddu",
+     "w_ad_dirasiyyatu",
+     "w_ath_thaqafatu",
+     "w_al_islamiyyatu",
+     "w_wal_lughatu",
+     "w_al_arabiyyatu",
+     "w_war_riyadiyyatu_and_maths",
+     "w_wal_ulumu",
+     "w_wal_hasubu"
+    ]
+   },
+   {
+    "en": "I like the Arabic language and computer.",
+    "ar": "أَنَا أُحِبُّ اللُّغَةَ الْعَرَبِيَّةَ وَالْحَاسُوبَ.",
+    "words": [
+     "w_ana_i_am",
+     "w_uhibbu",
+     "w_al_lugha",
+     "w_al_arabiyyata",
+     "w_wal_hasuba"
+    ]
+   },
+   {
+    "en": "In the lesson we read the lesson and write the words.",
+    "ar": "فِي الْحِصَّةِ نَقْرَأُ الدَّرْسَ وَنَكْتُبُ الْكَلِمَاتِ.",
+    "words": [
+     "w_fi",
+     "w_al_hissati",
+     "w_naqrau",
+     "w_ad_darsa",
+     "w_wa_naktubu",
+     "w_al_kalimati"
+    ]
+   },
+   {
+    "en": "At break time we play football in the schoolyard.",
+    "ar": "فِي وَقْتِ الِاسْتِرَاحَةِ نَلْعَبُ كُرَةَ الْقَدَمِ فِي سَاحَةِ الْمَدْرَسَةِ.",
+    "words": [
+     "w_fi",
+     "w_waqti_time_of",
+     "w_al_istirahati",
+     "w_nalabu",
+     "w_kurata_ball_of",
+     "w_al_qadami",
+     "w_fi",
+     "w_sahati_yard_of",
+     "w_al_madrasati"
+    ]
+   },
+   {
+    "en": "When do the exams start? In the month of Shaban.",
+    "ar": "مَتَى تَبْدَأُ الِاخْتِبَارَاتُ؟ فِي شَهْرِ شَعْبَانَ.",
+    "words": [
+     "w_mata",
+     "w_tabdau",
+     "w_al_ikhtibaratu",
+     "w_fi",
+     "w_shahri",
+     "w_shabana"
+    ]
+   },
+   {
+    "en": "And when does the school year end? In the month of Ramadan.",
+    "ar": "وَمَتَى يَنْتَهِي الْعَامُ الدِّرَاسِيُّ؟ فِي شَهْرِ رَمَضَانَ.",
+    "words": [
+     "w_wa_mata",
+     "w_yantahi",
+     "w_al_amu",
+     "w_ad_dirasiyyu",
+     "w_fi",
+     "w_shahri",
+     "w_ramadana"
+    ]
+   },
+   {
+    "en": "The holiday is three months. Praise be to God, the holiday is long.",
+    "ar": "الْعُطْلَةُ ثَلَاثَةُ أَشْهُرٍ. الْحَمْدُ لِلَّهِ، الْعُطْلَةُ طَوِيلَةٌ.",
+    "words": [
+     "w_al_utlatu",
+     "w_thalathatu",
+     "w_ashhurin",
+     "w_al_hamdu",
+     "w_lillahi",
+     "w_al_utlatu",
+     "w_tawilatun"
+    ]
+   },
+   {
+    "en": "The lesson started and the teacher came. Thank you.",
+    "ar": "بَدَأَتِ الْحِصَّةُ، وَجَاءَ الْمُعَلِّمُ. شُكْرًا.",
+    "words": [
+     "w_badaati",
+     "w_al_hissatu",
+     "w_wa_jaa",
+     "w_al_muallimu",
+     "w_shukran_thank_you"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s2",
+  "title": "My house and my room (about 3 minutes)",
+  "minutes": 3,
+  "personal": false,
+  "unit": 21,
+  "notes": [
+   "20 sentences, same pace. Change any detail to match your real home (for example شَقَّة for apartment)."
+  ],
+  "sentences": [
+   {
+    "en": "Peace be upon you. I am Muhammad.",
+    "ar": "السَّلَامُ عَلَيْكُمْ. أَنَا مُحَمَّدٌ.",
+    "words": [
+     "w_as_salamu",
+     "w_alaykum_upon_you",
+     "w_ana_i_am",
+     "w_muhammadun"
+    ]
+   },
+   {
+    "en": "I live in Lahore, in Pakistan.",
+    "ar": "أَسْكُنُ فِي لَاهُورَ، فِي بَاكِسْتَانَ.",
+    "words": [
+     "w_askunu",
+     "w_fi",
+     "w_lahura",
+     "w_fi",
+     "w_bakistana"
+    ]
+   },
+   {
+    "en": "I live in a house.",
+    "ar": "أَسْكُنُ فِي بَيْتٍ.",
+    "words": [
+     "w_askunu",
+     "w_fi",
+     "w_baytin"
+    ]
+   },
+   {
+    "en": "My house is beautiful.",
+    "ar": "بَيْتِي جَمِيلٌ.",
+    "words": [
+     "w_bayti",
+     "w_jamilun"
+    ]
+   },
+   {
+    "en": "In the house there is a bedroom, a living room, a kitchen and a bathroom.",
+    "ar": "فِي الْبَيْتِ غُرْفَةُ نَوْمٍ وَغُرْفَةُ جُلُوسٍ وَمَطْبَخٌ وَحَمَّامٌ.",
+    "words": [
+     "w_fi",
+     "w_al_bayti",
+     "w_ghurfatu_nawmin",
+     "w_wa_ghurfatu_julusin",
+     "w_wa_matbakhun",
+     "w_wa_hammamun"
+    ]
+   },
+   {
+    "en": "This is the door of the house.",
+    "ar": "هَذَا بَابُ الْبَيْتِ.",
+    "words": [
+     "w_hadha",
+     "w_babu_door_of",
+     "w_al_bayti"
+    ]
+   },
+   {
+    "en": "In the living room there is a sofa and a carpet.",
+    "ar": "فِي غُرْفَةِ الْجُلُوسِ أَرِيكَةٌ وَسَجَّادَةٌ.",
+    "words": [
+     "w_fi",
+     "w_ghurfati",
+     "w_al_julusi_the_sitting",
+     "w_arikatun",
+     "w_wa_sajjadatun"
+    ]
+   },
+   {
+    "en": "The sofa is big and beautiful.",
+    "ar": "الْأَرِيكَةُ كَبِيرَةٌ وَجَمِيلَةٌ.",
+    "words": [
+     "w_al_arikatu",
+     "w_kabiratun",
+     "w_wa_jamilatun"
+    ]
+   },
+   {
+    "en": "In the kitchen there is a fridge and an oven.",
+    "ar": "فِي الْمَطْبَخِ ثَلَّاجَةٌ وَفُرْنٌ.",
+    "words": [
+     "w_fi",
+     "w_al_matbakhi",
+     "w_thallajatun",
+     "w_wa_furnun"
+    ]
+   },
+   {
+    "en": "In the bathroom there is a mirror and a water heater.",
+    "ar": "فِي الْحَمَّامِ مِرْآةٌ وَسَخَّانٌ.",
+    "words": [
+     "w_fi",
+     "w_al_hammami_the_bathroom",
+     "w_miratun",
+     "w_wa_sakhkhanun"
+    ]
+   },
+   {
+    "en": "This is my room.",
+    "ar": "هَذِهِ غُرْفَتِي.",
+    "words": [
+     "w_hadhihi_this_f",
+     "w_ghurfati_my_room"
+    ]
+   },
+   {
+    "en": "In my room there is a bed, a curtain and a mirror.",
+    "ar": "فِي غُرْفَتِي سَرِيرٌ وَسِتَارَةٌ وَمِرْآةٌ.",
+    "words": [
+     "w_fi",
+     "w_ghurfati_my_room",
+     "w_sarirun",
+     "w_wa_sitaratun",
+     "w_wa_miratun"
+    ]
+   },
+   {
+    "en": "And in it there is a desk, a chair and a computer.",
+    "ar": "وَفِيهَا مَكْتَبٌ وَكُرْسِيٌّ وَحَاسُوبٌ.",
+    "words": [
+     "w_wa_fiha",
+     "w_maktabun",
+     "w_wa_kursiyyun",
+     "w_wa_hasubun"
+    ]
+   },
+   {
+    "en": "My room is beautiful.",
+    "ar": "غُرْفَتِي جَمِيلَةٌ.",
+    "words": [
+     "w_ghurfati_my_room",
+     "w_jamilatun_beautiful_f"
+    ]
+   },
+   {
+    "en": "I sleep on the bed.",
+    "ar": "أَنَامُ عَلَى السَّرِيرِ.",
+    "words": [
+     "w_anamu",
+     "w_ala",
+     "w_as_sariri"
+    ]
+   },
+   {
+    "en": "I am a programmer, I work at home.",
+    "ar": "أَنَا مُبَرْمِجٌ، أَعْمَلُ فِي الْبَيْتِ.",
+    "words": [
+     "w_ana_i_am",
+     "w_mubarmijun",
+     "w_amalu",
+     "w_fi",
+     "w_al_bayti"
+    ]
+   },
+   {
+    "en": "I work in my room on the computer at night.",
+    "ar": "أَعْمَلُ فِي غُرْفَتِي عَلَى الْحَاسُوبِ فِي اللَّيْلِ.",
+    "words": [
+     "w_amalu",
+     "w_fi",
+     "w_ghurfati_my_room",
+     "w_ala",
+     "w_al_hasubi",
+     "w_fi",
+     "w_al_layli"
+    ]
+   },
+   {
+    "en": "I pray Isha at home.",
+    "ar": "أُصَلِّي الْعِشَاءَ فِي الْبَيْتِ.",
+    "words": [
+     "w_usalli",
+     "w_al_ishaa",
+     "w_fi",
+     "w_al_bayti"
+    ]
+   },
+   {
+    "en": "And you, where do you live? Do you live in a house?",
+    "ar": "وَأَنْتَ، أَيْنَ تَسْكُنُ؟ هَلْ تَسْكُنُ فِي بَيْتٍ؟",
+    "words": [
+     "w_wa_anta",
+     "w_ayna",
+     "w_taskunu",
+     "w_hal",
+     "w_taskunu",
+     "w_fi",
+     "w_baytin"
+    ]
+   },
+   {
+    "en": "I love my house. Praise be to God. Thank you.",
+    "ar": "أُحِبُّ بَيْتِي. الْحَمْدُ لِلَّهِ. شُكْرًا.",
+    "words": [
+     "w_uhibbu",
+     "w_bayti",
+     "w_al_hamdu",
+     "w_lillahi",
+     "w_shukran_thank_you"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s3",
+  "title": "My university, in the past (about 5 minutes, lesson words only)",
+  "minutes": 5,
+  "personal": true,
+  "unit": 23,
+  "notes": [
+   "34 sentences, about 9 seconds each, so you pass 3 minutes with room to spare. Every word comes from your lessons (with endings like my, and, the, and past endings like تُ). Muhammad, Lahore and Minhaj are names. The school day, bus, library and lab words come from the newest lesson. \"Computer engineer\" is as close as the lessons allow to software engineer."
+  ],
+  "sentences": [
+   {
+    "en": "Peace be upon you. Welcome.",
+    "ar": "السَّلَامُ عَلَيْكُمْ. أَهْلًا وَسَهْلًا.",
+    "words": [
+     "w_as_salamu",
+     "w_alaykum_upon_you",
+     "w_ahlan",
+     "w_wa_sahlan"
+    ]
+   },
+   {
+    "en": "My name is Muhammad. I am Pakistani.",
+    "ar": "اِسْمِي مُحَمَّدٌ. أَنَا بَاكِسْتَانِيٌّ.",
+    "words": [
+     "w_ismi_my_name",
+     "w_muhammadun",
+     "w_ana_i_am",
+     "w_bakistaniyyun"
+    ]
+   },
+   {
+    "en": "I am from Pakistan.",
+    "ar": "أَنَا مِنْ بَاكِسْتَانَ.",
+    "words": [
+     "w_ana_i_am",
+     "w_min",
+     "w_bakistana"
+    ]
+   },
+   {
+    "en": "I live in Lahore.",
+    "ar": "أَسْكُنُ فِي لَاهُورَ.",
+    "words": [
+     "w_askunu",
+     "w_fi",
+     "w_lahura"
+    ]
+   },
+   {
+    "en": "I was a student at Minhaj ul Quran University.",
+    "ar": "كُنْتُ طَالِبًا فِي جَامِعَةِ مِنْهَاجِ الْقُرْآنِ.",
+    "words": [
+     "w_kuntu",
+     "w_taliban",
+     "w_fi",
+     "w_jamiati",
+     "w_minhaji",
+     "w_al_qurani"
+    ]
+   },
+   {
+    "en": "The university was big and beautiful.",
+    "ar": "كَانَتِ الْجَامِعَةُ كَبِيرَةً وَجَمِيلَةً.",
+    "words": [
+     "w_kanati",
+     "w_al_jamiatu",
+     "w_kabiratan_big_f",
+     "w_wa_jamilatan_and_beautiful"
+    ]
+   },
+   {
+    "en": "The university was far from the house.",
+    "ar": "كَانَتِ الْجَامِعَةُ بَعِيدَةً عَنِ الْبَيْتِ.",
+    "words": [
+     "w_kanati",
+     "w_al_jamiatu",
+     "w_baidatan",
+     "w_ani_from",
+     "w_al_bayti"
+    ]
+   },
+   {
+    "en": "I studied in the College of Computer.",
+    "ar": "دَرَسْتُ فِي كُلِّيَّةِ الْحَاسُوبِ.",
+    "words": [
+     "w_darastu",
+     "w_fi",
+     "w_kulliyyati",
+     "w_al_hasubi"
+    ]
+   },
+   {
+    "en": "The hour was six in the morning, and the time was early.",
+    "ar": "كَانَتِ السَّاعَةُ السَّادِسَةَ صَبَاحًا، وَكَانَ الْوَقْتُ مُبَكِّرًا.",
+    "words": [
+     "w_kanati",
+     "w_as_saatu",
+     "w_as_sadisata",
+     "w_sabahan",
+     "w_wa_kana",
+     "w_al_waqtu",
+     "w_mubakkiran"
+    ]
+   },
+   {
+    "en": "I went to the university by bus.",
+    "ar": "ذَهَبْتُ إِلَى الْجَامِعَةِ بِالْحَافِلَةِ.",
+    "words": [
+     "w_dhahabtu",
+     "w_ila",
+     "w_al_jamiati_the_university",
+     "w_bi_l_hafilati"
+    ]
+   },
+   {
+    "en": "The school day began at eight in the morning.",
+    "ar": "بَدَأَ الْيَوْمُ الدِّرَاسِيُّ السَّاعَةَ الثَّامِنَةَ صَبَاحًا.",
+    "words": [
+     "w_badaa_began",
+     "w_al_yawmu",
+     "w_ad_dirasiyyu",
+     "w_as_saata",
+     "w_ath_thaminata",
+     "w_sabahan"
+    ]
+   },
+   {
+    "en": "And it ended at two in the afternoon.",
+    "ar": "وَانْتَهَى السَّاعَةَ الثَّانِيَةَ ظُهْرًا.",
+    "words": [
+     "w_wa_intaha",
+     "w_as_saata",
+     "w_ath_thaniyata",
+     "w_zuhran"
+    ]
+   },
+   {
+    "en": "I studied six lessons in the day.",
+    "ar": "دَرَسْتُ سِتَّ حِصَصٍ فِي الْيَوْمِ.",
+    "words": [
+     "w_darastu",
+     "w_sitta",
+     "w_hisasin",
+     "w_fi",
+     "w_al_yawmi"
+    ]
+   },
+   {
+    "en": "Study was five days in the week.",
+    "ar": "كَانَتِ الدِّرَاسَةُ خَمْسَةَ أَيَّامٍ فِي الْأُسْبُوعِ.",
+    "words": [
+     "w_kanati",
+     "w_ad_dirasatu",
+     "w_khamsata",
+     "w_ayyamin",
+     "w_fi",
+     "w_al_usbui"
+    ]
+   },
+   {
+    "en": "The holiday was Saturday and Sunday.",
+    "ar": "وَكَانَتِ الْعُطْلَةُ يَوْمَ السَّبْتِ وَيَوْمَ الْأَحَدِ.",
+    "words": [
+     "w_wa_kanati",
+     "w_al_utlatu",
+     "w_yawma_day_of",
+     "w_as_sabti",
+     "w_wa_yawma",
+     "w_al_ahadi"
+    ]
+   },
+   {
+    "en": "In the university there was a mosque and a restaurant.",
+    "ar": "كَانَ فِي الْجَامِعَةِ مَسْجِدٌ وَمَطْعَمٌ.",
+    "words": [
+     "w_kana",
+     "w_fi",
+     "w_al_jamiati_the_university",
+     "w_masjidun",
+     "w_wa_matamun"
+    ]
+   },
+   {
+    "en": "In the university there was a library and a lab.",
+    "ar": "كَانَ فِي الْجَامِعَةِ مَكْتَبَةٌ وَمُخْتَبَرٌ.",
+    "words": [
+     "w_kana",
+     "w_fi",
+     "w_al_jamiati_the_university",
+     "w_maktabatun",
+     "w_wa_mukhtabarun"
+    ]
+   },
+   {
+    "en": "At break I went to the library or to the lab.",
+    "ar": "فِي الِاسْتِرَاحَةِ ذَهَبْتُ إِلَى الْمَكْتَبَةِ، أَوْ إِلَى الْمُخْتَبَرِ.",
+    "words": [
+     "w_fi",
+     "w_al_istirahati",
+     "w_dhahabtu",
+     "w_ila",
+     "w_al_maktabati",
+     "w_aw",
+     "w_ila",
+     "w_al_mukhtabari"
+    ]
+   },
+   {
+    "en": "I prayed Dhuhr and Asr in the mosque.",
+    "ar": "صَلَّيْتُ الظُّهْرَ وَالْعَصْرَ فِي الْمَسْجِدِ.",
+    "words": [
+     "w_sallaytu",
+     "w_az_zuhra",
+     "w_wal_asra",
+     "w_fi",
+     "w_al_masjidi_the_mosque"
+    ]
+   },
+   {
+    "en": "At break time I sat in the university yard.",
+    "ar": "جَلَسْتُ فِي سَاحَةِ الْجَامِعَةِ فِي وَقْتِ الِاسْتِرَاحَةِ.",
+    "words": [
+     "w_jalastu",
+     "w_fi",
+     "w_sahati_yard_of",
+     "w_al_jamiati_the_university",
+     "w_fi",
+     "w_waqti_time_of",
+     "w_al_istirahati"
+    ]
+   },
+   {
+    "en": "In the classroom there was a chair, a board, a teacher and students.",
+    "ar": "كَانَ فِي الْفَصْلِ كُرْسِيٌّ وَلَوْحَةٌ وَمُعَلِّمٌ وَطُلَّابٌ.",
+    "words": [
+     "w_kana",
+     "w_fi",
+     "w_al_fasli",
+     "w_kursiyyun",
+     "w_wa_lawhatun",
+     "w_wa_muallimun",
+     "w_wa_tullabun"
+    ]
+   },
+   {
+    "en": "My teacher was good.",
+    "ar": "كَانَ مُعَلِّمِي طَيِّبًا.",
+    "words": [
+     "w_kana",
+     "w_muallimi",
+     "w_tayyiban"
+    ]
+   },
+   {
+    "en": "I wrote the lesson in the notebook with the pen.",
+    "ar": "كَتَبْتُ الدَّرْسَ فِي الدَّفْتَرِ بِالْقَلَمِ.",
+    "words": [
+     "w_katabtu",
+     "w_ad_darsa",
+     "w_fi",
+     "w_ad_daftari",
+     "w_bil_qalami"
+    ]
+   },
+   {
+    "en": "In my bag there were books, a notebook and a pen.",
+    "ar": "كَانَ فِي حَقِيبَتِي كُتُبٌ وَدَفْتَرٌ وَقَلَمٌ.",
+    "words": [
+     "w_kana",
+     "w_fi",
+     "w_haqibati",
+     "w_kutubun",
+     "w_wa_daftarun",
+     "w_wa_qalamun"
+    ]
+   },
+   {
+    "en": "I studied maths, science, computer and Arabic.",
+    "ar": "دَرَسْتُ الرِّيَاضِيَّاتِ وَالْعُلُومَ وَالْحَاسُوبَ وَاللُّغَةَ الْعَرَبِيَّةَ.",
+    "words": [
+     "w_darastu",
+     "w_ar_riyadiyyati",
+     "w_wal_uluma",
+     "w_wal_hasuba",
+     "w_wal_lugha",
+     "w_al_arabiyyata"
+    ]
+   },
+   {
+    "en": "I had a friend at the university.",
+    "ar": "كَانَ لِي صَدِيقٌ فِي الْجَامِعَةِ.",
+    "words": [
+     "w_kana",
+     "w_li",
+     "w_sadiqun",
+     "w_fi",
+     "w_al_jamiati_the_university"
+    ]
+   },
+   {
+    "en": "My friend was a student in the College of Medicine.",
+    "ar": "كَانَ صَدِيقِي طَالِبًا فِي كُلِّيَّةِ الطِّبِّ.",
+    "words": [
+     "w_kana",
+     "w_sadiqi",
+     "w_taliban",
+     "w_fi",
+     "w_kulliyyati",
+     "w_at_tibbi"
+    ]
+   },
+   {
+    "en": "I met my classmates at the university.",
+    "ar": "قَابَلْتُ زُمَلَائِي فِي الْجَامِعَةِ.",
+    "words": [
+     "w_qabaltu",
+     "w_zumalai",
+     "w_fi",
+     "w_al_jamiati_the_university"
+    ]
+   },
+   {
+    "en": "Today I am a computer engineer.",
+    "ar": "الْيَوْمَ أَنَا مُهَنْدِسُ حَاسُوبٍ.",
+    "words": [
+     "w_al_yawma",
+     "w_ana_i_am",
+     "w_muhandisu",
+     "w_hasubin"
+    ]
+   },
+   {
+    "en": "I work at home at night.",
+    "ar": "أَعْمَلُ فِي الْبَيْتِ فِي اللَّيْلِ.",
+    "words": [
+     "w_amalu",
+     "w_fi",
+     "w_al_bayti",
+     "w_fi",
+     "w_al_layli"
+    ]
+   },
+   {
+    "en": "I work from six in the evening to three in the morning.",
+    "ar": "أَعْمَلُ مِنَ السَّاعَةِ السَّادِسَةِ مَسَاءً إِلَى السَّاعَةِ الثَّالِثَةِ صَبَاحًا.",
+    "words": [
+     "w_amalu",
+     "w_mina",
+     "w_as_saati",
+     "w_as_sadisati",
+     "w_masaan",
+     "w_ila",
+     "w_as_saati",
+     "w_ath_thalithati",
+     "w_sabahan"
+    ]
+   },
+   {
+    "en": "And you, in which college do you study?",
+    "ar": "وَأَنْتَ، فِي أَيِّ كُلِّيَّةٍ تَدْرُسُ؟",
+    "words": [
+     "w_wa_anta",
+     "w_fi",
+     "w_ayyi",
+     "w_kulliyyatin",
+     "w_tadrusu"
+    ]
+   },
+   {
+    "en": "And how many lessons do you study in the day?",
+    "ar": "وَكَمْ حِصَّةً تَدْرُسُ فِي الْيَوْمِ؟",
+    "words": [
+     "w_wa_kam",
+     "w_hissatan",
+     "w_tadrusu",
+     "w_fi",
+     "w_al_yawmi"
+    ]
+   },
+   {
+    "en": "My university was beautiful. Praise be to God. Thank you.",
+    "ar": "كَانَتْ جَامِعَتِي جَمِيلَةً. الْحَمْدُ لِلَّهِ. شُكْرًا.",
+    "words": [
+     "w_kanat",
+     "w_jamiati_my_university",
+     "w_jamilatan",
+     "w_al_hamdu",
+     "w_lillahi",
+     "w_shukran_thank_you"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s4",
+  "title": "My day and my work (about 4 minutes, lesson words only)",
+  "minutes": 4,
+  "personal": true,
+  "unit": 24,
+  "notes": [
+   "23 sentences, about 9 seconds each, so you pass 3 minutes with room to spare. It follows your day: wake up, meals, prayers, work, night, sleep. Work words (hours, I like my work) come from the newest dialogue. Online, two meals, chicken, meat and eggs are new words added at your request. The times are my guesses, so change them to your real day."
+  ],
+  "sentences": [
+   {
+    "en": "Peace be upon you. Welcome.",
+    "ar": "السَّلَامُ عَلَيْكُمْ. أَهْلًا وَسَهْلًا.",
+    "words": [
+     "w_as_salamu_the_peace",
+     "w_alaykum_upon_you",
+     "w_ahlan",
+     "w_wa_sahlan"
+    ]
+   },
+   {
+    "en": "My name is Muhammad. I am from Pakistan.",
+    "ar": "اِسْمِي مُحَمَّدٌ. أَنَا مِنْ بَاكِسْتَانَ.",
+    "words": [
+     "w_ismi_my_name",
+     "w_muhammadun",
+     "w_ana",
+     "w_min",
+     "w_bakistana"
+    ]
+   },
+   {
+    "en": "I live in Lahore.",
+    "ar": "أَسْكُنُ فِي لَاهُورَ.",
+    "words": [
+     "w_askunu",
+     "w_fi",
+     "w_lahura"
+    ]
+   },
+   {
+    "en": "This is my day and this is my work.",
+    "ar": "هَذَا يَوْمِي وَهَذَا عَمَلِي.",
+    "words": [
+     "w_hadha",
+     "w_yawmi",
+     "w_wa_hadha",
+     "w_amali"
+    ]
+   },
+   {
+    "en": "I wake up at eleven in the morning.",
+    "ar": "أَسْتَيْقِظُ السَّاعَةَ الْحَادِيَةَ عَشْرَةَ صَبَاحًا.",
+    "words": [
+     "w_astayqizu",
+     "w_as_saata",
+     "w_al_hadiyata",
+     "w_ashrata",
+     "w_sabahan"
+    ]
+   },
+   {
+    "en": "I read the Quran.",
+    "ar": "أَقْرَأُ الْقُرْآنَ.",
+    "words": [
+     "w_aqrau",
+     "w_al_qurana_the_quran"
+    ]
+   },
+   {
+    "en": "I eat two meals in the day.",
+    "ar": "آكُلُ وَجْبَتَيْنِ فِي الْيَوْمِ.",
+    "words": [
+     "w_akulu",
+     "w_wajbatayni",
+     "w_fi",
+     "w_al_yawmi"
+    ]
+   },
+   {
+    "en": "I eat chicken, meat and eggs.",
+    "ar": "آكُلُ الدَّجَاجَ وَاللَّحْمَ وَالْبَيْضَ.",
+    "words": [
+     "w_akulu",
+     "w_ad_dajaja",
+     "w_wal_lahma",
+     "w_wal_bayda"
+    ]
+   },
+   {
+    "en": "I pray Dhuhr, Asr and Maghrib in the mosque.",
+    "ar": "أُصَلِّي الظُّهْرَ وَالْعَصْرَ وَالْمَغْرِبَ فِي الْمَسْجِدِ.",
+    "words": [
+     "w_usalli",
+     "w_az_zuhra",
+     "w_wal_asra",
+     "w_wal_maghriba",
+     "w_fi",
+     "w_al_masjidi_the_mosque"
+    ]
+   },
+   {
+    "en": "I work as a computer engineer.",
+    "ar": "أَعْمَلُ مُهَنْدِسَ حَاسُوبٍ.",
+    "words": [
+     "w_amalu",
+     "w_muhandisa",
+     "w_hasubin"
+    ]
+   },
+   {
+    "en": "I work at home, in my room, on the computer.",
+    "ar": "أَعْمَلُ فِي الْبَيْتِ، فِي غُرْفَتِي، عَلَى الْحَاسُوبِ.",
+    "words": [
+     "w_amalu",
+     "w_fi",
+     "w_al_bayti",
+     "w_fi",
+     "w_ghurfati_my_room",
+     "w_ala",
+     "w_al_hasubi"
+    ]
+   },
+   {
+    "en": "I work online.",
+    "ar": "أَعْمَلُ عَبْرَ الْإِنْتَرْنِتِ.",
+    "words": [
+     "w_amalu",
+     "w_abra",
+     "w_al_intirniti"
+    ]
+   },
+   {
+    "en": "I work at night, from six in the evening to three in the morning.",
+    "ar": "أَعْمَلُ فِي اللَّيْلِ، مِنَ السَّاعَةِ السَّادِسَةِ مَسَاءً إِلَى السَّاعَةِ الثَّالِثَةِ صَبَاحًا.",
+    "words": [
+     "w_amalu",
+     "w_fi",
+     "w_al_layli",
+     "w_mina",
+     "w_as_saati",
+     "w_as_sadisati",
+     "w_masaan",
+     "w_ila",
+     "w_as_saati",
+     "w_ath_thalithati",
+     "w_sabahan"
+    ]
+   },
+   {
+    "en": "I work eight or nine hours in the day.",
+    "ar": "أَعْمَلُ ثَمَانِيَ سَاعَاتٍ أَوْ تِسْعَ سَاعَاتٍ فِي الْيَوْمِ.",
+    "words": [
+     "w_amalu",
+     "w_thamaniya",
+     "w_saatin",
+     "w_aw",
+     "w_tisa",
+     "w_saatin",
+     "w_fi",
+     "w_al_yawmi"
+    ]
+   },
+   {
+    "en": "I pray Isha at home.",
+    "ar": "أُصَلِّي الْعِشَاءَ فِي الْبَيْتِ.",
+    "words": [
+     "w_usalli",
+     "w_al_ishaa",
+     "w_fi",
+     "w_al_bayti"
+    ]
+   },
+   {
+    "en": "Sometimes I pray Fajr in the mosque, and sometimes at home.",
+    "ar": "أَحْيَانًا أُصَلِّي الْفَجْرَ فِي الْمَسْجِدِ، وَأَحْيَانًا فِي الْبَيْتِ.",
+    "words": [
+     "w_ahyanan",
+     "w_usalli",
+     "w_al_fajra",
+     "w_fi",
+     "w_al_masjidi_the_mosque",
+     "w_wa_ahyanan",
+     "w_fi",
+     "w_al_bayti"
+    ]
+   },
+   {
+    "en": "After the Fajr prayer I sleep.",
+    "ar": "بَعْدَ صَلَاةِ الْفَجْرِ أَنَامُ.",
+    "words": [
+     "w_bada_after",
+     "w_salati",
+     "w_al_fajri_the_dawn",
+     "w_anamu"
+    ]
+   },
+   {
+    "en": "I like my work.",
+    "ar": "أُحِبُّ عَمَلِي.",
+    "words": [
+     "w_uhibbu",
+     "w_amali"
+    ]
+   },
+   {
+    "en": "On Friday I pray Jumuah in the big mosque.",
+    "ar": "يَوْمَ الْجُمُعَةِ أُصَلِّي الْجُمُعَةَ فِي الْمَسْجِدِ الْكَبِيرِ.",
+    "words": [
+     "w_yawma",
+     "w_al_jumuati",
+     "w_usalli",
+     "w_al_jumuata",
+     "w_fi",
+     "w_al_masjidi_the_mosque",
+     "w_al_kabiri"
+    ]
+   },
+   {
+    "en": "Do you like your work?",
+    "ar": "هَلْ تُحِبُّ عَمَلَكَ؟",
+    "words": [
+     "w_hal",
+     "w_tuhibbu",
+     "w_amalaka"
+    ]
+   },
+   {
+    "en": "What do you do? And where do you work?",
+    "ar": "مَاذَا تَعْمَلُ أَنْتَ؟ وَأَيْنَ تَعْمَلُ؟",
+    "words": [
+     "w_madha",
+     "w_tamalu",
+     "w_anta",
+     "w_wa_ayna",
+     "w_tamalu"
+    ]
+   },
+   {
+    "en": "And how many hours do you work in the day?",
+    "ar": "وَكَمْ سَاعَةً تَعْمَلُ أَنْتَ فِي الْيَوْمِ؟",
+    "words": [
+     "w_wa_kam",
+     "w_saatan",
+     "w_tamalu",
+     "w_anta",
+     "w_fi",
+     "w_al_yawmi"
+    ]
+   },
+   {
+    "en": "Praise be to God. Thank you. Goodbye.",
+    "ar": "الْحَمْدُ لِلَّهِ. شُكْرًا. مَعَ السَّلَامَةِ.",
+    "words": [
+     "w_al_hamdu",
+     "w_lillahi",
+     "w_shukran",
+     "w_maa",
+     "w_as_salamati"
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,1885 @@
+[
+ {
+  "id": "g01",
+  "title": "Greetings & set phrases",
+  "unit": 1,
+  "rows": [
+   {
+    "word": "w_as_salamu_alaykum"
+   },
+   {
+    "word": "w_wa_alaykumu_s_salam"
+   },
+   {
+    "words": [
+     "w_kayfa_haluka",
+     "w_haluki"
+    ],
+    "en": "How are you? (m / f)"
+   },
+   {
+    "word": "w_bi_khayr_fine_well"
+   },
+   {
+    "word": "w_al_hamdu_lillah"
+   },
+   {
+    "word": "w_ahlan_wa_sahlan"
+   },
+   {
+    "word": "w_maa_s_salamah"
+   },
+   {
+    "word": "w_ma_shaa_llah"
+   },
+   {
+    "word": "w_salla_llahu_alayhi_wa_sallam"
+   },
+   {
+    "word": "w_allahu_akbar"
+   },
+   {
+    "words": [
+     "w_naam",
+     "w_la"
+    ],
+    "en": "Yes / No"
+   },
+   {
+    "word": "w_shukran_thank_you"
+   },
+   {
+    "word": "w_min_fadlika"
+   },
+   {
+    "word": "w_tafaddal"
+   },
+   {
+    "word": "w_udkhul"
+   },
+   {
+    "word": "w_ayya_khidmah"
+   },
+   {
+    "word": "w_hayya_bina"
+   }
+  ]
+ },
+ {
+  "id": "g02",
+  "title": "Pronouns & pointing words",
+  "unit": 1,
+  "rows": [
+   {
+    "word": "w_ana"
+   },
+   {
+    "words": [
+     "w_anta_you_m",
+     "w_anti"
+    ],
+    "en": "You (m / f)"
+   },
+   {
+    "words": [
+     "w_huwa",
+     "w_hiya"
+    ],
+    "en": "He / She"
+   },
+   {
+    "words": [
+     "w_hadha_this_m",
+     "w_hadhihi_this_f"
+    ],
+    "en": "This (m / f)"
+   },
+   {
+    "word": "w_ladayna"
+   }
+  ]
+ },
+ {
+  "id": "g03",
+  "title": "Question words",
+  "unit": 1,
+  "rows": [
+   {
+    "words": [
+     "w_ma",
+     "w_madha"
+    ],
+    "en": "What"
+   },
+   {
+    "word": "w_man"
+   },
+   {
+    "words": [
+     "w_ayna",
+     "w_min_ayna"
+    ],
+    "en": "Where / From where"
+   },
+   {
+    "word": "w_kayfa"
+   },
+   {
+    "word": "w_hal_yes_no_questio"
+   },
+   {
+    "word": "w_kam"
+   },
+   {
+    "word": "w_ayy"
+   }
+  ]
+ },
+ {
+  "id": "g04",
+  "title": "Small words",
+  "unit": 1,
+  "rows": [
+   {
+    "word": "w_wa"
+   },
+   {
+    "word": "w_min"
+   },
+   {
+    "word": "w_fi"
+   },
+   {
+    "word": "w_ila"
+   },
+   {
+    "word": "w_li_for"
+   },
+   {
+    "word": "w_bi"
+   },
+   {
+    "word": "w_maa"
+   }
+  ]
+ },
+ {
+  "id": "g05",
+  "title": "Name & nationality",
+  "unit": 1,
+  "rows": [
+   {
+    "words": [
+     "w_ism",
+     "w_ismi_my_name"
+    ],
+    "en": "Name / my name"
+   },
+   {
+    "words": [
+     "w_ismuka_your_name_m",
+     "w_ismuki"
+    ],
+    "en": "Your name (m / f)"
+   },
+   {
+    "word": "w_jinsiyyah"
+   },
+   {
+    "word": "w_hal_condition_stat"
+   }
+  ]
+ },
+ {
+  "id": "g06",
+  "title": "Countries & nationalities",
+  "unit": 2,
+  "kind": "grid",
+  "headers": [
+   "Country",
+   "Nationality (m)",
+   "Nationality (f)"
+  ],
+  "rows": [
+   [
+    {
+     "ar": "بَاكِسْتَان"
+    },
+    {
+     "ar": "بَاكِسْتَانِيّ"
+    },
+    {
+     "ar": "بَاكِسْتَانِيَّة"
+    }
+   ],
+   [
+    {
+     "ar": "تُرْكِيَا"
+    },
+    {
+     "ar": "تُرْكِيّ"
+    },
+    {
+     "ar": "تُرْكِيَّة"
+    }
+   ],
+   [
+    {
+     "ar": "مِصْر"
+    },
+    {
+     "ar": "مِصْرِيّ"
+    },
+    {
+     "ar": "مِصْرِيَّة"
+    }
+   ],
+   [
+    {
+     "ar": "سُورِيَا"
+    },
+    {
+     "ar": "سُورِيّ"
+    },
+    {
+     "ar": "سُورِيَّة"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "g07",
+  "title": "Family",
+  "unit": 3,
+  "rows": [
+   {
+    "words": [
+     "w_usrah",
+     "w_usrati"
+    ],
+    "en": "Family / my family"
+   },
+   {
+    "word": "w_surah"
+   },
+   {
+    "word": "w_shajarah"
+   },
+   {
+    "words": [
+     "w_walid_father",
+     "w_walidi"
+    ],
+    "en": "Father / my father"
+   },
+   {
+    "words": [
+     "w_walidah",
+     "w_walidati"
+    ],
+    "en": "Mother / my mother"
+   },
+   {
+    "words": [
+     "w_akh",
+     "w_akhi"
+    ],
+    "en": "Brother / my brother"
+   },
+   {
+    "words": [
+     "w_ukht",
+     "w_ukhti"
+    ],
+    "en": "Sister / my sister"
+   },
+   {
+    "words": [
+     "w_jadd",
+     "w_jaddi_mine"
+    ],
+    "en": "Grandfather / mine"
+   },
+   {
+    "words": [
+     "w_jaddah",
+     "w_jaddati_mine"
+    ],
+    "en": "Grandmother / mine"
+   },
+   {
+    "words": [
+     "w_amm",
+     "w_ammah"
+    ],
+    "en": "Uncle / Aunt (father's side)"
+   },
+   {
+    "words": [
+     "w_ibn",
+     "w_ibnah"
+    ],
+    "en": "Son / Daughter"
+   },
+   {
+    "word": "w_al_awlad"
+   },
+   {
+    "words": [
+     "w_sadiq",
+     "w_sadiqah"
+    ],
+    "en": "Friend (m / f)"
+   },
+   {
+    "word": "w_ar_rasul"
+   }
+  ]
+ },
+ {
+  "id": "g08",
+  "title": "\"His ___\" endings",
+  "unit": 4,
+  "rows": [
+   {
+    "word": "w_waliduhu"
+   },
+   {
+    "word": "w_walidatuhu"
+   },
+   {
+    "word": "w_jadduhu"
+   },
+   {
+    "word": "w_ammuhu"
+   },
+   {
+    "word": "w_ammatuhu"
+   },
+   {
+    "word": "w_ibnuhu"
+   },
+   {
+    "word": "w_ibnatuhu"
+   }
+  ]
+ },
+ {
+  "id": "g09",
+  "title": "Jobs",
+  "unit": 3,
+  "kind": "grid",
+  "headers": [
+   "Male",
+   "Female",
+   "English"
+  ],
+  "rows": [
+   [
+    {
+     "ar": "مُدَرِّس"
+    },
+    {
+     "ar": "مُدَرِّسَة"
+    },
+    {
+     "en": "Teacher"
+    }
+   ],
+   [
+    {
+     "ar": "مُعَلِّم"
+    },
+    {
+     "ar": "مُعَلِّمَة"
+    },
+    {
+     "en": "Teacher"
+    }
+   ],
+   [
+    {
+     "ar": "مُهَنْدِس"
+    },
+    {
+     "ar": "مُهَنْدِسَة"
+    },
+    {
+     "en": "Engineer"
+    }
+   ],
+   [
+    {
+     "ar": "طَبِيب"
+    },
+    {
+     "ar": "طَبِيبَة"
+    },
+    {
+     "en": "Doctor"
+    }
+   ],
+   [
+    {
+     "ar": "طَالِب"
+    },
+    {
+     "ar": "طَالِبَة"
+    },
+    {
+     "en": "Student"
+    }
+   ],
+   [
+    {
+     "ar": "مُسْتَأْجِر"
+    },
+    {
+     "ar": "—"
+    },
+    {
+     "en": "Tenant"
+    }
+   ],
+   [
+    {
+     "ar": "مُؤَجِّر"
+    },
+    {
+     "ar": "—"
+    },
+    {
+     "en": "Landlord"
+    }
+   ],
+   [
+    {
+     "ar": "مُشْتَرِي"
+    },
+    {
+     "ar": "—"
+    },
+    {
+     "en": "Buyer"
+    }
+   ],
+   [
+    {
+     "ar": "بَائِع"
+    },
+    {
+     "ar": "—"
+    },
+    {
+     "en": "Seller"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "g10",
+  "title": "Places & home",
+  "unit": 6,
+  "rows": [
+   {
+    "words": [
+     "w_bayt",
+     "w_shaqqah"
+    ],
+    "en": "House / apartment"
+   },
+   {
+    "words": [
+     "w_ghurfah",
+     "w_ghuraf"
+    ],
+    "en": "Room / rooms"
+   },
+   {
+    "word": "w_ghurfat_an_nawm"
+   },
+   {
+    "word": "w_ghurfat_al_julus"
+   },
+   {
+    "word": "w_matbakh"
+   },
+   {
+    "word": "w_hammam"
+   },
+   {
+    "word": "w_musalla"
+   },
+   {
+    "word": "w_bab"
+   },
+   {
+    "word": "w_dawr"
+   },
+   {
+    "word": "w_hayy"
+   },
+   {
+    "words": [
+     "w_matar",
+     "w_jamiah"
+    ],
+    "en": "Airport / University"
+   },
+   {
+    "word": "w_masjid"
+   },
+   {
+    "word": "w_raqm"
+   }
+  ]
+ },
+ {
+  "id": "g11",
+  "title": "Furniture & things",
+  "unit": 8,
+  "rows": [
+   {
+    "word": "w_athath"
+   },
+   {
+    "word": "w_sarir"
+   },
+   {
+    "word": "w_sitarah"
+   },
+   {
+    "word": "w_arikah"
+   },
+   {
+    "word": "w_sajjadah"
+   },
+   {
+    "word": "w_furn"
+   },
+   {
+    "word": "w_thallajah"
+   },
+   {
+    "word": "w_sakhkhan"
+   },
+   {
+    "word": "w_mirah"
+   },
+   {
+    "word": "w_mitaf"
+   },
+   {
+    "word": "w_nazzarah"
+   },
+   {
+    "word": "w_shay"
+   },
+   {
+    "word": "w_al_quran"
+   },
+   {
+    "words": [
+     "w_adhan",
+     "w_al_fajr"
+    ],
+    "en": "Call to prayer / dawn"
+   }
+  ]
+ },
+ {
+  "id": "g12",
+  "title": "Describing words & numbers",
+  "unit": 8,
+  "rows": [
+   {
+    "words": [
+     "w_jamil",
+     "w_jamilah"
+    ],
+    "en": "Beautiful (m / f)"
+   },
+   {
+    "words": [
+     "w_akhar",
+     "w_bad"
+    ],
+    "en": "Other / Some"
+   },
+   {
+    "words": [
+     "w_khams",
+     "w_al_khamis"
+    ],
+    "en": "Five / the fifth"
+   },
+   {
+    "words": [
+     "w_khamsah",
+     "w_tisah"
+    ],
+    "en": "5 / 9"
+   }
+  ]
+ },
+ {
+  "id": "g13",
+  "title": "Verbs",
+  "unit": 10,
+  "rows": [
+   {
+    "words": [
+     "w_askunu",
+     "w_taskunu"
+    ],
+    "en": "I live / you live"
+   },
+   {
+    "words": [
+     "w_uridu",
+     "w_turidu"
+    ],
+    "en": "I want / you want"
+   },
+   {
+    "word": "w_yatawaddau_he_makes_wudu"
+   },
+   {
+    "word": "w_yaqrau_he_reads"
+   },
+   {
+    "word": "w_tusalli_she_prays"
+   },
+   {
+    "word": "w_mushahadah"
+   }
+  ]
+ },
+ {
+  "id": "g14",
+  "title": "Daily routine verbs (Chapter 4)",
+  "unit": 10,
+  "rows": [
+   {
+    "words": [
+     "w_astayqizu",
+     "w_tastayqizu"
+    ],
+    "en": "I wake up / you wake up"
+   },
+   {
+    "words": [
+     "w_usalli",
+     "w_tusalli_you_pray"
+    ],
+    "en": "I pray / you pray"
+   },
+   {
+    "words": [
+     "w_anamu",
+     "w_tanamu"
+    ],
+    "en": "I sleep / you sleep"
+   },
+   {
+    "words": [
+     "w_afalu",
+     "w_tafalu"
+    ],
+    "en": "I do / you do"
+   },
+   {
+    "word": "w_aqrau"
+   },
+   {
+    "words": [
+     "w_adhhabu",
+     "w_tadhhabu"
+    ],
+    "en": "I go / you go"
+   },
+   {
+    "word": "w_ghasaltu"
+   },
+   {
+    "word": "w_nazzaftu"
+   },
+   {
+    "word": "w_labistu"
+   },
+   {
+    "word": "w_wadatu"
+   },
+   {
+    "word": "w_katabtu"
+   },
+   {
+    "word": "w_jalastu"
+   },
+   {
+    "word": "w_dakhaltu"
+   },
+   {
+    "word": "w_qabaltu"
+   },
+   {
+    "word": "w_laibtu"
+   },
+   {
+    "word": "w_raaytu"
+   },
+   {
+    "word": "w_ajabtu"
+   },
+   {
+    "word": "w_saalana"
+   },
+   {
+    "words": [
+     "w_qala",
+     "w_qalat"
+    ],
+    "en": "he said / she said"
+   },
+   {
+    "word": "w_atatni"
+   },
+   {
+    "word": "w_badaa"
+   },
+   {
+    "word": "w_taallamna"
+   },
+   {
+    "word": "w_asbaha"
+   }
+  ]
+ },
+ {
+  "id": "g15",
+  "title": "Future tense & chores",
+  "unit": 11,
+  "note": "سَ attached to a verb is the near future. سَوْفَ as its own word before the verb is the far future. يَا is used to call out to someone by name.",
+  "rows": [
+   {
+    "word": "w_sa_aknusu"
+   },
+   {
+    "word": "w_sa_aghsilu"
+   },
+   {
+    "word": "w_sa_akwi"
+   },
+   {
+    "word": "w_sa_tafalu_you_will_do_m"
+   },
+   {
+    "word": "w_sa_tafalina_you_will_do_f"
+   },
+   {
+    "word": "w_sawfa"
+   },
+   {
+    "word": "w_ya_o_calling_a_na"
+   },
+   {
+    "word": "w_yawmu_l_utlah"
+   },
+   {
+    "word": "w_yawmu_l_amal"
+   },
+   {
+    "word": "w_al_malabisa"
+   },
+   {
+    "word": "w_al_atbaqa"
+   }
+  ]
+ },
+ {
+  "id": "g16",
+  "title": "School & classroom",
+  "unit": 12,
+  "rows": [
+   {
+    "word": "w_muallimi"
+   },
+   {
+    "words": [
+     "w_talibun_student",
+     "w_tullabun"
+    ],
+    "en": "student / students"
+   },
+   {
+    "word": "w_sabburah"
+   },
+   {
+    "word": "w_kursiyy"
+   },
+   {
+    "word": "w_daftar"
+   },
+   {
+    "word": "w_qalam"
+   },
+   {
+    "word": "w_haqibah"
+   },
+   {
+    "word": "w_kutub"
+   },
+   {
+    "word": "w_asilah"
+   },
+   {
+    "word": "w_dars"
+   },
+   {
+    "word": "w_kalimat"
+   },
+   {
+    "word": "w_sahat_al_madrasah"
+   },
+   {
+    "word": "w_waqt_al_istirahah"
+   },
+   {
+    "word": "w_zumala"
+   },
+   {
+    "word": "w_kurat_al_qadam"
+   },
+   {
+    "word": "w_wajh"
+   },
+   {
+    "word": "w_asnan"
+   }
+  ]
+ },
+ {
+  "id": "g17",
+  "title": "Days of the week",
+  "unit": 12,
+  "rows": [
+   {
+    "word": "w_al_ahad"
+   },
+   {
+    "word": "w_al_ithnayn"
+   },
+   {
+    "word": "w_ath_thulatha"
+   },
+   {
+    "word": "w_al_arbia"
+   },
+   {
+    "word": "w_al_khamis_thursday"
+   },
+   {
+    "word": "w_al_jumuah"
+   },
+   {
+    "word": "w_as_sabt"
+   }
+  ]
+ },
+ {
+  "id": "g18",
+  "title": "Time words",
+  "unit": 12,
+  "rows": [
+   {
+    "words": [
+     "w_sanah",
+     "w_sanawat"
+    ],
+    "en": "year / years"
+   },
+   {
+    "words": [
+     "w_shahr",
+     "w_ashhur"
+    ],
+    "en": "month / months"
+   },
+   {
+    "words": [
+     "w_yawm",
+     "w_ayyam"
+    ],
+    "en": "day / days"
+   },
+   {
+    "words": [
+     "w_usbu",
+     "w_asabi"
+    ],
+    "en": "week / weeks"
+   },
+   {
+    "word": "w_saah"
+   },
+   {
+    "word": "w_daqiqah"
+   }
+  ]
+ },
+ {
+  "id": "g19",
+  "title": "Weekend & prayer (Adil & Faisal)",
+  "unit": 13,
+  "rows": [
+   {
+    "word": "w_mata"
+   },
+   {
+    "word": "w_tastayqizu"
+   },
+   {
+    "word": "w_yawma_al_utlati"
+   },
+   {
+    "word": "w_astayqizu"
+   },
+   {
+    "word": "w_mubakkiran"
+   },
+   {
+    "word": "w_mutaakhkhiran"
+   },
+   {
+    "word": "w_anta_you_male"
+   },
+   {
+    "word": "w_madha_tafalu"
+   },
+   {
+    "word": "w_fi_as_sabahi"
+   },
+   {
+    "word": "w_ushahidu_at_tilfaza"
+   },
+   {
+    "word": "w_aqrau"
+   },
+   {
+    "word": "w_sahifah"
+   },
+   {
+    "word": "w_kitab"
+   },
+   {
+    "word": "w_aw"
+   },
+   {
+    "word": "w_ayna_tusalli"
+   },
+   {
+    "word": "w_al_jumuah_friday_prayer"
+   },
+   {
+    "word": "w_usalli_i_pray"
+   },
+   {
+    "word": "w_al_masjid_al_kabir"
+   },
+   {
+    "word": "w_aydan_also_too"
+   }
+  ]
+ },
+ {
+  "id": "g20",
+  "title": "Meals & food (Unit 5)",
+  "unit": 14,
+  "rows": [
+   {
+    "words": [
+     "w_wajbah",
+     "w_wajabat"
+    ],
+    "en": "meal / meals"
+   },
+   {
+    "word": "w_al_futur"
+   },
+   {
+    "word": "w_al_ghada"
+   },
+   {
+    "word": "w_al_asha"
+   },
+   {
+    "word": "w_al_matam"
+   },
+   {
+    "word": "w_al_maidah"
+   },
+   {
+    "word": "w_at_taam"
+   },
+   {
+    "word": "w_al_aruzz"
+   },
+   {
+    "word": "w_al_khubz"
+   },
+   {
+    "word": "w_as_samak"
+   },
+   {
+    "word": "w_al_lahm"
+   },
+   {
+    "word": "w_ad_dajaj"
+   },
+   {
+    "word": "w_as_salatah"
+   }
+  ]
+ },
+ {
+  "id": "g21",
+  "title": "Drinks & fruit",
+  "unit": 14,
+  "rows": [
+   {
+    "word": "w_ash_sharab"
+   },
+   {
+    "word": "w_al_ma"
+   },
+   {
+    "word": "w_ash_shay"
+   },
+   {
+    "word": "w_al_qahwah"
+   },
+   {
+    "word": "w_al_halib"
+   },
+   {
+    "word": "w_al_qahwah_bil_halib"
+   },
+   {
+    "word": "w_al_fakihah"
+   },
+   {
+    "word": "w_at_tamr"
+   },
+   {
+    "word": "w_al_inab"
+   }
+  ]
+ },
+ {
+  "id": "g22",
+  "title": "Eating verbs & polite phrases",
+  "unit": 14,
+  "rows": [
+   {
+    "word": "w_akulu"
+   },
+   {
+    "words": [
+     "w_takulu_you_eat_m",
+     "w_takulina"
+    ],
+    "en": "you eat (m / f)"
+   },
+   {
+    "word": "w_tadhhabu"
+   },
+   {
+    "word": "w_tatlubina_you_f_order_as"
+   },
+   {
+    "words": [
+     "w_ufaddilu",
+     "w_tufaddilina"
+    ],
+    "en": "I prefer / you (f) prefer"
+   },
+   {
+    "word": "w_tashrabina"
+   },
+   {
+    "word": "w_turidina"
+   },
+   {
+    "word": "w_ijlis"
+   },
+   {
+    "word": "w_la_takul"
+   },
+   {
+    "word": "w_min_fadliki_please_to_a_wo"
+   },
+   {
+    "word": "w_shukran_thank_you"
+   },
+   {
+    "word": "w_afwan"
+   },
+   {
+    "word": "w_bad"
+   },
+   {
+    "word": "w_shay_akhar"
+   },
+   {
+    "word": "w_ladayna"
+   }
+  ]
+ },
+ {
+  "id": "g23",
+  "title": "Hunger, size & people (Unit 5)",
+  "unit": 14,
+  "rows": [
+   {
+    "word": "w_jawan"
+   },
+   {
+    "word": "w_kathir"
+   },
+   {
+    "word": "w_qalil"
+   },
+   {
+    "word": "w_samin"
+   },
+   {
+    "word": "w_nahif"
+   },
+   {
+    "word": "w_wazn"
+   },
+   {
+    "word": "w_kilu"
+   },
+   {
+    "word": "w_kam"
+   },
+   {
+    "word": "w_li_madha"
+   },
+   {
+    "words": [
+     "w_duyuf",
+     "w_dayf"
+    ],
+    "en": "guests / guest"
+   },
+   {
+    "word": "w_mudifah"
+   },
+   {
+    "word": "w_musafirah"
+   },
+   {
+    "words": [
+     "w_zawj",
+     "w_zawjah"
+    ],
+    "en": "husband / wife"
+   }
+  ]
+ },
+ {
+  "id": "g24",
+  "title": "The five prayers & mosque",
+  "unit": 18,
+  "rows": [
+   {
+    "word": "w_as_salawat_al_khams"
+   },
+   {
+    "words": [
+     "w_salah",
+     "w_usalli"
+    ],
+    "en": "prayer / I pray"
+   },
+   {
+    "word": "w_al_fajr_fajr"
+   },
+   {
+    "word": "w_az_zuhr"
+   },
+   {
+    "word": "w_al_asr"
+   },
+   {
+    "word": "w_al_maghrib"
+   },
+   {
+    "word": "w_al_isha"
+   },
+   {
+    "word": "w_al_jumuah_friday_prayer"
+   },
+   {
+    "word": "w_al_masjid"
+   },
+   {
+    "word": "w_masjid_bilal"
+   },
+   {
+    "word": "w_al_adhan"
+   },
+   {
+    "word": "w_fi_al_bayt"
+   },
+   {
+    "word": "w_ahyanan"
+   },
+   {
+    "word": "w_waqt"
+   }
+  ]
+ },
+ {
+  "id": "g25",
+  "title": "Alarm, ability & good wishes",
+  "unit": 17,
+  "rows": [
+   {
+    "word": "w_al_munabbih"
+   },
+   {
+    "word": "w_bijanibika"
+   },
+   {
+    "word": "w_da"
+   },
+   {
+    "word": "w_istayqiz_wake_up_comman"
+   },
+   {
+    "word": "w_astatiu"
+   },
+   {
+    "word": "w_la_astatiu"
+   },
+   {
+    "word": "w_asmau"
+   },
+   {
+    "word": "w_la_asmau"
+   },
+   {
+    "word": "w_fikrah_tayyibah"
+   },
+   {
+    "word": "w_jazaka_llahu_khayran"
+   },
+   {
+    "word": "w_li_madha"
+   }
+  ]
+ },
+ {
+  "id": "g26",
+  "title": "Telling the hour",
+  "unit": 19,
+  "note": "Say: فِي السَّاعَةِ + the hour. Example: فِي السَّاعَةِ الْخَامِسَةِ = at five o'clock. 11 and 12 end in َ.",
+  "rows": [
+   {
+    "word": "w_al_ula"
+   },
+   {
+    "word": "w_ath_thaniyah"
+   },
+   {
+    "word": "w_ath_thalithah"
+   },
+   {
+    "word": "w_ar_rabiah"
+   },
+   {
+    "word": "w_al_khamisah"
+   },
+   {
+    "word": "w_as_sadisah"
+   },
+   {
+    "word": "w_as_sabiah"
+   },
+   {
+    "word": "w_ath_thaminah"
+   },
+   {
+    "word": "w_at_tasiah"
+   },
+   {
+    "word": "w_al_ashirah"
+   },
+   {
+    "word": "w_al_hadiyata_ashrata"
+   },
+   {
+    "word": "w_ath_thaniyata_ashrata_twelfth_12"
+   },
+   {
+    "word": "w_sabahan_in_the_morning"
+   },
+   {
+    "word": "w_masaan_in_the_evening"
+   },
+   {
+    "word": "w_laylan"
+   },
+   {
+    "word": "w_wa_n_nisf"
+   },
+   {
+    "word": "w_wa_r_rub"
+   },
+   {
+    "word": "w_illa_ruban"
+   },
+   {
+    "word": "w_taqriban_about_approxim"
+   }
+  ]
+ },
+ {
+  "id": "g27",
+  "title": "Travelling to Mecca & Madinah",
+  "unit": 20,
+  "rows": [
+   {
+    "word": "w_musafir"
+   },
+   {
+    "word": "w_makkah"
+   },
+   {
+    "word": "w_al_madinah"
+   },
+   {
+    "word": "w_ila"
+   },
+   {
+    "word": "w_ila_ayna"
+   },
+   {
+    "word": "w_li_s_salah"
+   },
+   {
+    "word": "w_al_masjid_al_haram"
+   },
+   {
+    "word": "w_al_masjid_an_nabawi"
+   },
+   {
+    "word": "w_satusalli"
+   },
+   {
+    "word": "w_satusafiru"
+   },
+   {
+    "word": "w_kayfa"
+   },
+   {
+    "word": "w_arkabu"
+   },
+   {
+    "word": "w_at_tairah"
+   },
+   {
+    "word": "w_in_shaa_llah"
+   }
+  ]
+ },
+ {
+  "id": "g28",
+  "title": "School timetable & subjects",
+  "unit": 21,
+  "rows": [
+   {
+    "word": "w_al_lawhah"
+   },
+   {
+    "word": "w_unzur_look_command"
+   },
+   {
+    "word": "w_iqra"
+   },
+   {
+    "word": "w_uktub"
+   },
+   {
+    "word": "w_al_jadwal_ad_dirasi"
+   },
+   {
+    "word": "w_ad_dirasah"
+   },
+   {
+    "word": "w_al_usbu"
+   },
+   {
+    "word": "w_yawm"
+   },
+   {
+    "word": "w_al_utlah"
+   },
+   {
+    "word": "w_al_mawad_ad_dirasiyyah"
+   },
+   {
+    "word": "w_ath_thaqafah_al_islamiyyah"
+   },
+   {
+    "word": "w_al_lughah_al_arabiyyah"
+   },
+   {
+    "word": "w_ar_riyadiyyat"
+   },
+   {
+    "word": "w_al_ulum"
+   },
+   {
+    "word": "w_al_hasub"
+   },
+   {
+    "word": "w_al_ikhtibarat"
+   },
+   {
+    "word": "w_mata_tabda"
+   },
+   {
+    "word": "w_yantahi_it_ends"
+   },
+   {
+    "word": "w_al_am_ad_dirasi"
+   },
+   {
+    "words": [
+     "w_shahr",
+     "w_ashhur"
+    ],
+    "en": "month / months"
+   },
+   {
+    "word": "w_shaban"
+   },
+   {
+    "word": "w_ramadan"
+   },
+   {
+    "word": "w_tawilah"
+   },
+   {
+    "word": "w_al_hissah"
+   },
+   {
+    "word": "w_jaa"
+   },
+   {
+    "word": "w_as_saff"
+   },
+   {
+    "word": "w_hayya_bina_come_on_let_s"
+   }
+  ]
+ },
+ {
+  "id": "g29",
+  "title": "Speech extras (classroom & house)",
+  "unit": 12,
+  "rows": [
+   {
+    "word": "w_uhibbu_i_like_i_love"
+   },
+   {
+    "word": "w_maktab"
+   },
+   {
+    "word": "w_fiha_in_it_f"
+   },
+   {
+    "words": [
+     "w_bi_with",
+     "w_bil_qalami"
+    ],
+    "en": "with / with the pen"
+   },
+   {
+    "word": "w_yaktubu_he_writes"
+   },
+   {
+    "word": "w_lahur"
+   },
+   {
+    "word": "w_mubarmij"
+   },
+   {
+    "word": "w_amama"
+   },
+   {
+    "words": [
+     "w_naqrau",
+     "w_naktub",
+     "w_nalabu"
+    ],
+    "en": "we read / we write / we play"
+   }
+  ]
+ },
+ {
+  "id": "g30",
+  "title": "University & college",
+  "unit": 22,
+  "rows": [
+   {
+    "word": "w_jamiah"
+   },
+   {
+    "word": "w_jamiat_dimashq"
+   },
+   {
+    "word": "w_jamiat_umm_al_qura"
+   },
+   {
+    "word": "w_kulliyyah"
+   },
+   {
+    "word": "w_kulliyyat_at_tarbiyah"
+   },
+   {
+    "word": "w_kulliyyat_at_tibb"
+   },
+   {
+    "word": "w_fi_ayyi_kulliyyah"
+   },
+   {
+    "word": "w_adrusu"
+   },
+   {
+    "word": "w_tadrusina"
+   },
+   {
+    "word": "w_sa_akunu"
+   },
+   {
+    "word": "w_mudarrisah"
+   },
+   {
+    "word": "w_suudiyyah"
+   },
+   {
+    "word": "w_suriyyah"
+   },
+   {
+    "word": "w_dimashq"
+   }
+  ]
+ },
+ {
+  "id": "g31",
+  "title": "School day & transport",
+  "unit": 23,
+  "rows": [
+   {
+    "words": [
+     "w_yabdau_it_begins",
+     "w_yantahi_it_ends"
+    ],
+    "en": "it begins / it ends"
+   },
+   {
+    "word": "w_al_yawm_ad_dirasi"
+   },
+   {
+    "word": "w_al_waqt_mubakkir"
+   },
+   {
+    "word": "w_as_saah_al_an"
+   },
+   {
+    "word": "w_baidah_an"
+   },
+   {
+    "word": "w_as_saah_al_wahidah_zuhran"
+   },
+   {
+    "word": "w_kam_hissah"
+   },
+   {
+    "word": "w_sitt_hisas"
+   },
+   {
+    "word": "w_madha_tafalu"
+   },
+   {
+    "word": "w_al_maktabah"
+   },
+   {
+    "word": "w_al_mukhtabar"
+   },
+   {
+    "word": "w_aw"
+   },
+   {
+    "word": "w_hal_tadhhabu"
+   },
+   {
+    "word": "w_bi_l_hafilah"
+   },
+   {
+    "word": "w_bi_s_sayyarah"
+   }
+  ]
+ },
+ {
+  "id": "g32",
+  "title": "Work & jobs",
+  "unit": 24,
+  "note": "After a number from 3 to 10, the counted noun is plural: سَبْعَ سَاعَاتٍ (seven hours). The number loses its ة here because سَاعَة is female.",
+  "rows": [
+   {
+    "words": [
+     "w_amalu",
+     "w_tamalu"
+    ],
+    "en": "I work / you work"
+   },
+   {
+    "words": [
+     "w_amal",
+     "w_amali",
+     "w_amaluka"
+    ],
+    "en": "work / my work / your work"
+   },
+   {
+    "word": "w_amalu_tabiban"
+   },
+   {
+    "word": "w_amalu_muhandisan"
+   },
+   {
+    "word": "w_sharikah"
+   },
+   {
+    "word": "w_al_mustashfa"
+   },
+   {
+    "word": "w_ayna_tamalu"
+   },
+   {
+    "word": "w_madha_tamalu"
+   },
+   {
+    "word": "w_kam_saatan_tamalu"
+   },
+   {
+    "word": "w_thamani_saat"
+   },
+   {
+    "word": "w_sab_saat"
+   },
+   {
+    "word": "w_tis_saat"
+   },
+   {
+    "word": "w_abra_l_intirniti"
+   },
+   {
+    "word": "w_wajbatayni"
+   },
+   {
+    "words": [
+     "w_ad_dajaj",
+     "w_al_lahm",
+     "w_al_bayd"
+    ],
+    "en": "chicken / meat / eggs"
+   },
+   {
+    "word": "w_hal_tuhibbu_amalaka"
+   },
+   {
+    "word": "w_uhibbu_amali"
+   },
+   {
+    "word": "w_aydan"
+   }
+  ]
+ },
+ {
+  "id": "g33",
+  "title": "Colleges & future jobs",
+  "unit": 25,
+  "note": "سَـ before a verb means \"will\". سَأَعْمَلُ is \"I will work\". A job after أَعْمَلُ or سَأَعْمَلُ ends with ـًا, for example طَبِيبًا (as a doctor).",
+  "rows": [
+   {
+    "word": "w_madha_sanamalu"
+   },
+   {
+    "word": "w_bada_d_dirasati"
+   },
+   {
+    "word": "w_sa_amalu_tabiban"
+   },
+   {
+    "word": "w_in_shaa_llah_god_willing"
+   },
+   {
+    "word": "w_at_tibb"
+   },
+   {
+    "words": [
+     "w_as_saydalah",
+     "w_saydaliyy"
+    ],
+    "en": "pharmacy / pharmacist"
+   },
+   {
+    "words": [
+     "w_at_tamrid",
+     "w_mumarrid"
+    ],
+    "en": "nursing / nurse"
+   },
+   {
+    "words": [
+     "w_al_handasah",
+     "w_muhandis"
+    ],
+    "en": "engineering / engineer"
+   },
+   {
+    "words": [
+     "w_at_tayaran",
+     "w_tayyar"
+    ],
+    "en": "aviation / pilot"
+   },
+   {
+    "words": [
+     "w_at_tarbiyah",
+     "w_mudarris"
+    ],
+    "en": "education / teacher"
+   },
+   {
+    "word": "w_kulliyyat_at_tibb"
+   },
+   {
+    "word": "w_at_talib_al_awwal"
+   },
+   {
+    "words": [
+     "w_ath_thani",
+     "w_ath_thalith"
+    ],
+    "en": "the second / the third"
+   },
+   {
+    "words": [
+     "w_ar_rabi",
+     "w_al_khamis_fifth",
+     "w_as_sadis"
+    ],
+    "en": "the fourth / fifth / sixth"
+   }
+  ]
+ },
+ {
+  "id": "g34",
+  "title": "Male / female switch list",
+  "unit": 1,
+  "note": "For a woman, most words add ة at the end, and \"you/your\" shifts from the \"a\" sound to the \"i\" sound.",
+  "kind": "grid",
+  "headers": [
+   "To a man",
+   "To a woman",
+   "English"
+  ],
+  "rows": [
+   [
+    {
+     "ar": "مَا اسْمُكَ؟"
+    },
+    {
+     "ar": "مَا اسْمُكِ؟"
+    },
+    {
+     "en": "What's your name?"
+    }
+   ],
+   [
+    {
+     "ar": "كَيْفَ حَالُكَ؟"
+    },
+    {
+     "ar": "كَيْفَ حَالُكِ؟"
+    },
+    {
+     "en": "How are you?"
+    }
+   ],
+   [
+    {
+     "ar": "أَنْتَ"
+    },
+    {
+     "ar": "أَنْتِ"
+    },
+    {
+     "en": "You"
+    }
+   ],
+   [
+    {
+     "ar": "هَلْ أَنْتَ بَاكِسْتَانِيّ؟"
+    },
+    {
+     "ar": "هَلْ أَنْتِ بَاكِسْتَانِيَّة؟"
+    },
+    {
+     "en": "Are you Pakistani?"
+    }
+   ],
+   [
+    {
+     "ar": "هَذَا / هُوَ"
+    },
+    {
+     "ar": "هَذِهِ / هِيَ"
+    },
+    {
+     "en": "This / He, she"
+    }
+   ],
+   [
+    {
+     "ar": "أَخِي / صَدِيقِي"
+    },
+    {
+     "ar": "أُخْتِي / صَدِيقَتِي"
+    },
+    {
+     "en": "My brother/friend → sister/friend"
+    }
+   ],
+   [
+    {
+     "ar": "مُدَرِّس، مُهَنْدِس"
+    },
+    {
+     "ar": "مُدَرِّسَة، مُهَنْدِسَة"
+    },
+    {
+     "en": "Teacher, engineer"
+    }
+   ]
+  ]
+ }
+]

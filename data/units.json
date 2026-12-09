@@ -1,0 +1,197 @@
+{
+ "status": "PROPOSED, waiting for Waleed's OK",
+ "units": [
+  {
+   "unit": 1,
+   "chapter": null,
+   "topic": "Meeting",
+   "dialogue": "d01"
+  },
+  {
+   "unit": 2,
+   "chapter": null,
+   "topic": "Introducing people",
+   "dialogue": "d02"
+  },
+  {
+   "unit": 3,
+   "chapter": null,
+   "topic": "Family photo",
+   "dialogue": "d03"
+  },
+  {
+   "unit": 4,
+   "chapter": null,
+   "topic": "Family tree of the Prophet ﷺ",
+   "dialogue": "d04"
+  },
+  {
+   "unit": 5,
+   "chapter": null,
+   "topic": "Fajr time at home",
+   "dialogue": "d05"
+  },
+  {
+   "unit": 6,
+   "chapter": null,
+   "topic": "Where do you live",
+   "dialogue": "d06"
+  },
+  {
+   "unit": 7,
+   "chapter": null,
+   "topic": "Renting an apartment",
+   "dialogue": "d07"
+  },
+  {
+   "unit": 8,
+   "chapter": null,
+   "topic": "Buying furniture",
+   "dialogue": "d08"
+  },
+  {
+   "unit": 9,
+   "chapter": null,
+   "topic": "Goodbye",
+   "dialogue": "d09"
+  },
+  {
+   "unit": 10,
+   "chapter": null,
+   "topic": "Morning routine",
+   "dialogue": "d10"
+  },
+  {
+   "unit": 11,
+   "chapter": null,
+   "topic": "Chores on the day off",
+   "dialogue": "d11"
+  },
+  {
+   "unit": 12,
+   "chapter": null,
+   "topic": "Samir's school day",
+   "dialogue": "d12"
+  },
+  {
+   "unit": 13,
+   "chapter": null,
+   "topic": "Weekend & Friday prayer",
+   "dialogue": "d13"
+  },
+  {
+   "unit": 14,
+   "chapter": null,
+   "topic": "Lunch talk",
+   "dialogue": "d14"
+  },
+  {
+   "unit": 15,
+   "chapter": null,
+   "topic": "On the plane",
+   "dialogue": "d15"
+  },
+  {
+   "unit": 16,
+   "chapter": null,
+   "topic": "Guests for lunch",
+   "dialogue": "d16"
+  },
+  {
+   "unit": 17,
+   "chapter": null,
+   "topic": "Fajr at home",
+   "dialogue": "d17"
+  },
+  {
+   "unit": 18,
+   "chapter": null,
+   "topic": "My five prayers",
+   "dialogue": "d18"
+  },
+  {
+   "unit": 19,
+   "chapter": null,
+   "topic": "Where and when I pray",
+   "dialogue": "d19"
+  },
+  {
+   "unit": 20,
+   "chapter": null,
+   "topic": "Travelling to Mecca and Madinah",
+   "dialogue": "d20"
+  },
+  {
+   "unit": 21,
+   "chapter": null,
+   "topic": "The school timetable",
+   "dialogue": "d21"
+  },
+  {
+   "unit": 22,
+   "chapter": null,
+   "topic": "At university",
+   "dialogue": "d22"
+  },
+  {
+   "unit": 23,
+   "chapter": null,
+   "topic": "Going to school",
+   "dialogue": "d23"
+  },
+  {
+   "unit": 24,
+   "chapter": null,
+   "topic": "Work",
+   "dialogue": "d24"
+  },
+  {
+   "unit": 25,
+   "chapter": null,
+   "topic": "After the study",
+   "dialogue": "d25"
+  }
+ ],
+ "vocab_group_unit": {
+  "g01": 1,
+  "g02": 1,
+  "g03": 1,
+  "g04": 1,
+  "g05": 1,
+  "g06": 2,
+  "g07": 3,
+  "g08": 4,
+  "g09": 3,
+  "g10": 6,
+  "g11": 8,
+  "g12": 8,
+  "g13": 10,
+  "g14": 10,
+  "g15": 11,
+  "g16": 12,
+  "g17": 12,
+  "g18": 12,
+  "g19": 13,
+  "g20": 14,
+  "g21": 14,
+  "g22": 14,
+  "g23": 14,
+  "g24": 18,
+  "g25": 17,
+  "g26": 19,
+  "g27": 20,
+  "g28": 21,
+  "g29": 12,
+  "g30": 22,
+  "g31": 23,
+  "g32": 24,
+  "g33": 25,
+  "g34": 1
+ },
+ "speech_unit": {
+  "s1": 21,
+  "s2": 21,
+  "s3": 23,
+  "s4": 24
+ }
+}

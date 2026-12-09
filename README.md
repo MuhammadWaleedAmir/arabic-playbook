@@ -1,0 +1,28 @@
+# Arabic Playbook
+
+An offline-first Arabic study app (for the textbook Al-Arabiyya Bayna Yadayka). Plain HTML, CSS and JavaScript, no build step, hosted on GitHub Pages. Stage 1 (data) is done. The app itself comes next.
+
+## Data (`data/`)
+- `words.json`: the one word bank. One entry per form and meaning.
+- `dialogues.json`, `speeches.json`: sentences list word IDs.
+- `vocab_groups.json`: the topic tables. Rows point to word IDs. `grid` groups keep plain cells.
+- `units.json`: unit numbers (one unit per dialogue).
+
+## Tools (`tools/`, Python 3, standard library only)
+```
+python3 tools/extract.py    # rebuild data from source/arabic-vocab-practice.html
+python3 tools/enrich.py     # add unit, lemma, type, Urdu
+python3 tools/validate.py   # run before every commit
+```
+- `tools/urdu.json`: Urdu by word id (not reviewed by a native speaker).
+- `tools/overrides.json`: hand fixes per word id (for example `"extra": true`).
+- `lemma` is a stem key, not a root. `type` is a first guess.
+
+## Run locally
+`python3 -m http.server` in this folder, then open http://localhost:8000 (the app arrives in stage 2).
+
+## Add content
+Put a JSON file in `inbox/`, then ask Claude to add it. It reuses word IDs, adds new words, runs the validator and moves the file to `inbox/done/`.
+
+## Deploy
+GitHub Pages from the repo root. All paths are relative. (Not set up yet.)

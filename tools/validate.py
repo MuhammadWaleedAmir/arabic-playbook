@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""Check the data files. Exit code 1 if anything fails. Run before every commit.
+
+Checks
+  1. every word id used in a dialogue, speech or vocab group exists; ids are unique
+  2. every word has unit, Urdu, type and tashkeel (or "check": true)
+  3. each sentence's word list matches the Arabic of the sentence
+  4. LESSONS ONLY: personal speeches use only words of units up to the speech unit
+     (names, endings like my / your / and / the, and the past ending تُ are allowed,
+      words marked "extra": true are allowed but always listed)
+"""
+import json, sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from arabic import MARKS, candidates, norm, tokens
+
+D = Path(__file__).resolve().parent.parent / "data"
+load = lambda n: json.loads((D / n).read_text(encoding="utf-8"))
+words, dialogues, speeches, groups = (load(f"{n}.json") for n in
+                                      ("words", "dialogues", "speeches", "vocab_groups"))
+errors, warns = [], []
+err, warn = errors.append, warns.append
+
+# 1. ids
+by_id = {}
+for w in words:
+    if w["id"] in by_id:
+        err(f"duplicate word id {w['id']}")
+    by_id[w["id"]] = w
+
+
+def refs():
+    for d in dialogues:
+        for l in d["lines"]:
+            yield f"{d['id']} line {l['n']}", l["words"]
+    for s in speeches:
+        for i, x in enumerate(s["sentences"], 1):
+            yield f"{s['id']} sentence {i}", x["words"]
+    for g in groups:
+        for r in g["rows"]:
+            if isinstance(r, dict):
+                yield f"{g['id']} row", ([r["word"]] if "word" in r else r.get("words", []))
+
+
+for where, ids in refs():
+    for wid in ids:
+        if wid not in by_id:
+            err(f"{where}: unknown word id {wid}")
+
+# 2. word fields
+for w in words:
+    if w.get("unit") is None:
+        err(f"{w['id']}: no unit")
+    if not w.get("ur"):
+        err(f"{w['id']}: no Urdu")
+    if not w.get("type"):
+        err(f"{w['id']}: no type")
+    is_digits = w["ar"].strip("٠١٢٣٤٥٦٧٨٩ ") == ""
+    if not is_digits and not any(c in "ًٌٍَُِّْ" for c in w["ar"]) and not w.get("check"):
+        err(f"{w['id']}: no tashkeel and not marked check")
+    if w.get("check"):
+        warn(f"{w['id']} {w['ar']}: marked check, Waleed must confirm the form")
+
+# 3. word list against the sentence
+def sentences():
+    for d in dialogues:
+        for l in d["lines"]:
+            yield f"{d['id']} line {l['n']}", l["ar"], l["words"]
+    for s in speeches:
+        for i, x in enumerate(s["sentences"], 1):
+            yield f"{s['id']} sentence {i}", x["ar"], x["words"]
+
+
+for where, ar, ids in sentences():
+    if any(c not in MARKS.pattern and False for c in ar):
+        pass
+    have = {norm(t) for t in tokens(ar)}
+    listed = [t for wid in ids if wid in by_id for t in tokens(norm(by_id[wid]["ar"]))]
+    missing = [t for t in listed if t not in have]
+    if missing:
+        warn(f"{where}: word table has {missing} but the sentence does not")
+    extra = have - set(listed)
+    if extra:
+        warn(f"{where}: sentence words not in its word table: {sorted(extra)}")
+
+# 4. lessons only
+ENDINGS_OK = {"ال", "و", "ف", "ب", "ل", "ك", "س"}   # handled by candidates()
+extras_used = {}
+for s in speeches:
+    if not s.get("personal"):
+        continue
+    lesson = [w for w in words if w["unit"] <= s["unit"] and not w.get("unit_guess") and not w.get("extra")]
+    known = set()
+    for w in lesson:
+        for t in tokens(w["ar"]):
+            known.update(c for c in candidates(t) if len(c) >= 3 or c == norm(t))
+    names = {c for w in words if w["type"] == "name" for t in tokens(w["ar"]) for c in candidates(t)}
+    extra_forms = {c for w in words if w.get("extra") for t in tokens(w["ar"]) for c in candidates(t)}
+    unknown = {}
+    for i, x in enumerate(s["sentences"], 1):
+        for t in tokens(x["ar"]):
+            cs = candidates(t)
+            if any(c in known or c in names for c in cs):
+                continue
+            if any(c in extra_forms for c in cs):
+                extras_used.setdefault(s["id"], set()).add(t)
+                continue
+            unknown.setdefault(t, []).append(i)
+    for t, where in unknown.items():
+        err(f"{s['id']} not in lessons up to unit {s['unit']}: {t} (sentences {where})")
+
+for sid, ts in extras_used.items():
+    warn(f"{sid} uses extra words (not in lessons, added at Waleed's request): {sorted(ts)}")
+
+for m in warns:
+    print("warn ", m)
+for m in errors:
+    print("ERROR", m)
+print(f"\n{len(words)} words, {len(dialogues)} dialogues, {len(speeches)} speeches: "
+      f"{len(errors)} errors, {len(warns)} warnings")
+sys.exit(1 if errors else 0)

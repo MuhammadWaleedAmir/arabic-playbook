@@ -1,0 +1,4056 @@
+[
+ {
+  "id": "d01",
+  "unit": 1,
+  "title": "Meeting",
+  "speakers": {},
+  "lines": [
+   {
+    "n": 1,
+    "who": "A",
+    "en": "Peace be upon you.",
+    "ar": "السَّلَامُ عَلَيْكُم.",
+    "words": [
+     "w_as_salamu",
+     "w_alaykum"
+    ]
+   },
+   {
+    "n": 2,
+    "who": "B",
+    "en": "And upon you be peace.",
+    "ar": "وَعَلَيْكُمُ السَّلَام.",
+    "words": [
+     "w_wa_alaykumu",
+     "w_as_salam"
+    ]
+   },
+   {
+    "n": 3,
+    "who": "A",
+    "en": "My name is Ahmad. What is your name?",
+    "ar": "اِسْمِي أَحْمَد، مَا اسْمُكَ؟",
+    "words": [
+     "w_ismi",
+     "w_ahmad",
+     "w_ma",
+     "w_ismuka"
+    ]
+   },
+   {
+    "n": 4,
+    "who": "B",
+    "en": "My name is Waleed.",
+    "ar": "اِسْمِي وَلِيد.",
+    "words": [
+     "w_ismi",
+     "w_walid"
+    ]
+   },
+   {
+    "n": 5,
+    "who": "A",
+    "en": "How are you?",
+    "ar": "كَيْفَ حَالُكَ؟",
+    "words": [
+     "w_kayfa",
+     "w_haluka"
+    ]
+   },
+   {
+    "n": 6,
+    "who": "B",
+    "en": "Fine, praise be to God. And how are you?",
+    "ar": "بِخَيْرٍ، وَالحَمْدُ لله. وَكَيْفَ حَالُكَ أَنْتَ؟",
+    "words": [
+     "w_bi_khayr",
+     "w_wal_hamdu",
+     "w_lillah",
+     "w_wa_kayfa",
+     "w_haluka",
+     "w_anta"
+    ]
+   },
+   {
+    "n": 7,
+    "who": "A",
+    "en": "Fine, praise be to God. Where are you from?",
+    "ar": "بِخَيْرٍ، وَالحَمْدُ لله. مِنْ أَيْنَ أَنْتَ؟",
+    "words": [
+     "w_bi_khayr",
+     "w_wal_hamdu",
+     "w_lillah",
+     "w_min",
+     "w_ayna",
+     "w_anta"
+    ]
+   },
+   {
+    "n": 8,
+    "who": "B",
+    "en": "I am from Pakistan.",
+    "ar": "أَنَا مِنْ بَاكِسْتَان.",
+    "words": [
+     "w_ana",
+     "w_min",
+     "w_bakistan"
+    ]
+   },
+   {
+    "n": 9,
+    "who": "A",
+    "en": "Are you Pakistani?",
+    "ar": "هَلْ أَنْتَ بَاكِسْتَانِيّ؟",
+    "words": [
+     "w_hal",
+     "w_anta",
+     "w_bakistaniyy"
+    ]
+   },
+   {
+    "n": 10,
+    "who": "B",
+    "en": "Yes, I am Pakistani. And what is your nationality?",
+    "ar": "نَعَمْ، أَنَا بَاكِسْتَانِيّ. وَمَا جِنْسِيَّتُكَ أَنْتَ؟",
+    "words": [
+     "w_naam",
+     "w_ana",
+     "w_bakistaniyy",
+     "w_wa_ma",
+     "w_jinsiyyatuka",
+     "w_anta"
+    ]
+   },
+   {
+    "n": 11,
+    "who": "A",
+    "en": "I am Turkish. I am from Turkey.",
+    "ar": "أَنَا تُرْكِيٌّ. أَنَا مِنْ تُرْكِيَا.",
+    "words": [
+     "w_ana",
+     "w_turkiyy",
+     "w_ana",
+     "w_min",
+     "w_turkiya"
+    ]
+   },
+   {
+    "n": 12,
+    "who": "B",
+    "en": "Welcome.",
+    "ar": "أَهْلًا وَسَهْلًا.",
+    "words": [
+     "w_ahlan",
+     "w_wa_sahlan"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "d02",
+  "unit": 2,
+  "title": "Introducing people",
+  "speakers": {},
+  "lines": [
+   {
+    "n": 13,
+    "who": "A",
+    "en": "This is my brother. He is a teacher.",
+    "ar": "هَذَا أَخِي. هُوَ مُدَرِّسٌ.",
+    "words": [
+     "w_hadha",
+     "w_akhi",
+     "w_huwa",
+     "w_mudarrisun"
+    ]
+   },
+   {
+    "n": 14,
+    "who": "B",
+    "en": "Welcome.",
+    "ar": "أَهْلًا وَسَهْلًا.",
+    "words": [
+     "w_ahlan",
+     "w_wa_sahlan"
+    ]
+   },
+   {
+    "n": 15,
+    "who": "A",
+    "en": "And this is my friend. He is an engineer.",
+    "ar": "وَهَذَا صَدِيقِي. هُوَ مُهَنْدِسٌ.",
+    "words": [
+     "w_wa_hadha",
+     "w_sadiqi",
+     "w_huwa",
+     "w_muhandisun"
+    ]
+   },
+   {
+    "n": 16,
+    "who": "B",
+    "en": "Welcome. This is my sister. She is a doctor.",
+    "ar": "أَهْلًا وَسَهْلًا. هَذِهِ أُخْتِي. هِيَ طَبِيبَةٌ.",
+    "words": [
+     "w_ahlan",
+     "w_wa_sahlan",
+     "w_hadhihi",
+     "w_ukhti",
+     "w_hiya",
+     "w_tabibatun"
+    ]
+   },
+   {
+    "n": 17,
+    "who": "A",
+    "en": "Welcome.",
+    "ar": "أَهْلًا وَسَهْلًا.",
+    "words": [
+     "w_ahlan",
+     "w_wa_sahlan"
+    ]
+   },
+   {
+    "n": 18,
+    "who": "B",
+    "en": "And this is my friend. She is a student.",
+    "ar": "وَهَذِهِ صَدِيقَتِي. هِيَ طَالِبَةٌ.",
+    "words": [
+     "w_wa_hadhihi",
+     "w_sadiqati",
+     "w_hiya",
+     "w_talibatun"
+    ]
+   },
+   {
+    "n": 19,
+    "who": "A",
+    "en": "Welcome.",
+    "ar": "أَهْلًا وَسَهْلًا.",
+    "words": [
+     "w_ahlan",
+     "w_wa_sahlan"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "d03",
+  "unit": 3,
+  "title": "Family photo",
+  "speakers": {},
+  "lines": [
+   {
+    "n": 20,
+    "who": "B",
+    "en": "This is a picture of my family.",
+    "ar": "هَذِهِ صُورَةُ أُسْرَتِي.",
+    "words": [
+     "w_hadhihi",
+     "w_suratu",
+     "w_usrati"
+    ]
+   },
+   {
+    "n": 21,
+    "who": "A",
+    "en": "Masha'Allah! Who is this?",
+    "ar": "مَا شَاءَ الله! مَنْ هَذَا؟",
+    "words": [
+     "w_ma",
+     "w_shaa",
+     "w_llah",
+     "w_man",
+     "w_hadha"
+    ]
+   },
+   {
+    "n": 22,
+    "who": "B",
+    "en": "This is my father Adnan, and he is an engineer.",
+    "ar": "هَذَا وَالِدِي عَدْنَان وَهُوَ مُهَنْدِس.",
+    "words": [
+     "w_hadha",
+     "w_walidi",
+     "w_adnan",
+     "w_wa_huwa",
+     "w_muhandis"
+    ]
+   },
+   {
+    "n": 23,
+    "who": "A",
+    "en": "And who is this? (female)",
+    "ar": "وَمَنْ هَذِهِ؟",
+    "words": [
+     "w_wa_man",
+     "w_hadhihi"
+    ]
+   },
+   {
+    "n": 24,
+    "who": "B",
+    "en": "This is my mother Saeeda, and she is a doctor.",
+    "ar": "هَذِهِ وَالِدَتِي سَعِيدَة وَهِيَ طَبِيبَة.",
+    "words": [
+     "w_hadhihi",
+     "w_walidati",
+     "w_saidah",
+     "w_wa_hiya",
+     "w_tabibah"
+    ]
+   },
+   {
+    "n": 25,
+    "who": "A",
+    "en": "And who is this?",
+    "ar": "وَمَنْ هَذَا؟",
+    "words": [
+     "w_wa_man",
+     "w_hadha"
+    ]
+   },
+   {
+    "n": 26,
+    "who": "B",
+    "en": "This is my brother Isa, and he is a student.",
+    "ar": "هَذَا أَخِي عِيسَى وَهُوَ طَالِب.",
+    "words": [
+     "w_hadha",
+     "w_akhi",
+     "w_isa",
+     "w_wa_huwa",
+     "w_talib"
+    ]
+   },
+   {
+    "n": 27,
+    "who": "A",
+    "en": "And who is this? (female)",
+    "ar": "وَمَنْ هَذِهِ؟",
+    "words": [
+     "w_wa_man",
+     "w_hadhihi"
+    ]
+   },
+   {
+    "n": 28,
+    "who": "B",
+    "en": "This is my sister Abla, a teacher. And this is my grandfather. And this is my grandmother.",
+    "ar": "هَذِهِ أُخْتِي عَبْلَة وَهِيَ مُعَلِّمَة. وَهَذَا جَدّي. وَهَذِهِ جَدَّتِي.",
+    "words": [
+     "w_hadhihi",
+     "w_ukhti",
+     "w_ablah",
+     "w_wa_hiya",
+     "w_muallimah",
+     "w_wa_hadha",
+     "w_jaddi",
+     "w_wa_hadhihi",
+     "w_jaddati"
+    ]
+   },
+   {
+    "n": 29,
+    "who": "A",
+    "en": "Masha'Allah!",
+    "ar": "مَا شَاءَ الله!",
+    "words": [
+     "w_ma",
+     "w_shaa",
+     "w_llah"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "d04",
+  "unit": 4,
+  "title": "Family tree of the Prophet ﷺ",
+  "speakers": {},
+  "lines": [
+   {
+    "n": 30,
+    "who": "A",
+    "en": "Is this a tree?",
+    "ar": "هَلْ هَذِهِ شَجَرَةٌ؟",
+    "words": [
+     "w_hal",
+     "w_hadhihi",
+     "w_shajaratun"
+    ]
+   },
+   {
+    "n": 31,
+    "who": "B",
+    "en": "Yes, this is the family of the Messenger ﷺ.",
+    "ar": "نَعَمْ، هَذِهِ أُسْرَةُ الرَّسُولِ، صَلَّى اللهُ عَلَيْهِ وَسَلَّم.",
+    "words": [
+     "w_naam",
+     "w_hadhihi",
+     "w_usratu",
+     "w_ar_rasuli",
+     "w_salla",
+     "w_allahu",
+     "w_alayhi",
+     "w_wa_sallam"
+    ]
+   },
+   {
+    "n": 32,
+    "who": "A",
+    "en": "Peace and blessings be upon him.",
+    "ar": "صَلَّى اللهُ عَلَيْهِ وَسَلَّم.",
+    "words": [
+     "w_salla",
+     "w_allahu",
+     "w_alayhi",
+     "w_wa_sallam"
+    ]
+   },
+   {
+    "n": 33,
+    "who": "B",
+    "en": "This is his father Abdullah.",
+    "ar": "هَذَا وَالِدُهُ عَبْدُ الله.",
+    "words": [
+     "w_hadha",
+     "w_waliduhu",
+     "w_abdu",
+     "w_llah"
+    ]
+   },
+   {
+    "n": 34,
+    "who": "A",
+    "en": "And this is his mother Amina.",
+    "ar": "وَهَذِهِ وَالِدَتُهُ آمِنَة.",
+    "words": [
+     "w_wa_hadhihi",
+     "w_walidatuhu",
+     "w_aminah"
+    ]
+   },
+   {
+    "n": 35,
+    "who": "B",
+    "en": "And this is his grandfather Abd al-Muttalib.",
+    "ar": "وَهَذَا جَدُّهُ عَبْدُ المُطَّلِب.",
+    "words": [
+     "w_wa_hadha",
+     "w_jadduhu",
+     "w_abdu",
+     "w_al_muttalib"
+    ]
+   },
+   {
+    "n": 36,
+    "who": "A",
+    "en": "And this is his uncle Al-Abbas.",
+    "ar": "وَهَذَا عَمُّهُ العَبَّاس.",
+    "words": [
+     "w_wa_hadha",
+     "w_ammuhu",
+     "w_al_abbas"
+    ]
+   },
+   {
+    "n": 37,
+    "who": "B",
+    "en": "And this is his uncle Hamza.",
+    "ar": "وَهَذَا عَمُّهُ حَمْزَة.",
+    "words": [
+     "w_wa_hadha",
+     "w_ammuhu",
+     "w_hamzah"
+    ]
+   },
+   {
+    "n": 38,
+    "who": "A",
+    "en": "And this is his uncle Abu Talib.",
+    "ar": "وَهَذَا عَمُّهُ أَبُو طَالِب.",
+    "words": [
+     "w_wa_hadha",
+     "w_ammuhu",
+     "w_abu",
+     "w_talib"
+    ]
+   },
+   {
+    "n": 39,
+    "who": "B",
+    "en": "And this is his aunt Safiyya.",
+    "ar": "وَهَذِهِ عَمَّتُهُ صَفِيَّة.",
+    "words": [
+     "w_wa_hadhihi",
+     "w_ammatuhu",
+     "w_safiyyah"
+    ]
+   },
+   {
+    "n": 40,
+    "who": "A",
+    "en": "And this is his son Al-Qasim.",
+    "ar": "وَهَذَا ابْنُهُ القَاسِم.",
+    "words": [
+     "w_wa_hadha",
+     "w_ibnuhu",
+     "w_al_qasim"
+    ]
+   },
+   {
+    "n": 41,
+    "who": "B",
+    "en": "And this is his son Abdullah.",
+    "ar": "وَهَذَا ابْنُهُ عَبْدُ الله.",
+    "words": [
+     "w_wa_hadha",
+     "w_ibnuhu",
+     "w_abdu",
+     "w_llah"
+    ]
+   },
+   {
+    "n": 42,
+    "who": "A",
+    "en": "And this is his son Ibrahim.",
+    "ar": "وَهَذَا ابْنُهُ إِبْرَاهِيم.",
+    "words": [
+     "w_wa_hadha",
+     "w_ibnuhu",
+     "w_ibrahim"
+    ]
+   },
+   {
+    "n": 43,
+    "who": "B",
+    "en": "And this is his daughter Fatima.",
+    "ar": "وَهَذِهِ ابْنَتُهُ فَاطِمَة.",
+    "words": [
+     "w_wa_hadhihi",
+     "w_ibnatuhu",
+     "w_fatimah"
+    ]
+   },
+   {
+    "n": 44,
+    "who": "A",
+    "en": "And this is his daughter Ruqayya.",
+    "ar": "وَهَذِهِ ابْنَتُهُ رُقَيَّة.",
+    "words": [
+     "w_wa_hadhihi",
+     "w_ibnatuhu",
+     "w_ruqayyah"
+    ]
+   },
+   {
+    "n": 45,
+    "who": "B",
+    "en": "And this is his daughter Zaynab.",
+    "ar": "وَهَذِهِ ابْنَتُهُ زَيْنَب.",
+    "words": [
+     "w_wa_hadhihi",
+     "w_ibnatuhu",
+     "w_zaynab"
+    ]
+   },
+   {
+    "n": 46,
+    "who": "A",
+    "en": "And this is his daughter Umm Kulthum.",
+    "ar": "وَهَذِهِ ابْنَتُهُ أُمُّ كُلْثُوم.",
+    "words": [
+     "w_wa_hadhihi",
+     "w_ibnatuhu",
+     "w_ummu",
+     "w_kulthum"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "d05",
+  "unit": 5,
+  "title": "Fajr time at home (A is the mother, B is the father)",
+  "speakers": {
+   "A": "the mother",
+   "B": "the father"
+  },
+  "lines": [
+   {
+    "n": 47,
+    "who": "A",
+    "en": "This is the Fajr adhan.",
+    "ar": "هَذَا أَذَانُ الفَجْرِ.",
+    "words": [
+     "w_hadha",
+     "w_adhanu",
+     "w_al_fajri"
+    ]
+   },
+   {
+    "n": 48,
+    "who": "B",
+    "en": "Allah is the Greatest, Allah is the Greatest. Where are the children?",
+    "ar": "اللهُ أَكْبَرُ. اللهُ أَكْبَرُ. أَيْنَ الأَوْلَادُ؟",
+    "words": [
+     "w_allahu",
+     "w_akbaru",
+     "w_allahu",
+     "w_akbaru",
+     "w_ayna",
+     "w_al_awladu"
+    ]
+   },
+   {
+    "n": 49,
+    "who": "A",
+    "en": "Sa'd is in the bathroom making wudu.",
+    "ar": "سَعْدٌ فِي الحَمَّامِ يَتَوَضَّأُ.",
+    "words": [
+     "w_sadun",
+     "w_fi",
+     "w_al_hammami",
+     "w_yatawaddau"
+    ]
+   },
+   {
+    "n": 50,
+    "who": "B",
+    "en": "And where is Saeed?",
+    "ar": "وَأَيْنَ سَعِيدٌ؟",
+    "words": [
+     "w_wa_ayna",
+     "w_saidun"
+    ]
+   },
+   {
+    "n": 51,
+    "who": "A",
+    "en": "Saeed is in the room reading the Quran.",
+    "ar": "سَعِيدٌ فِي الغُرْفَةِ يَقْرَأُ القُرْآنَ.",
+    "words": [
+     "w_saidun",
+     "w_fi",
+     "w_al_ghurfati",
+     "w_yaqrau",
+     "w_al_qurana"
+    ]
+   },
+   {
+    "n": 52,
+    "who": "B",
+    "en": "And where is Saeeda?",
+    "ar": "وَأَيْنَ سَعِيدَةُ؟",
+    "words": [
+     "w_wa_ayna",
+     "w_saidatu"
+    ]
+   },
+   {
+    "n": 53,
+    "who": "A",
+    "en": "Saeeda is in the prayer room praying.",
+    "ar": "سَعِيدَةُ فِي المُصَلَّى تُصَلّي.",
+    "words": [
+     "w_saidatu",
+     "w_fi",
+     "w_al_musalla",
+     "w_tusalli"
+    ]
+   },
+   {
+    "n": 54,
+    "who": "B",
+    "en": "Where is the coat?",
+    "ar": "أَيْنَ المِعْطَفُ؟",
+    "words": [
+     "w_ayna",
+     "w_al_mitafu"
+    ]
+   },
+   {
+    "n": 55,
+    "who": "A",
+    "en": "This is the coat.",
+    "ar": "هَذَا هُوَ المِعْطَفُ.",
+    "words": [
+     "w_hadha",
+     "w_huwa",
+     "w_al_mitafu"
+    ]
+   },
+   {
+    "n": 56,
+    "who": "B",
+    "en": "And where are the glasses?",
+    "ar": "وَأَيْنَ النَّظَّارَةُ؟",
+    "words": [
+     "w_wa_ayna",
+     "w_an_nazzaratu"
+    ]
+   },
+   {
+    "n": 57,
+    "who": "A",
+    "en": "These are the glasses.",
+    "ar": "هَذِهِ هِيَ النَّظَّارَةُ.",
+    "words": [
+     "w_hadhihi",
+     "w_hiya",
+     "w_an_nazzaratu"
+    ]
+   },
+   {
+    "n": 58,
+    "who": "B",
+    "en": "Let's go to the mosque.",
+    "ar": "هَيَّا بِنَا إِلَى المَسْجِدِ.",
+    "words": [
+     "w_hayya",
+     "w_bina",
+     "w_ila",
+     "w_al_masjidi"
+    ]
+   },
+   {
+    "n": 59,
+    "who": "A",
+    "en": "Let's go.",
+    "ar": "هَيَّا بِنَا.",
+    "words": [
+     "w_hayya",
+     "w_bina"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "d06",
+  "unit": 6,
+  "title": "Where do you live",
+  "speakers": {},
+  "lines": [
+   {
+    "n": 60,
+    "who": "A",
+    "en": "Where do you live?",
+    "ar": "أَيْنَ تَسْكُنُ؟",
+    "words": [
+     "w_ayna",
+     "w_taskunu"
+    ]
+   },
+   {
+    "n": 61,
+    "who": "B",
+    "en": "I live in the Airport district. And where do you live?",
+    "ar": "أَسْكُنُ فِي حَيِّ المَطَارِ. وَأَيْنَ تَسْكُنُ أَنْتَ؟",
+    "words": [
+     "w_askunu",
+     "w_fi",
+     "w_hayyi",
+     "w_al_matari",
+     "w_wa_ayna",
+     "w_taskunu",
+     "w_anta"
+    ]
+   },
+   {
+    "n": 62,
+    "who": "A",
+    "en": "I live in the University district.",
+    "ar": "أَسْكُنُ فِي حَيِّ الجَامِعَةِ.",
+    "words": [
+     "w_askunu",
+     "w_fi",
+     "w_hayyi",
+     "w_al_jamiati"
+    ]
+   },
+   {
+    "n": 63,
+    "who": "B",
+    "en": "Do you live in a house?",
+    "ar": "هَلْ تَسْكُنُ فِي بَيْتٍ؟",
+    "words": [
+     "w_hal",
+     "w_taskunu",
+     "w_fi",
+     "w_baytin"
+    ]
+   },
+   {
+    "n": 64,
+    "who": "A",
+    "en": "Yes, I live in a house. And do you live in a house?",
+    "ar": "نَعَمْ، أَسْكُنُ فِي بَيْتٍ. وَهَلْ تَسْكُنُ فِي بَيْتٍ؟",
+    "words": [
+     "w_naam",
+     "w_askunu",
+     "w_fi",
+     "w_baytin",
+     "w_wa_hal",
+     "w_taskunu",
+     "w_fi",
+     "w_baytin"
+    ]
+   },
+   {
+    "n": 65,
+    "who": "B",
+    "en": "No, I live in an apartment.",
+    "ar": "لَا، أَسْكُنُ فِي شَقَّةٍ.",
+    "words": [
+     "w_la",
+     "w_askunu",
+     "w_fi",
+     "w_shaqqatin"
+    ]
+   },
+   {
+    "n": 66,
+    "who": "A",
+    "en": "What is your apartment number?",
+    "ar": "مَا رَقْمُ شَقَّتِكَ؟",
+    "words": [
+     "w_ma",
+     "w_raqmu",
+     "w_shaqqatika"
+    ]
+   },
+   {
+    "n": 67,
+    "who": "B",
+    "en": "Five. And what is your house number?",
+    "ar": "٥ (خَمْسَة). وَمَا رَقْمُ بَيْتِكَ؟",
+    "words": [
+     "w_khamsah",
+     "w_khamsah_five",
+     "w_wa_ma",
+     "w_raqmu",
+     "w_baytika"
+    ]
+   },
+   {
+    "n": 68,
+    "who": "A",
+    "en": "Nine.",
+    "ar": "٩ (تِسْعَة).",
+    "words": [
+     "w_tisah",
+     "w_tisah_nine"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "d07",
+  "unit": 7,
+  "title": "Renting an apartment (A is landlord, B is tenant)",
+  "speakers": {
+   "A": "landlord",
+   "B": "tenant"
+  },
+  "lines": [
+   {
+    "n": 69,
+    "who": "B",
+    "en": "I want an apartment, please.",
+    "ar": "أُرِيدُ شَقَّةً مِنْ فَضْلِكَ.",
+    "words": [
+     "w_uridu",
+     "w_shaqqatan",
+     "w_min",
+     "w_fadlika"
+    ]
+   },
+   {
+    "n": 70,
+    "who": "A",
+    "en": "We have a beautiful apartment.",
+    "ar": "لَدَيْنَا شَقَّةٌ جَمِيلَةٌ.",
+    "words": [
+     "w_ladayna",
+     "w_shaqqatun",
+     "w_jamilatun"
+    ]
+   },
+   {
+    "n": 71,
+    "who": "B",
+    "en": "How many rooms are in the apartment?",
+    "ar": "كَمْ غُرْفَةً فِي الشَّقَّةِ؟",
+    "words": [
+     "w_kam",
+     "w_ghurfatan",
+     "w_fi",
+     "w_ash_shaqqati"
+    ]
+   },
+   {
+    "n": 72,
+    "who": "A",
+    "en": "In the apartment there are five rooms.",
+    "ar": "فِي الشَّقَّةِ خَمْسُ غُرَفٍ.",
+    "words": [
+     "w_fi",
+     "w_ash_shaqqati",
+     "w_khamsu",
+     "w_ghurafin"
+    ]
+   },
+   {
+    "n": 73,
+    "who": "B",
+    "en": "On which floor is the apartment?",
+    "ar": "فِي أَيِّ دَوْرٍ الشَّقَّةُ؟",
+    "words": [
+     "w_fi",
+     "w_ayyi",
+     "w_dawrin",
+     "w_ash_shaqqatu"
+    ]
+   },
+   {
+    "n": 74,
+    "who": "A",
+    "en": "The apartment is on the fifth floor.",
+    "ar": "الشَّقَّةُ فِي الدَّوْرِ الخَامِسِ.",
+    "words": [
+     "w_ash_shaqqatu",
+     "w_fi",
+     "w_ad_dawri",
+     "w_al_khamisi"
+    ]
+   },
+   {
+    "n": 75,
+    "who": "B",
+    "en": "I want to see the apartment.",
+    "ar": "أُرِيدُ مُشَاهَدَةَ الشَّقَّةِ.",
+    "words": [
+     "w_uridu",
+     "w_mushahadata",
+     "w_ash_shaqqati"
+    ]
+   },
+   {
+    "n": 76,
+    "who": "A",
+    "en": "Please, come in, this is the door of the apartment.",
+    "ar": "تَفَضَّلْ، اُدْخُلْ، هَذَا بَابُ الشَّقَّةِ.",
+    "words": [
+     "w_tafaddal",
+     "w_udkhul",
+     "w_hadha",
+     "w_babu",
+     "w_ash_shaqqati"
+    ]
+   },
+   {
+    "n": 77,
+    "who": "B",
+    "en": "This is a beautiful apartment.",
+    "ar": "هَذِهِ شَقَّةٌ جَمِيلَةٌ.",
+    "words": [
+     "w_hadhihi",
+     "w_shaqqatun",
+     "w_jamilatun"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "d08",
+  "unit": 8,
+  "title": "Buying furniture (A is seller, B is buyer)",
+  "speakers": {
+   "A": "seller",
+   "B": "buyer"
+  },
+  "lines": [
+   {
+    "n": 78,
+    "who": "A",
+    "en": "How can I help you?",
+    "ar": "أَيَّ خِدْمَةٍ.",
+    "words": [
+     "w_ayya",
+     "w_khidmatin"
+    ]
+   },
+   {
+    "n": 79,
+    "who": "B",
+    "en": "I want some furniture.",
+    "ar": "أُرِيدُ بَعْضَ الأَثَاثِ.",
+    "words": [
+     "w_uridu",
+     "w_bada",
+     "w_al_athathi"
+    ]
+   },
+   {
+    "n": 80,
+    "who": "A",
+    "en": "What do you want for the bedroom?",
+    "ar": "مَاذَا تُرِيدُ لِغُرْفَةِ النَّوْمِ؟",
+    "words": [
+     "w_madha",
+     "w_turidu",
+     "w_lighurfati",
+     "w_an_nawmi"
+    ]
+   },
+   {
+    "n": 81,
+    "who": "B",
+    "en": "I want a bed and a curtain.",
+    "ar": "أُرِيدُ سَرِيرًا وَسِتَارَةً.",
+    "words": [
+     "w_uridu",
+     "w_sariran",
+     "w_wa_sitaratan"
+    ]
+   },
+   {
+    "n": 82,
+    "who": "A",
+    "en": "And what do you want for the living room?",
+    "ar": "وَمَاذَا تُرِيدُ لِغُرْفَةِ الجُلُوسِ؟",
+    "words": [
+     "w_wa_madha",
+     "w_turidu",
+     "w_lighurfati",
+     "w_al_julusi"
+    ]
+   },
+   {
+    "n": 83,
+    "who": "B",
+    "en": "I want a sofa and a carpet.",
+    "ar": "أُرِيدُ أَرِيكَةً وَسَجَّادَةً.",
+    "words": [
+     "w_uridu",
+     "w_arikatan",
+     "w_wa_sajjadatan"
+    ]
+   },
+   {
+    "n": 84,
+    "who": "A",
+    "en": "And what do you want for the kitchen?",
+    "ar": "وَمَاذَا تُرِيدُ لِلمَطْبَخِ؟",
+    "words": [
+     "w_wa_madha",
+     "w_turidu",
+     "w_lilmatbakhi"
+    ]
+   },
+   {
+    "n": 85,
+    "who": "B",
+    "en": "I want an oven and a fridge.",
+    "ar": "أُرِيدُ فُرْنًا وَثَلَّاجَةً.",
+    "words": [
+     "w_uridu",
+     "w_furnan",
+     "w_wa_thallajatan"
+    ]
+   },
+   {
+    "n": 86,
+    "who": "A",
+    "en": "And what do you want for the bathroom?",
+    "ar": "وَمَاذَا تُرِيدُ لِلحَمَّامِ؟",
+    "words": [
+     "w_wa_madha",
+     "w_turidu",
+     "w_lilhammami"
+    ]
+   },
+   {
+    "n": 87,
+    "who": "B",
+    "en": "I want a water heater and a mirror.",
+    "ar": "أُرِيدُ سَخَّانًا وَمِرْآةً.",
+    "words": [
+     "w_uridu",
+     "w_sakhkhanan",
+     "w_wa_miratan"
+    ]
+   },
+   {
+    "n": 88,
+    "who": "A",
+    "en": "Do you want anything else?",
+    "ar": "هَلْ تُرِيدُ شَيْئًا آخَرَ؟",
+    "words": [
+     "w_hal",
+     "w_turidu",
+     "w_shayan",
+     "w_akhara"
+    ]
+   },
+   {
+    "n": 89,
+    "who": "B",
+    "en": "Thanks, I want to see the furniture.",
+    "ar": "شُكْرًا، أُرِيدُ مُشَاهَدَةَ الأَثَاثِ.",
+    "words": [
+     "w_shukran",
+     "w_uridu",
+     "w_mushahadata",
+     "w_al_athathi"
+    ]
+   },
+   {
+    "n": 90,
+    "who": "A",
+    "en": "Please, go ahead.",
+    "ar": "تَفَضَّلْ.",
+    "words": [
+     "w_tafaddal"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "d09",
+  "unit": 9,
+  "title": "Goodbye",
+  "speakers": {},
+  "lines": [
+   {
+    "n": 91,
+    "who": "B",
+    "en": "Goodbye.",
+    "ar": "مَعَ السَّلَامَةِ.",
+    "words": [
+     "w_maa",
+     "w_as_salamati"
+    ]
+   },
+   {
+    "n": 92,
+    "who": "A",
+    "en": "Goodbye.",
+    "ar": "مَعَ السَّلَامَةِ.",
+    "words": [
+     "w_maa",
+     "w_as_salamati"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "d10",
+  "unit": 10,
+  "title": "Morning routine (A is Tariq, B is Tahir)",
+  "speakers": {
+   "A": "Tariq",
+   "B": "Tahir"
+  },
+  "lines": [
+   {
+    "n": 93,
+    "who": "A",
+    "en": "When do you wake up?",
+    "ar": "مَتَى تَسْتَيْقِظُ؟",
+    "words": [
+     "w_mata",
+     "w_tastayqizu"
+    ]
+   },
+   {
+    "n": 94,
+    "who": "B",
+    "en": "I wake up at dawn.",
+    "ar": "أَسْتَيْقِظُ عِنْدَ الْفَجْرِ.",
+    "words": [
+     "w_astayqizu",
+     "w_inda",
+     "w_al_fajri_the_dawn"
+    ]
+   },
+   {
+    "n": 95,
+    "who": "A",
+    "en": "Where do you pray Fajr?",
+    "ar": "أَيْنَ تُصَلِّي الْفَجْرَ؟",
+    "words": [
+     "w_ayna",
+     "w_tusalli_you_pray",
+     "w_al_fajra"
+    ]
+   },
+   {
+    "n": 96,
+    "who": "B",
+    "en": "I pray Fajr in the mosque.",
+    "ar": "أُصَلِّي الْفَجْرَ فِي الْمَسْجِدِ.",
+    "words": [
+     "w_usalli",
+     "w_al_fajra",
+     "w_fi",
+     "w_al_masjidi_the_mosque"
+    ]
+   },
+   {
+    "n": 97,
+    "who": "A",
+    "en": "Do you sleep after the prayer?",
+    "ar": "هَلْ تَنَامُ بَعْدَ الصَّلَاةِ؟",
+    "words": [
+     "w_hal",
+     "w_tanamu",
+     "w_bada_after",
+     "w_as_salati"
+    ]
+   },
+   {
+    "n": 98,
+    "who": "B",
+    "en": "No, I do not sleep after the prayer.",
+    "ar": "لَا، لَا أَنَامُ بَعْدَ الصَّلَاةِ.",
+    "words": [
+     "w_la_no_not",
+     "w_la_no_not",
+     "w_anamu",
+     "w_bada_after",
+     "w_as_salati"
+    ]
+   },
+   {
+    "n": 99,
+    "who": "A",
+    "en": "What do you do after the prayer?",
+    "ar": "مَاذَا تَفْعَلُ بَعْدَ الصَّلَاةِ؟",
+    "words": [
+     "w_madha",
+     "w_tafalu",
+     "w_bada_after",
+     "w_as_salati"
+    ]
+   },
+   {
+    "n": 100,
+    "who": "B",
+    "en": "I read the Quran.",
+    "ar": "أَقْرَأُ الْقُرْآنَ.",
+    "words": [
+     "w_aqrau",
+     "w_al_qurana_the_quran"
+    ]
+   },
+   {
+    "n": 101,
+    "who": "A",
+    "en": "And when do you go to school?",
+    "ar": "وَمَتَى تَذْهَبُ إِلَى الْمَدْرَسَةِ؟",
+    "words": [
+     "w_wa_mata",
+     "w_tadhhabu",
+     "w_ila",
+     "w_al_madrasati"
+    ]
+   },
+   {
+    "n": 102,
+    "who": "B",
+    "en": "I go at seven o'clock.",
+    "ar": "أَذْهَبُ السَّاعَةَ السَّابِعَةَ.",
+    "words": [
+     "w_adhhabu",
+     "w_as_saata",
+     "w_as_sabiata"
+    ]
+   },
+   {
+    "n": 103,
+    "who": "A",
+    "en": "Do you go by car?",
+    "ar": "هَلْ تَذْهَبُ بِالسَّيَّارَةِ؟",
+    "words": [
+     "w_hal",
+     "w_tadhhabu",
+     "w_bi_s_sayyarati"
+    ]
+   },
+   {
+    "n": 104,
+    "who": "B",
+    "en": "No, I go by bus.",
+    "ar": "لَا، أَذْهَبُ بِالْحَافِلَةِ.",
+    "words": [
+     "w_la_no_not",
+     "w_adhhabu",
+     "w_bi_l_hafilati"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "d11",
+  "unit": 11,
+  "title": "Chores on the day off (A is the mother, B is each family member, as marked)",
+  "speakers": {
+   "A": "the mother",
+   "B": "each family member"
+  },
+  "lines": [
+   {
+    "n": 105,
+    "who": "B (father)",
+    "en": "This is the holiday.",
+    "ar": "هَذَا يَوْمُ الْعُطْلَةِ.",
+    "words": [
+     "w_hadha",
+     "w_yawmu",
+     "w_al_utlati"
+    ]
+   },
+   {
+    "n": 106,
+    "who": "A",
+    "en": "This is the work day.",
+    "ar": "هَذَا يَوْمُ الْعَمَلِ.",
+    "words": [
+     "w_hadha",
+     "w_yawmu",
+     "w_al_amali"
+    ]
+   },
+   {
+    "n": 107,
+    "who": "A",
+    "en": "What will you do, O Tariq?",
+    "ar": "مَاذَا سَتَفْعَلُ يَا طَارِقُ؟",
+    "words": [
+     "w_madha",
+     "w_sa_tafalu",
+     "w_ya",
+     "w_tariqu"
+    ]
+   },
+   {
+    "n": 108,
+    "who": "B (Tariq)",
+    "en": "I will sweep the living room.",
+    "ar": "سَأَكْنُسُ غُرْفَةَ الْجُلُوسِ.",
+    "words": [
+     "w_sa_aknusu",
+     "w_ghurfata",
+     "w_al_julusi_the_sitting"
+    ]
+   },
+   {
+    "n": 109,
+    "who": "A",
+    "en": "And what will you do, O Fatima?",
+    "ar": "وَمَاذَا سَتَفْعَلِينَ يَا فَاطِمَةُ؟",
+    "words": [
+     "w_wa_madha",
+     "w_sa_tafalina",
+     "w_ya",
+     "w_fatimatu"
+    ]
+   },
+   {
+    "n": 110,
+    "who": "B (Fatima)",
+    "en": "I will sweep the bedroom.",
+    "ar": "سَأَكْنُسُ غُرْفَةَ النَّوْمِ.",
+    "words": [
+     "w_sa_aknusu",
+     "w_ghurfata",
+     "w_an_nawmi"
+    ]
+   },
+   {
+    "n": 111,
+    "who": "A",
+    "en": "And what will you do, O Ahmad?",
+    "ar": "وَمَاذَا سَتَفْعَلُ يَا أَحْمَدُ؟",
+    "words": [
+     "w_wa_madha",
+     "w_sa_tafalu",
+     "w_ya",
+     "w_ahmadu"
+    ]
+   },
+   {
+    "n": 112,
+    "who": "B (Ahmad)",
+    "en": "I will wash the clothes.",
+    "ar": "سَأَغْسِلُ الْمَلَابِسَ.",
+    "words": [
+     "w_sa_aghsilu",
+     "w_al_malabisa"
+    ]
+   },
+   {
+    "n": 113,
+    "who": "A",
+    "en": "And what will you do, O Latifa?",
+    "ar": "وَمَاذَا سَتَفْعَلِينَ يَا لَطِيفَةُ؟",
+    "words": [
+     "w_wa_madha",
+     "w_sa_tafalina",
+     "w_ya",
+     "w_latifatu"
+    ]
+   },
+   {
+    "n": 114,
+    "who": "B (Latifa)",
+    "en": "I will iron the clothes.",
+    "ar": "سَأَكْوِي الْمَلَابِسَ.",
+    "words": [
+     "w_sa_akwi",
+     "w_al_malabisa"
+    ]
+   },
+   {
+    "n": 115,
+    "who": "B (grandmother)",
+    "en": "I will wash the dishes.",
+    "ar": "أَنَا سَأَغْسِلُ الأَطْبَاقَ.",
+    "words": [
+     "w_ana",
+     "w_sa_aghsilu",
+     "w_al_atbaqa"
+    ]
+   },
+   {
+    "n": 116,
+    "who": "B (grandfather)",
+    "en": "And I will read the Quran.",
+    "ar": "وَأَنَا سَأَقْرَأُ الْقُرْآنَ.",
+    "words": [
+     "w_wa_ana",
+     "w_sa_aqrau",
+     "w_al_qurana_the_quran"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "d12",
+  "unit": 12,
+  "title": "Samir's school day (A asks, B is Samir)",
+  "speakers": {
+   "A": "asks",
+   "B": "Samir"
+  },
+  "lines": [
+   {
+    "n": 117,
+    "who": "A",
+    "en": "Tell me about your morning, Samir.",
+    "ar": "حَدِّثْنِي عَنْ صَبَاحِكَ يَا سَمِير.",
+    "words": [
+     "w_haddithni",
+     "w_an",
+     "w_sabahika",
+     "w_ya",
+     "w_samir"
+    ]
+   },
+   {
+    "n": 118,
+    "who": "B",
+    "en": "I washed my face and I cleaned my teeth.",
+    "ar": "غَسَلْتُ وَجْهِي وَنَظَّفْتُ أَسْنَانِي.",
+    "words": [
+     "w_ghasaltu",
+     "w_wajhi",
+     "w_wa_nazzaftu",
+     "w_asnani"
+    ]
+   },
+   {
+    "n": 119,
+    "who": "A",
+    "en": "What did you wear?",
+    "ar": "مَاذَا لَبِسْتَ؟",
+    "words": [
+     "w_madha",
+     "w_labista"
+    ]
+   },
+   {
+    "n": 120,
+    "who": "B",
+    "en": "I wore my new school clothes.",
+    "ar": "لَبِسْتُ مَلَابِسَ الْمَدْرَسَةِ الْجَدِيدَةَ.",
+    "words": [
+     "w_labistu",
+     "w_malabisa",
+     "w_al_madrasati",
+     "w_al_jadidata"
+    ]
+   },
+   {
+    "n": 121,
+    "who": "A",
+    "en": "What did your mother give you?",
+    "ar": "مَاذَا أَعْطَتْكَ أُمُّكَ؟",
+    "words": [
+     "w_madha",
+     "w_atatka",
+     "w_ummuka"
+    ]
+   },
+   {
+    "n": 122,
+    "who": "B",
+    "en": "My mother gave me a new bag.",
+    "ar": "أَعْطَتْنِي أُمِّي حَقِيبَةً جَدِيدَةً.",
+    "words": [
+     "w_atatni",
+     "w_ummi",
+     "w_haqibatan",
+     "w_jadidatan"
+    ]
+   },
+   {
+    "n": 123,
+    "who": "A",
+    "en": "What did you put in it?",
+    "ar": "مَاذَا وَضَعْتَ فِيهَا؟",
+    "words": [
+     "w_madha",
+     "w_wadata",
+     "w_fiha"
+    ]
+   },
+   {
+    "n": 124,
+    "who": "B",
+    "en": "I put my books and my pens in the bag.",
+    "ar": "وَضَعْتُ كُتُبِي وَأَقْلَامِي فِي الْحَقِيبَةِ.",
+    "words": [
+     "w_wadatu",
+     "w_kutubi",
+     "w_wa_aqlami",
+     "w_fi",
+     "w_al_haqibati"
+    ]
+   },
+   {
+    "n": 125,
+    "who": "A",
+    "en": "What did your mother say to you?",
+    "ar": "مَاذَا قَالَتْ لَكَ أُمُّكَ؟",
+    "words": [
+     "w_madha",
+     "w_qalat",
+     "w_laka",
+     "w_ummuka"
+    ]
+   },
+   {
+    "n": 126,
+    "who": "B",
+    "en": "My mother said to me: good luck, O Samir.",
+    "ar": "قَالَتْ لِي أُمِّي: بِالتَّوْفِيقِ يَا سَمِير.",
+    "words": [
+     "w_qalat",
+     "w_li",
+     "w_ummi",
+     "w_bi_t_tawfiq",
+     "w_ya",
+     "w_samir"
+    ]
+   },
+   {
+    "n": 127,
+    "who": "A",
+    "en": "How did you get to school?",
+    "ar": "كَيْفَ ذَهَبْتَ إِلَى الْمَدْرَسَةِ؟",
+    "words": [
+     "w_kayfa",
+     "w_dhahabta",
+     "w_ila",
+     "w_al_madrasati"
+    ]
+   },
+   {
+    "n": 128,
+    "who": "B",
+    "en": "I went to school with my father.",
+    "ar": "ذَهَبْتُ إِلَى الْمَدْرَسَةِ مَعَ أَبِي.",
+    "words": [
+     "w_dhahabtu",
+     "w_ila",
+     "w_al_madrasati",
+     "w_maa",
+     "w_abi"
+    ]
+   },
+   {
+    "n": 129,
+    "who": "A",
+    "en": "What was the school like?",
+    "ar": "كَيْفَ كَانَتِ الْمَدْرَسَةُ؟",
+    "words": [
+     "w_kayfa",
+     "w_kanati",
+     "w_al_madrasatu"
+    ]
+   },
+   {
+    "n": 130,
+    "who": "B",
+    "en": "The school was big and beautiful.",
+    "ar": "كَانَتِ الْمَدْرَسَةُ كَبِيرَةً وَجَمِيلَةً.",
+    "words": [
+     "w_kanati",
+     "w_al_madrasatu",
+     "w_kabiratan",
+     "w_wa_jamilatan"
+    ]
+   },
+   {
+    "n": 131,
+    "who": "A",
+    "en": "What did you see there?",
+    "ar": "مَاذَا رَأَيْتَ هُنَاكَ؟",
+    "words": [
+     "w_madha",
+     "w_raayta",
+     "w_hunaka"
+    ]
+   },
+   {
+    "n": 132,
+    "who": "B",
+    "en": "I saw many students in front of the school.",
+    "ar": "رَأَيْتُ طُلَّابًا كَثِيرِينَ أَمَامَ الْمَدْرَسَةِ.",
+    "words": [
+     "w_raaytu",
+     "w_tullaban",
+     "w_kathirin",
+     "w_amama",
+     "w_al_madrasati"
+    ]
+   },
+   {
+    "n": 133,
+    "who": "A",
+    "en": "How did you feel entering?",
+    "ar": "كَيْفَ شَعَرْتَ عِنْدَ الدُّخُولِ؟",
+    "words": [
+     "w_kayfa",
+     "w_shaarta",
+     "w_inda",
+     "w_ad_dukhuli"
+    ]
+   },
+   {
+    "n": 134,
+    "who": "B",
+    "en": "I entered the school while I was happy.",
+    "ar": "دَخَلْتُ الْمَدْرَسَةَ وَأَنَا سَعِيدٌ.",
+    "words": [
+     "w_dakhaltu",
+     "w_al_madrasata",
+     "w_wa_ana",
+     "w_saidun_happy"
+    ]
+   },
+   {
+    "n": 135,
+    "who": "A",
+    "en": "Who did you meet?",
+    "ar": "مَنْ قَابَلْتَ؟",
+    "words": [
+     "w_man",
+     "w_qabalta"
+    ]
+   },
+   {
+    "n": 136,
+    "who": "B",
+    "en": "I met my teacher in the classroom.",
+    "ar": "قَابَلْتُ مُعَلِّمِي فِي الْفَصْلِ.",
+    "words": [
+     "w_qabaltu",
+     "w_muallimi",
+     "w_fi",
+     "w_al_fasli"
+    ]
+   },
+   {
+    "n": 137,
+    "who": "A",
+    "en": "What did the teacher say?",
+    "ar": "مَاذَا قَالَ الْمُعَلِّمُ؟",
+    "words": [
+     "w_madha",
+     "w_qala",
+     "w_al_muallimu"
+    ]
+   },
+   {
+    "n": 138,
+    "who": "B",
+    "en": "The teacher said: welcome, O Samir.",
+    "ar": "قَالَ الْمُعَلِّمُ: مَرْحَبًا يَا سَمِيرُ.",
+    "words": [
+     "w_qala",
+     "w_al_muallimu",
+     "w_marhaban",
+     "w_ya",
+     "w_samiru"
+    ]
+   },
+   {
+    "n": 139,
+    "who": "A",
+    "en": "Where did you sit?",
+    "ar": "أَيْنَ جَلَسْتَ؟",
+    "words": [
+     "w_ayna",
+     "w_jalasta"
+    ]
+   },
+   {
+    "n": 140,
+    "who": "B",
+    "en": "I sat on my chair in the classroom.",
+    "ar": "جَلَسْتُ عَلَى كُرْسِيِّي فِي الْفَصْلِ.",
+    "words": [
+     "w_jalastu",
+     "w_ala",
+     "w_kursiyyi",
+     "w_fi",
+     "w_al_fasli"
+    ]
+   },
+   {
+    "n": 141,
+    "who": "A",
+    "en": "How was your classroom?",
+    "ar": "كَيْفَ كَانَ فَصْلُكَ؟",
+    "words": [
+     "w_kayfa",
+     "w_kana",
+     "w_fasluka"
+    ]
+   },
+   {
+    "n": 142,
+    "who": "B",
+    "en": "My classroom was tidy and clean.",
+    "ar": "كَانَ فَصْلِي مُرَتَّبًا وَنَظِيفًا.",
+    "words": [
+     "w_kana",
+     "w_fasli",
+     "w_murattaban",
+     "w_wa_nazifan"
+    ]
+   },
+   {
+    "n": 143,
+    "who": "A",
+    "en": "What else did you see?",
+    "ar": "مَاذَا رَأَيْتَ أَيْضًا؟",
+    "words": [
+     "w_madha",
+     "w_raayta",
+     "w_aydan"
+    ]
+   },
+   {
+    "n": 144,
+    "who": "B",
+    "en": "I saw a big blackboard in the classroom.",
+    "ar": "رَأَيْتُ سَبُّورَةً كَبِيرَةً فِي الْفَصْلِ.",
+    "words": [
+     "w_raaytu",
+     "w_sabburatan",
+     "w_kabiratan",
+     "w_fi",
+     "w_al_fasli"
+    ]
+   },
+   {
+    "n": 145,
+    "who": "A",
+    "en": "Who sat beside you?",
+    "ar": "مَنْ جَلَسَ بِجَانِبِكَ؟",
+    "words": [
+     "w_man",
+     "w_jalasa",
+     "w_bijanibika"
+    ]
+   },
+   {
+    "n": 146,
+    "who": "B",
+    "en": "A student sat beside me, his name is Ali.",
+    "ar": "جَلَسَ طَالِبٌ بِجَانِبِي، اسْمُهُ عَلِيٌّ.",
+    "words": [
+     "w_jalasa",
+     "w_talibun",
+     "w_bijanibi",
+     "w_ismuhu",
+     "w_aliyyun"
+    ]
+   },
+   {
+    "n": 147,
+    "who": "A",
+    "en": "Did you become friends?",
+    "ar": "هَلْ أَصْبَحْتُمَا صَدِيقَيْنِ؟",
+    "words": [
+     "w_hal",
+     "w_asbahtuma",
+     "w_sadiqayni"
+    ]
+   },
+   {
+    "n": 148,
+    "who": "B",
+    "en": "Ali became my new friend.",
+    "ar": "أَصْبَحَ عَلِيٌّ صَدِيقِي الْجَدِيدَ.",
+    "words": [
+     "w_asbaha",
+     "w_aliyyun",
+     "w_sadiqi",
+     "w_al_jadida"
+    ]
+   },
+   {
+    "n": 149,
+    "who": "A",
+    "en": "What did the teacher do?",
+    "ar": "مَاذَا فَعَلَ الْمُعَلِّمُ؟",
+    "words": [
+     "w_madha",
+     "w_faala",
+     "w_al_muallimu"
+    ]
+   },
+   {
+    "n": 150,
+    "who": "B",
+    "en": "The teacher began the first lesson.",
+    "ar": "بَدَأَ الْمُعَلِّمُ الدَّرْسَ الْأَوَّلَ.",
+    "words": [
+     "w_badaa",
+     "w_al_muallimu",
+     "w_ad_darsa",
+     "w_al_awwala"
+    ]
+   },
+   {
+    "n": 151,
+    "who": "A",
+    "en": "What did you learn?",
+    "ar": "مَاذَا تَعَلَّمْتُمْ؟",
+    "words": [
+     "w_madha",
+     "w_taallamtum"
+    ]
+   },
+   {
+    "n": 152,
+    "who": "B",
+    "en": "We learned new words.",
+    "ar": "تَعَلَّمْنَا كَلِمَاتٍ جَدِيدَةً.",
+    "words": [
+     "w_taallamna",
+     "w_kalimatin",
+     "w_jadidatan"
+    ]
+   },
+   {
+    "n": 153,
+    "who": "A",
+    "en": "What did you write?",
+    "ar": "مَاذَا كَتَبْتَ؟",
+    "words": [
+     "w_madha",
+     "w_katabta"
+    ]
+   },
+   {
+    "n": 154,
+    "who": "B",
+    "en": "I wrote in my notebook with my pen.",
+    "ar": "كَتَبْتُ فِي دَفْتَرِي بِقَلَمِي.",
+    "words": [
+     "w_katabtu",
+     "w_fi",
+     "w_daftari",
+     "w_biqalami"
+    ]
+   },
+   {
+    "n": 155,
+    "who": "A",
+    "en": "Did the teacher ask you anything?",
+    "ar": "هَلْ سَأَلَكُمُ الْمُعَلِّمُ شَيْئًا؟",
+    "words": [
+     "w_hal",
+     "w_saalakumu",
+     "w_al_muallimu",
+     "w_shayan"
+    ]
+   },
+   {
+    "n": 156,
+    "who": "B",
+    "en": "The teacher asked us easy questions.",
+    "ar": "سَأَلَنَا الْمُعَلِّمُ أَسْئِلَةً سَهْلَةً.",
+    "words": [
+     "w_saalana",
+     "w_al_muallimu",
+     "w_asilatan",
+     "w_sahlatan"
+    ]
+   },
+   {
+    "n": 157,
+    "who": "A",
+    "en": "Did you answer?",
+    "ar": "هَلْ أَجَبْتَ؟",
+    "words": [
+     "w_hal",
+     "w_ajabta"
+    ]
+   },
+   {
+    "n": 158,
+    "who": "B",
+    "en": "I answered the questions with pleasure.",
+    "ar": "أَجَبْتُ عَنِ الْأَسْئِلَةِ بِسُرُورٍ.",
+    "words": [
+     "w_ajabtu",
+     "w_ani",
+     "w_al_asilati",
+     "w_bisururin"
+    ]
+   },
+   {
+    "n": 159,
+    "who": "A",
+    "en": "What did you do at break time?",
+    "ar": "مَاذَا فَعَلْتَ فِي وَقْتِ الِاسْتِرَاحَةِ؟",
+    "words": [
+     "w_madha",
+     "w_faalta",
+     "w_fi",
+     "w_waqti",
+     "w_al_istirahati"
+    ]
+   },
+   {
+    "n": 160,
+    "who": "B",
+    "en": "At break time I went to the schoolyard.",
+    "ar": "فِي وَقْتِ الِاسْتِرَاحَةِ ذَهَبْتُ إِلَى سَاحَةِ الْمَدْرَسَةِ.",
+    "words": [
+     "w_fi",
+     "w_waqti",
+     "w_al_istirahati",
+     "w_dhahabtu",
+     "w_ila",
+     "w_sahati",
+     "w_al_madrasati"
+    ]
+   },
+   {
+    "n": 161,
+    "who": "A",
+    "en": "What did you play?",
+    "ar": "مَاذَا لَعِبْتَ؟",
+    "words": [
+     "w_madha",
+     "w_laabta"
+    ]
+   },
+   {
+    "n": 162,
+    "who": "B",
+    "en": "I played football with my classmates.",
+    "ar": "لَعِبْتُ كُرَةَ الْقَدَمِ مَعَ زُمَلَائِي.",
+    "words": [
+     "w_laibtu",
+     "w_kurata",
+     "w_al_qadami",
+     "w_maa",
+     "w_zumalai"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "d13",
+  "unit": 13,
+  "title": "Weekend & Friday prayer (A is Adil, B is Faisal)",
+  "speakers": {
+   "A": "Adil",
+   "B": "Faisal"
+  },
+  "lines": [
+   {
+    "n": 163,
+    "who": "A",
+    "en": "When do you wake up on the day off?",
+    "ar": "مَتَى تَسْتَيْقِظُ يَوْمَ الْعُطْلَةِ؟",
+    "words": [
+     "w_mata",
+     "w_tastayqizu",
+     "w_yawma",
+     "w_al_utlati_the_day_off"
+    ]
+   },
+   {
+    "n": 164,
+    "who": "B",
+    "en": "I wake up early.",
+    "ar": "أَسْتَيْقِظُ مُبَكِّرًا.",
+    "words": [
+     "w_astayqizu",
+     "w_mubakkiran"
+    ]
+   },
+   {
+    "n": 165,
+    "who": "B",
+    "en": "And when do you wake up?",
+    "ar": "وَمَتَى تَسْتَيْقِظُ أَنْتَ؟",
+    "words": [
+     "w_wa_mata",
+     "w_tastayqizu",
+     "w_anta"
+    ]
+   },
+   {
+    "n": 166,
+    "who": "A",
+    "en": "I wake up late.",
+    "ar": "أَسْتَيْقِظُ مُتَأَخِّرًا.",
+    "words": [
+     "w_astayqizu",
+     "w_mutaakhkhiran"
+    ]
+   },
+   {
+    "n": 167,
+    "who": "B",
+    "en": "What do you do in the morning?",
+    "ar": "مَاذَا تَفْعَلُ فِي الصَّبَاحِ؟",
+    "words": [
+     "w_madha",
+     "w_tafalu",
+     "w_fi",
+     "w_as_sabahi"
+    ]
+   },
+   {
+    "n": 168,
+    "who": "A",
+    "en": "I watch TV.",
+    "ar": "أُشَاهِدُ التِّلْفَازَ.",
+    "words": [
+     "w_ushahidu",
+     "w_at_tilfaza"
+    ]
+   },
+   {
+    "n": 169,
+    "who": "A",
+    "en": "And what do you do?",
+    "ar": "وَمَاذَا تَفْعَلُ أَنْتَ؟",
+    "words": [
+     "w_wa_madha",
+     "w_tafalu",
+     "w_anta"
+    ]
+   },
+   {
+    "n": 170,
+    "who": "B",
+    "en": "I read a newspaper or a book.",
+    "ar": "أَقْرَأُ صَحِيفَةً أَوْ كِتَابًا.",
+    "words": [
+     "w_aqrau",
+     "w_sahifatan",
+     "w_aw",
+     "w_kitaban"
+    ]
+   },
+   {
+    "n": 171,
+    "who": "A",
+    "en": "Where do you pray Friday prayer?",
+    "ar": "أَيْنَ تُصَلِّي الْجُمُعَةَ؟",
+    "words": [
+     "w_ayna",
+     "w_tusalli_you_pray",
+     "w_al_jumuata"
+    ]
+   },
+   {
+    "n": 172,
+    "who": "B",
+    "en": "I pray Friday prayer at the big mosque.",
+    "ar": "أُصَلِّي الْجُمُعَةَ فِي الْمَسْجِدِ الْكَبِيرِ.",
+    "words": [
+     "w_usalli",
+     "w_al_jumuata",
+     "w_fi",
+     "w_al_masjidi_the_mosque",
+     "w_al_kabiri"
+    ]
+   },
+   {
+    "n": 173,
+    "who": "B",
+    "en": "And where do you pray?",
+    "ar": "وَأَيْنَ تُصَلِّي أَنْتَ؟",
+    "words": [
+     "w_wa_ayna",
+     "w_tusalli_you_pray",
+     "w_anta"
+    ]
+   },
+   {
+    "n": 174,
+    "who": "A",
+    "en": "I pray at the big mosque too.",
+    "ar": "أُصَلِّي فِي الْمَسْجِدِ الْكَبِيرِ أَيْضًا.",
+    "words": [
+     "w_usalli",
+     "w_fi",
+     "w_al_masjidi_the_mosque",
+     "w_al_kabiri",
+     "w_aydan"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "d14",
+  "unit": 14,
+  "title": "Lunch talk (A is Qasim, B is Salim)",
+  "speakers": {
+   "A": "Qasim",
+   "B": "Salim"
+  },
+  "lines": [
+   {
+    "n": 175,
+    "who": "A",
+    "en": "Where are you going, Salim?",
+    "ar": "أَيْنَ تَذْهَبُ يَا سَالِمُ؟",
+    "words": [
+     "w_ayna",
+     "w_tadhhabu",
+     "w_ya",
+     "w_salimu"
+    ]
+   },
+   {
+    "n": 176,
+    "who": "B",
+    "en": "To the restaurant.",
+    "ar": "إِلَى الْمَطْعَمِ.",
+    "words": [
+     "w_ila",
+     "w_al_matami"
+    ]
+   },
+   {
+    "n": 177,
+    "who": "A",
+    "en": "How many meals do you eat in a day?",
+    "ar": "كَمْ وَجْبَةً تَأْكُلُ فِي الْيَوْمِ؟",
+    "words": [
+     "w_kam",
+     "w_wajbatan",
+     "w_takulu",
+     "w_fi",
+     "w_al_yawmi"
+    ]
+   },
+   {
+    "n": 178,
+    "who": "B",
+    "en": "I eat three meals: breakfast, lunch, and dinner.",
+    "ar": "آكُلُ ثَلَاثَ وَجَبَاتٍ: الْفُطُورَ وَالْغَدَاءَ وَالْعَشَاءَ.",
+    "words": [
+     "w_akulu",
+     "w_thalatha",
+     "w_wajabatin",
+     "w_al_futura",
+     "w_wal_ghadaa",
+     "w_wal_ashaa"
+    ]
+   },
+   {
+    "n": 179,
+    "who": "A",
+    "en": "This is too much. I eat one meal.",
+    "ar": "هَذَا كَثِيرٌ جِدًّا. أَنَا آكُلُ وَجْبَةً وَاحِدَةً.",
+    "words": [
+     "w_hadha",
+     "w_kathirun",
+     "w_jiddan",
+     "w_ana",
+     "w_akulu_eat",
+     "w_wajbatan_a_meal",
+     "w_wahidatan"
+    ]
+   },
+   {
+    "n": 180,
+    "who": "B",
+    "en": "This is very little.",
+    "ar": "هَذَا قَلِيلٌ جِدًّا.",
+    "words": [
+     "w_hadha",
+     "w_qalilun",
+     "w_jiddan"
+    ]
+   },
+   {
+    "n": 181,
+    "who": "A",
+    "en": "What do you eat for lunch?",
+    "ar": "مَاذَا تَأْكُلُ فِي الْغَدَاءِ؟",
+    "words": [
+     "w_madha",
+     "w_takulu",
+     "w_fi_at",
+     "w_al_ghadai"
+    ]
+   },
+   {
+    "n": 182,
+    "who": "B",
+    "en": "I eat rice and bread. And what do you eat?",
+    "ar": "آكُلُ الْأَرُزَّ وَالْخُبْزَ. وَمَاذَا تَأْكُلُ أَنْتَ؟",
+    "words": [
+     "w_akulu",
+     "w_al_aruzza",
+     "w_wal_khubza",
+     "w_wa_madha",
+     "w_takulu",
+     "w_anta"
+    ]
+   },
+   {
+    "n": 183,
+    "who": "A",
+    "en": "I eat fish, salad, and fruit.",
+    "ar": "آكُلُ السَّمَكَ وَالسَّلَطَةَ وَالْفَاكِهَةَ.",
+    "words": [
+     "w_akulu",
+     "w_as_samaka",
+     "w_was_salatata",
+     "w_wal_fakihata"
+    ]
+   },
+   {
+    "n": 184,
+    "who": "B",
+    "en": "What is your weight?",
+    "ar": "مَا وَزْنُكَ؟",
+    "words": [
+     "w_ma",
+     "w_waznuka"
+    ]
+   },
+   {
+    "n": 185,
+    "who": "A",
+    "en": "60 kilos. And what is your weight?",
+    "ar": "٦٠ كِيلًا. وَمَا وَزْنُكَ أَنْتَ؟",
+    "words": [
+     "w_sittun",
+     "w_kilan",
+     "w_wa_ma",
+     "w_waznuka",
+     "w_anta"
+    ]
+   },
+   {
+    "n": 186,
+    "who": "B",
+    "en": "100 kilos.",
+    "ar": "١٠٠ كِيلٍ.",
+    "words": [
+     "w_miah",
+     "w_kilin"
+    ]
+   },
+   {
+    "n": 187,
+    "who": "A",
+    "en": "You are very fat.",
+    "ar": "أَنْتَ سَمِينٌ جِدًّا.",
+    "words": [
+     "w_anta",
+     "w_saminun",
+     "w_jiddan"
+    ]
+   },
+   {
+    "n": 188,
+    "who": "B",
+    "en": "And you are very thin.",
+    "ar": "وَأَنْتَ نَحِيفٌ جِدًّا.",
+    "words": [
+     "w_wa_anta",
+     "w_nahifun",
+     "w_jiddan"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "d15",
+  "unit": 15,
+  "title": "On the plane (A is the flight attendant, B is the woman passenger)",
+  "speakers": {
+   "A": "the flight attendant",
+   "B": "the woman passenger"
+  },
+  "lines": [
+   {
+    "n": 189,
+    "who": "A",
+    "en": "What would you like to order from the food?",
+    "ar": "مَاذَا تَطْلُبِينَ مِنَ الطَّعَامِ؟",
+    "words": [
+     "w_madha",
+     "w_tatlubina",
+     "w_mina",
+     "w_at_taami"
+    ]
+   },
+   {
+    "n": 190,
+    "who": "B",
+    "en": "Some fish and rice, please.",
+    "ar": "بَعْضَ السَّمَكِ وَالْأَرُزِّ مِنْ فَضْلِكِ.",
+    "words": [
+     "w_bada",
+     "w_as_samaki",
+     "w_wal_aruzzi",
+     "w_min_fadliki"
+    ]
+   },
+   {
+    "n": 191,
+    "who": "A",
+    "en": "And what would you like to order to drink?",
+    "ar": "وَمَاذَا تَطْلُبِينَ مِنَ الشَّرَابِ؟",
+    "words": [
+     "w_wa_madha",
+     "w_tatlubina",
+     "w_mina",
+     "w_ash_sharabi"
+    ]
+   },
+   {
+    "n": 192,
+    "who": "B",
+    "en": "Water, please.",
+    "ar": "مَاءً مِنْ فَضْلِكِ.",
+    "words": [
+     "w_maan",
+     "w_min_fadliki"
+    ]
+   },
+   {
+    "n": 193,
+    "who": "A",
+    "en": "And what do you prefer from the fruit?",
+    "ar": "وَمَاذَا تُفَضِّلِينَ مِنَ الْفَاكِهَةِ؟",
+    "words": [
+     "w_wa_madha",
+     "w_tufaddilina",
+     "w_mina",
+     "w_al_fakihati"
+    ]
+   },
+   {
+    "n": 194,
+    "who": "B",
+    "en": "Dates or grapes.",
+    "ar": "التَّمْرَ أَوِ الْعِنَبَ.",
+    "words": [
+     "w_at_tamra",
+     "w_awi",
+     "w_al_inaba"
+    ]
+   },
+   {
+    "n": 195,
+    "who": "A",
+    "en": "Do you drink tea?",
+    "ar": "هَلْ تَشْرَبِينَ الشَّايَ؟",
+    "words": [
+     "w_hal",
+     "w_tashrabina",
+     "w_ash_shaya"
+    ]
+   },
+   {
+    "n": 196,
+    "who": "B",
+    "en": "No, I prefer coffee.",
+    "ar": "لَا، أُفَضِّلُ الْقَهْوَةَ.",
+    "words": [
+     "w_la",
+     "w_ufaddilu",
+     "w_al_qahwata"
+    ]
+   },
+   {
+    "n": 197,
+    "who": "A",
+    "en": "Coffee with milk?",
+    "ar": "الْقَهْوَةُ بِالْحَلِيبِ؟",
+    "words": [
+     "w_al_qahwatu",
+     "w_bil_halibi"
+    ]
+   },
+   {
+    "n": 198,
+    "who": "B",
+    "en": "Yes, coffee with milk.",
+    "ar": "نَعَمْ، الْقَهْوَةُ بِالْحَلِيبِ.",
+    "words": [
+     "w_naam",
+     "w_al_qahwatu",
+     "w_bil_halibi"
+    ]
+   },
+   {
+    "n": 199,
+    "who": "A",
+    "en": "Do you want anything else?",
+    "ar": "هَلْ تُرِيدِينَ شَيْئًا آخَرَ؟",
+    "words": [
+     "w_hal",
+     "w_turidina",
+     "w_shayan_something",
+     "w_akhara"
+    ]
+   },
+   {
+    "n": 200,
+    "who": "B",
+    "en": "No, and thank you.",
+    "ar": "لَا، وَشُكْرًا.",
+    "words": [
+     "w_la",
+     "w_wa_shukran"
+    ]
+   },
+   {
+    "n": 201,
+    "who": "A",
+    "en": "You're welcome.",
+    "ar": "عَفْوًا.",
+    "words": [
+     "w_afwan"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "d16",
+  "unit": 16,
+  "title": "Guests for lunch (A is the husband, B is the wife)",
+  "speakers": {
+   "A": "the husband",
+   "B": "the wife"
+  },
+  "lines": [
+   {
+    "n": 202,
+    "who": "A",
+    "en": "Peace be upon you.",
+    "ar": "السَّلَامُ عَلَيْكُمْ.",
+    "words": [
+     "w_as_salamu_the_peace",
+     "w_alaykum_upon_you"
+    ]
+   },
+   {
+    "n": 203,
+    "who": "B",
+    "en": "And upon you be peace.",
+    "ar": "وَعَلَيْكُمُ السَّلَامُ.",
+    "words": [
+     "w_wa_alaykumu_and_upon_you",
+     "w_as_salamu_the_peace"
+    ]
+   },
+   {
+    "n": 204,
+    "who": "A",
+    "en": "I am very hungry.",
+    "ar": "أَنَا جَوْعَانُ جِدًّا.",
+    "words": [
+     "w_ana",
+     "w_jawanu",
+     "w_jiddan"
+    ]
+   },
+   {
+    "n": 205,
+    "who": "B",
+    "en": "Lunch is on the table.",
+    "ar": "الْغَدَاءُ عَلَى الْمَائِدَةِ.",
+    "words": [
+     "w_al_ghadau",
+     "w_ala",
+     "w_al_maidati"
+    ]
+   },
+   {
+    "n": 206,
+    "who": "A",
+    "en": "What is this? Fish, meat, chicken, rice, salad and fruit! This is too much.",
+    "ar": "مَا هَذَا؟ سَمَكٌ وَلَحْمٌ وَدَجَاجٌ وَأَرُزٌّ وَسَلَطَةٌ وَفَاكِهَةٌ! هَذَا كَثِيرٌ جِدًّا.",
+    "words": [
+     "w_ma",
+     "w_hadha",
+     "w_samakun",
+     "w_wa_lahmun",
+     "w_wa_dajajun",
+     "w_wa_aruzzun",
+     "w_wa_salatatun",
+     "w_wa_fakihatun",
+     "w_hadha",
+     "w_kathirun",
+     "w_jiddan"
+    ]
+   },
+   {
+    "n": 207,
+    "who": "B",
+    "en": "Don't eat... don't eat. Sit down.",
+    "ar": "لَا تَأْكُلْ... لَا تَأْكُلْ. اِجْلِسْ.",
+    "words": [
+     "w_la_takul",
+     "w_la_takul",
+     "w_ijlis"
+    ]
+   },
+   {
+    "n": 208,
+    "who": "A",
+    "en": "Why? I am hungry.",
+    "ar": "لِمَاذَا؟ أَنَا جَوْعَانُ.",
+    "words": [
+     "w_li_madha",
+     "w_ana",
+     "w_jawanu"
+    ]
+   },
+   {
+    "n": 209,
+    "who": "B",
+    "en": "We have guests.",
+    "ar": "لَدَيْنَا ضُيُوفٌ.",
+    "words": [
+     "w_ladayna",
+     "w_duyufun"
+    ]
+   },
+   {
+    "n": 210,
+    "who": "A",
+    "en": "We have guests? Who?",
+    "ar": "لَدَيْنَا ضُيُوفٌ؟ مَنْ؟",
+    "words": [
+     "w_ladayna",
+     "w_duyufun",
+     "w_man"
+    ]
+   },
+   {
+    "n": 211,
+    "who": "B",
+    "en": "My father, my mother, and my brother.",
+    "ar": "وَالِدِي وَوَالِدَتِي وَأَخِي.",
+    "words": [
+     "w_walidi",
+     "w_wa_walidati",
+     "w_wa_akhi"
+    ]
+   },
+   {
+    "n": 212,
+    "who": "A",
+    "en": "Where are the guests?",
+    "ar": "أَيْنَ الضُّيُوفُ؟",
+    "words": [
+     "w_ayna",
+     "w_ad_duyufu"
+    ]
+   },
+   {
+    "n": 213,
+    "who": "B",
+    "en": "In the living room.",
+    "ar": "فِي غُرْفَةِ الْجُلُوسِ.",
+    "words": [
+     "w_fi",
+     "w_ghurfati",
+     "w_al_julusi_the_sitting"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "d17",
+  "unit": 17,
+  "title": "Fajr at home (A is Mustafa, B is Qusay)",
+  "speakers": {
+   "A": "Mustafa",
+   "B": "Qusay"
+  },
+  "lines": [
+   {
+    "n": 214,
+    "who": "A (Mustafa)",
+    "en": "Where do you pray the five prayers?",
+    "ar": "أَيْنَ تُصَلِّي الصَّلَوَاتِ الْخَمْسَ؟",
+    "words": [
+     "w_ayna",
+     "w_tusalli_you_pray",
+     "w_as_salawati",
+     "w_al_khamsa"
+    ]
+   },
+   {
+    "n": 215,
+    "who": "B (Qusay)",
+    "en": "I pray Dhuhr, Asr, Maghrib and Isha in Bilal's mosque.",
+    "ar": "أُصَلِّي الظُّهْرَ وَالْعَصْرَ وَالْمَغْرِبَ وَالْعِشَاءَ فِي مَسْجِدِ بِلَالٍ.",
+    "words": [
+     "w_usalli",
+     "w_az_zuhra",
+     "w_wal_asra",
+     "w_wal_maghriba",
+     "w_wal_ishaa",
+     "w_fi",
+     "w_masjidi",
+     "w_bilalin"
+    ]
+   },
+   {
+    "n": 216,
+    "who": "A (Mustafa)",
+    "en": "And where do you pray Fajr?",
+    "ar": "وَأَيْنَ تُصَلِّي الْفَجْرَ؟",
+    "words": [
+     "w_wa_ayna",
+     "w_tusalli_you_pray",
+     "w_al_fajra"
+    ]
+   },
+   {
+    "n": 217,
+    "who": "B (Qusay)",
+    "en": "I pray Fajr at home.",
+    "ar": "أُصَلِّي الْفَجْرَ فِي الْبَيْتِ.",
+    "words": [
+     "w_usalli",
+     "w_al_fajra",
+     "w_fi",
+     "w_al_bayti"
+    ]
+   },
+   {
+    "n": 218,
+    "who": "A (Mustafa)",
+    "en": "Why do you pray Fajr at home?",
+    "ar": "لِمَاذَا تُصَلِّي الْفَجْرَ فِي الْبَيْتِ؟",
+    "words": [
+     "w_li_madha",
+     "w_tusalli_you_pray",
+     "w_al_fajra",
+     "w_fi",
+     "w_al_bayti"
+    ]
+   },
+   {
+    "n": 219,
+    "who": "B (Qusay)",
+    "en": "I don't hear the adhan.",
+    "ar": "لَا أَسْمَعُ الْأَذَانَ.",
+    "words": [
+     "w_la_not",
+     "w_asmau",
+     "w_al_adhana"
+    ]
+   },
+   {
+    "n": 220,
+    "who": "A (Mustafa)",
+    "en": "Do you wake up late?",
+    "ar": "هَلْ تَسْتَيْقِظُ مُتَأَخِّرًا؟",
+    "words": [
+     "w_hal",
+     "w_tastayqizu",
+     "w_mutaakhkhiran"
+    ]
+   },
+   {
+    "n": 221,
+    "who": "B (Qusay)",
+    "en": "Yes, after the Fajr prayer.",
+    "ar": "نَعَمْ، بَعْدَ صَلَاةِ الْفَجْرِ.",
+    "words": [
+     "w_naam",
+     "w_bada_after",
+     "w_salati",
+     "w_al_fajri_the_fajr"
+    ]
+   },
+   {
+    "n": 222,
+    "who": "A (Mustafa)",
+    "en": "Wake up early.",
+    "ar": "اِسْتَيْقِظْ مُبَكِّرًا.",
+    "words": [
+     "w_istayqiz",
+     "w_mubakkiran"
+    ]
+   },
+   {
+    "n": 223,
+    "who": "B (Qusay)",
+    "en": "I can't, I work at night.",
+    "ar": "لَا أَسْتَطِيعُ، أَعْمَلُ فِي اللَّيْلِ.",
+    "words": [
+     "w_la_not",
+     "w_astatiu",
+     "w_amalu",
+     "w_fi_at",
+     "w_al_layli"
+    ]
+   },
+   {
+    "n": 224,
+    "who": "A (Mustafa)",
+    "en": "Put the alarm clock beside you.",
+    "ar": "ضَعِ الْمُنَبِّهَ بِجَانِبِكَ.",
+    "words": [
+     "w_dai",
+     "w_al_munabbiha",
+     "w_bijanibika"
+    ]
+   },
+   {
+    "n": 225,
+    "who": "B (Qusay)",
+    "en": "This is a good idea. May God reward you with good.",
+    "ar": "هَذِهِ فِكْرَةٌ طَيِّبَةٌ. جَزَاكَ اللَّهُ خَيْرًا.",
+    "words": [
+     "w_hadhihi",
+     "w_fikratun",
+     "w_tayyibatun",
+     "w_jazaka",
+     "w_allahu_god",
+     "w_khayran"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "d18",
+  "unit": 18,
+  "title": "My five prayers (A asks, B is you)",
+  "speakers": {
+   "A": "asks",
+   "B": "you"
+  },
+  "lines": [
+   {
+    "n": 226,
+    "who": "A",
+    "en": "Where do you pray the five prayers?",
+    "ar": "أَيْنَ تُصَلِّي الصَّلَوَاتِ الْخَمْسَ؟",
+    "words": [
+     "w_ayna",
+     "w_tusalli_you_pray",
+     "w_as_salawati",
+     "w_al_khamsa"
+    ]
+   },
+   {
+    "n": 227,
+    "who": "B",
+    "en": "I pray Dhuhr, Asr and Maghrib at the mosque.",
+    "ar": "أُصَلِّي الظُّهْرَ وَالْعَصْرَ وَالْمَغْرِبَ فِي الْمَسْجِدِ.",
+    "words": [
+     "w_usalli",
+     "w_az_zuhra",
+     "w_wal_asra",
+     "w_wal_maghriba",
+     "w_fi_at",
+     "w_al_masjidi_the_mosque"
+    ]
+   },
+   {
+    "n": 228,
+    "who": "A",
+    "en": "And where do you pray Fajr?",
+    "ar": "وَأَيْنَ تُصَلِّي الْفَجْرَ؟",
+    "words": [
+     "w_wa_ayna",
+     "w_tusalli_you_pray",
+     "w_al_fajra"
+    ]
+   },
+   {
+    "n": 229,
+    "who": "B",
+    "en": "I pray Fajr sometimes at home and sometimes at the mosque.",
+    "ar": "أُصَلِّي الْفَجْرَ أَحْيَانًا فِي الْبَيْتِ وَأَحْيَانًا فِي الْمَسْجِدِ.",
+    "words": [
+     "w_usalli",
+     "w_al_fajra",
+     "w_ahyanan",
+     "w_fi_at",
+     "w_al_bayti_home",
+     "w_wa_ahyanan",
+     "w_fi_at",
+     "w_al_masjidi_the_mosque"
+    ]
+   },
+   {
+    "n": 230,
+    "who": "A",
+    "en": "And where do you pray Isha?",
+    "ar": "وَأَيْنَ تُصَلِّي الْعِشَاءَ؟",
+    "words": [
+     "w_wa_ayna",
+     "w_tusalli_you_pray",
+     "w_al_ishaa"
+    ]
+   },
+   {
+    "n": 231,
+    "who": "B",
+    "en": "I pray Isha at home.",
+    "ar": "أُصَلِّي الْعِشَاءَ فِي الْبَيْتِ.",
+    "words": [
+     "w_usalli",
+     "w_al_ishaa",
+     "w_fi_at",
+     "w_al_bayti_home"
+    ]
+   },
+   {
+    "n": 232,
+    "who": "A",
+    "en": "Why do you pray Isha at home?",
+    "ar": "لِمَاذَا تُصَلِّي الْعِشَاءَ فِي الْبَيْتِ؟",
+    "words": [
+     "w_li_madha",
+     "w_tusalli_you_pray",
+     "w_al_ishaa",
+     "w_fi_at",
+     "w_al_bayti_home"
+    ]
+   },
+   {
+    "n": 233,
+    "who": "B",
+    "en": "I work from home at the time of Isha.",
+    "ar": "أَعْمَلُ فِي الْبَيْتِ فِي وَقْتِ الْعِشَاءِ.",
+    "words": [
+     "w_amalu",
+     "w_fi_at",
+     "w_al_bayti_home",
+     "w_fi",
+     "w_waqti",
+     "w_al_ishai"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "d19",
+  "unit": 19,
+  "title": "Where and when I pray (A asks, B is you; jamaat times are estimates, change them to your masjid)",
+  "speakers": {
+   "A": "asks",
+   "B": "you"
+  },
+  "lines": [
+   {
+    "n": 234,
+    "who": "A",
+    "en": "When and where do you pray Fajr?",
+    "ar": "مَتَى وَأَيْنَ تُصَلِّي الْفَجْرَ؟",
+    "words": [
+     "w_mata",
+     "w_wa_ayna",
+     "w_tusalli_you_pray",
+     "w_al_fajra"
+    ]
+   },
+   {
+    "n": 235,
+    "who": "B",
+    "en": "I pray Fajr at home or at the mosque, about 5:30 in the morning.",
+    "ar": "أُصَلِّي الْفَجْرَ فِي الْبَيْتِ أَوْ فِي الْمَسْجِدِ فِي السَّاعَةِ الْخَامِسَةِ وَالنِّصْفِ صَبَاحًا تَقْرِيبًا.",
+    "words": [
+     "w_usalli",
+     "w_al_fajra",
+     "w_fi_at",
+     "w_al_bayti_home",
+     "w_aw",
+     "w_fi_at",
+     "w_al_masjidi_the_mosque",
+     "w_fi_at",
+     "w_as_saati",
+     "w_al_khamisati",
+     "w_wan_nisfi",
+     "w_sabahan",
+     "w_taqriban"
+    ]
+   },
+   {
+    "n": 236,
+    "who": "A",
+    "en": "When and where do you pray Dhuhr?",
+    "ar": "مَتَى وَأَيْنَ تُصَلِّي الظُّهْرَ؟",
+    "words": [
+     "w_mata",
+     "w_wa_ayna",
+     "w_tusalli_you_pray",
+     "w_az_zuhra"
+    ]
+   },
+   {
+    "n": 237,
+    "who": "B",
+    "en": "I pray Dhuhr at the mosque, about 12:30.",
+    "ar": "أُصَلِّي الظُّهْرَ فِي الْمَسْجِدِ فِي السَّاعَةِ الثَّانِيَةَ عَشْرَةَ وَالنِّصْفِ تَقْرِيبًا.",
+    "words": [
+     "w_usalli",
+     "w_az_zuhra",
+     "w_fi_at",
+     "w_al_masjidi_the_mosque",
+     "w_fi_at",
+     "w_as_saati",
+     "w_ath_thaniyata_ashrata",
+     "w_wan_nisfi",
+     "w_taqriban"
+    ]
+   },
+   {
+    "n": 238,
+    "who": "A",
+    "en": "When and where do you pray Asr?",
+    "ar": "مَتَى وَأَيْنَ تُصَلِّي الْعَصْرَ؟",
+    "words": [
+     "w_mata",
+     "w_wa_ayna",
+     "w_tusalli_you_pray",
+     "w_al_asra"
+    ]
+   },
+   {
+    "n": 239,
+    "who": "B",
+    "en": "I pray Asr at the mosque, about 4:00.",
+    "ar": "أُصَلِّي الْعَصْرَ فِي الْمَسْجِدِ فِي السَّاعَةِ الرَّابِعَةِ تَقْرِيبًا.",
+    "words": [
+     "w_usalli",
+     "w_al_asra",
+     "w_fi_at",
+     "w_al_masjidi_the_mosque",
+     "w_fi_at",
+     "w_as_saati",
+     "w_ar_rabiati",
+     "w_taqriban"
+    ]
+   },
+   {
+    "n": 240,
+    "who": "A",
+    "en": "When and where do you pray Maghrib?",
+    "ar": "مَتَى وَأَيْنَ تُصَلِّي الْمَغْرِبَ؟",
+    "words": [
+     "w_mata",
+     "w_wa_ayna",
+     "w_tusalli_you_pray",
+     "w_al_maghriba"
+    ]
+   },
+   {
+    "n": 241,
+    "who": "B",
+    "en": "I pray Maghrib at the mosque, about 5:15 in the evening.",
+    "ar": "أُصَلِّي الْمَغْرِبَ فِي الْمَسْجِدِ فِي السَّاعَةِ الْخَامِسَةِ وَالرُّبْعِ مَسَاءً تَقْرِيبًا.",
+    "words": [
+     "w_usalli",
+     "w_al_maghriba",
+     "w_fi_at",
+     "w_al_masjidi_the_mosque",
+     "w_fi_at",
+     "w_as_saati",
+     "w_al_khamisati",
+     "w_war_rubi",
+     "w_masaan",
+     "w_taqriban"
+    ]
+   },
+   {
+    "n": 242,
+    "who": "A",
+    "en": "When and where do you pray Isha?",
+    "ar": "مَتَى وَأَيْنَ تُصَلِّي الْعِشَاءَ؟",
+    "words": [
+     "w_mata",
+     "w_wa_ayna",
+     "w_tusalli_you_pray",
+     "w_al_ishaa"
+    ]
+   },
+   {
+    "n": 243,
+    "who": "B",
+    "en": "I pray Isha at home, about 7:15 in the evening.",
+    "ar": "أُصَلِّي الْعِشَاءَ فِي الْبَيْتِ فِي السَّاعَةِ السَّابِعَةِ وَالرُّبْعِ مَسَاءً تَقْرِيبًا.",
+    "words": [
+     "w_usalli",
+     "w_al_ishaa",
+     "w_fi_at",
+     "w_al_bayti_home",
+     "w_fi_at",
+     "w_as_saati",
+     "w_as_sabiati",
+     "w_war_rubi",
+     "w_masaan",
+     "w_taqriban"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "d20",
+  "unit": 20,
+  "title": "Travelling to Mecca and Madinah (A is Issam, B is Salih)",
+  "speakers": {
+   "A": "Issam",
+   "B": "Salih"
+  },
+  "lines": [
+   {
+    "n": 244,
+    "who": "A (Issam)",
+    "en": "Peace be upon you.",
+    "ar": "السَّلَامُ عَلَيْكُمْ.",
+    "words": [
+     "w_as_salamu",
+     "w_alaykum_upon_you"
+    ]
+   },
+   {
+    "n": 245,
+    "who": "B (Salih)",
+    "en": "And upon you be peace.",
+    "ar": "وَعَلَيْكُمُ السَّلَامُ.",
+    "words": [
+     "w_wa_alaykumu_and_upon_you",
+     "w_as_salamu_the_peace"
+    ]
+   },
+   {
+    "n": 246,
+    "who": "A (Issam)",
+    "en": "I am traveling to Mecca. Where are you traveling to?",
+    "ar": "أَنَا مُسَافِرٌ إِلَى مَكَّةَ، إِلَى أَيْنَ أَنْتَ مُسَافِرٌ؟",
+    "words": [
+     "w_ana",
+     "w_musafirun",
+     "w_ila",
+     "w_makkata",
+     "w_ila",
+     "w_ayna",
+     "w_anta",
+     "w_musafirun"
+    ]
+   },
+   {
+    "n": 247,
+    "who": "B (Salih)",
+    "en": "I am traveling to Madinah.",
+    "ar": "أَنَا مُسَافِرٌ إِلَى الْمَدِينَةِ.",
+    "words": [
+     "w_ana",
+     "w_musafirun",
+     "w_ila",
+     "w_al_madinati"
+    ]
+   },
+   {
+    "n": 248,
+    "who": "B (Salih)",
+    "en": "Why are you traveling to Mecca?",
+    "ar": "لِمَاذَا أَنْتَ مُسَافِرٌ إِلَى مَكَّةَ؟",
+    "words": [
+     "w_li_madha",
+     "w_anta",
+     "w_musafirun",
+     "w_ila",
+     "w_makkata"
+    ]
+   },
+   {
+    "n": 249,
+    "who": "A (Issam)",
+    "en": "For prayer in the Sacred Mosque.",
+    "ar": "لِلصَّلَاةِ فِي الْمَسْجِدِ الْحَرَامِ.",
+    "words": [
+     "w_lis_salati",
+     "w_fi",
+     "w_al_masjidi_the_mosque",
+     "w_al_harami"
+    ]
+   },
+   {
+    "n": 250,
+    "who": "A (Issam)",
+    "en": "And why are you traveling to Madinah?",
+    "ar": "وَلِمَاذَا أَنْتَ مُسَافِرٌ إِلَى الْمَدِينَةِ؟",
+    "words": [
+     "w_wa_li_madha",
+     "w_anta",
+     "w_musafirun",
+     "w_ila",
+     "w_al_madinati"
+    ]
+   },
+   {
+    "n": 251,
+    "who": "B (Salih)",
+    "en": "For prayer in the Prophet's Mosque.",
+    "ar": "لِلصَّلَاةِ فِي الْمَسْجِدِ النَّبَوِيِّ.",
+    "words": [
+     "w_lis_salati",
+     "w_fi",
+     "w_al_masjidi_the_mosque",
+     "w_an_nabawiyyi"
+    ]
+   },
+   {
+    "n": 252,
+    "who": "B (Salih)",
+    "en": "Where will you pray the Friday prayer?",
+    "ar": "أَيْنَ سَتُصَلِّي الْجُمُعَةَ؟",
+    "words": [
+     "w_ayna",
+     "w_satusalli",
+     "w_al_jumuata"
+    ]
+   },
+   {
+    "n": 253,
+    "who": "A (Issam)",
+    "en": "In the Sacred Mosque, God willing.",
+    "ar": "فِي الْمَسْجِدِ الْحَرَامِ، إِنْ شَاءَ اللَّهُ.",
+    "words": [
+     "w_fi",
+     "w_al_masjidi_the_mosque",
+     "w_al_harami",
+     "w_in",
+     "w_shaa_wills",
+     "w_allahu_god"
+    ]
+   },
+   {
+    "n": 254,
+    "who": "A (Issam)",
+    "en": "And where will you pray the Friday prayer?",
+    "ar": "وَأَيْنَ سَتُصَلِّي الْجُمُعَةَ؟",
+    "words": [
+     "w_wa_ayna",
+     "w_satusalli",
+     "w_al_jumuata"
+    ]
+   },
+   {
+    "n": 255,
+    "who": "B (Salih)",
+    "en": "In the Prophet's Mosque, God willing.",
+    "ar": "فِي الْمَسْجِدِ النَّبَوِيِّ، إِنْ شَاءَ اللَّهُ.",
+    "words": [
+     "w_fi",
+     "w_al_masjidi_the_mosque",
+     "w_an_nabawiyyi",
+     "w_in",
+     "w_shaa_wills",
+     "w_allahu_god"
+    ]
+   },
+   {
+    "n": 256,
+    "who": "A (Issam)",
+    "en": "How will you travel to Madinah?",
+    "ar": "كَيْفَ سَتُسَافِرُ إِلَى الْمَدِينَةِ؟",
+    "words": [
+     "w_kayfa",
+     "w_satusafiru",
+     "w_ila",
+     "w_al_madinati"
+    ]
+   },
+   {
+    "n": 257,
+    "who": "B (Salih)",
+    "en": "I ride the plane.",
+    "ar": "أَرْكَبُ الطَّائِرَةَ.",
+    "words": [
+     "w_arkabu",
+     "w_at_tairata"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "d21",
+  "unit": 21,
+  "title": "The school timetable (A is Ghanim, B is Ghalib)",
+  "speakers": {
+   "A": "Ghanim",
+   "B": "Ghalib"
+  },
+  "lines": [
+   {
+    "n": 258,
+    "who": "A (Ghanim)",
+    "en": "Look at the board.",
+    "ar": "انْظُرْ إِلَى اللَّوْحَةِ.",
+    "words": [
+     "w_unzur",
+     "w_ila_at",
+     "w_al_lawhati"
+    ]
+   },
+   {
+    "n": 259,
+    "who": "A (Ghanim)",
+    "en": "Read the school timetable.",
+    "ar": "اقْرَأِ الْجَدْوَلَ الدِّرَاسِيَّ.",
+    "words": [
+     "w_iqrai",
+     "w_al_jadwala",
+     "w_ad_dirasiyya"
+    ]
+   },
+   {
+    "n": 260,
+    "who": "B (Ghalib)",
+    "en": "Study is five days in the week.",
+    "ar": "الدِّرَاسَةُ خَمْسَةُ أَيَّامٍ فِي الْأُسْبُوعِ.",
+    "words": [
+     "w_ad_dirasatu",
+     "w_khamsatu",
+     "w_ayyamin",
+     "w_fi",
+     "w_al_usbui"
+    ]
+   },
+   {
+    "n": 261,
+    "who": "A (Ghanim)",
+    "en": "Yes, Saturday, Sunday, Monday, Tuesday and Wednesday.",
+    "ar": "نَعَمْ، يَوْمُ السَّبْتِ، وَيَوْمُ الْأَحَدِ، وَيَوْمُ الْإِثْنَيْنِ، وَيَوْمُ الثُّلَاثَاءِ، وَيَوْمُ الْأَرْبِعَاءِ.",
+    "words": [
+     "w_naam",
+     "w_yawmu_day_of",
+     "w_as_sabti",
+     "w_wa_yawmu",
+     "w_al_ahadi",
+     "w_wa_yawmu",
+     "w_al_ithnayni",
+     "w_wa_yawmu",
+     "w_ath_thulathai",
+     "w_wa_yawmu",
+     "w_al_arbiai"
+    ]
+   },
+   {
+    "n": 262,
+    "who": "B (Ghalib)",
+    "en": "The holiday is Thursday and Friday.",
+    "ar": "الْعُطْلَةُ يَوْمُ الْخَمِيسِ، وَيَوْمُ الْجُمُعَةِ.",
+    "words": [
+     "w_al_utlatu",
+     "w_yawmu_day_of",
+     "w_al_khamisi_thursday",
+     "w_wa_yawmu",
+     "w_al_jumuati"
+    ]
+   },
+   {
+    "n": 263,
+    "who": "A (Ghanim)",
+    "en": "Write the school subjects.",
+    "ar": "اُكْتُبِ الْمَوَادَّ الدِّرَاسِيَّةَ.",
+    "words": [
+     "w_uktubi",
+     "w_al_mawadda",
+     "w_ad_dirasiyyata"
+    ]
+   },
+   {
+    "n": 264,
+    "who": "B (Ghalib)",
+    "en": "Islamic culture, Arabic language, mathematics, science and computer.",
+    "ar": "الثَّقَافَةُ الْإِسْلَامِيَّةُ، وَاللُّغَةُ الْعَرَبِيَّةُ، وَالرِّيَاضِيَّاتُ، وَالْعُلُومُ، وَالْحَاسُوبُ.",
+    "words": [
+     "w_ath_thaqafatu",
+     "w_al_islamiyyatu",
+     "w_wal_lughatu",
+     "w_al_arabiyyatu",
+     "w_war_riyadiyyatu",
+     "w_wal_ulumu",
+     "w_wal_hasubu"
+    ]
+   },
+   {
+    "n": 265,
+    "who": "B (Ghalib)",
+    "en": "When do the exams start?",
+    "ar": "مَتَى تَبْدَأُ الِاخْتِبَارَاتُ؟",
+    "words": [
+     "w_mata",
+     "w_tabdau",
+     "w_al_ikhtibaratu"
+    ]
+   },
+   {
+    "n": 266,
+    "who": "A (Ghanim)",
+    "en": "In the month of Shaban.",
+    "ar": "فِي شَهْرِ شَعْبَانَ.",
+    "words": [
+     "w_fi",
+     "w_shahri",
+     "w_shabana"
+    ]
+   },
+   {
+    "n": 267,
+    "who": "B (Ghalib)",
+    "en": "And when does the school year end?",
+    "ar": "وَمَتَى يَنْتَهِي الْعَامُ الدِّرَاسِيُّ؟",
+    "words": [
+     "w_wa_mata",
+     "w_yantahi",
+     "w_al_amu",
+     "w_ad_dirasiyyu"
+    ]
+   },
+   {
+    "n": 268,
+    "who": "A (Ghanim)",
+    "en": "In the month of Ramadan.",
+    "ar": "فِي شَهْرِ رَمَضَانَ.",
+    "words": [
+     "w_fi",
+     "w_shahri",
+     "w_ramadana"
+    ]
+   },
+   {
+    "n": 269,
+    "who": "B (Ghalib)",
+    "en": "The holiday is three months.",
+    "ar": "الْعُطْلَةُ ثَلَاثَةُ أَشْهُرٍ.",
+    "words": [
+     "w_al_utlatu",
+     "w_thalathatu",
+     "w_ashhurin"
+    ]
+   },
+   {
+    "n": 270,
+    "who": "A (Ghanim)",
+    "en": "Praise be to God, the holiday is long.",
+    "ar": "الْحَمْدُ لِلَّهِ، الْعُطْلَةُ طَوِيلَةٌ.",
+    "words": [
+     "w_al_hamdu",
+     "w_lillahi",
+     "w_al_utlatu",
+     "w_tawilatun"
+    ]
+   },
+   {
+    "n": 271,
+    "who": "B (Ghalib)",
+    "en": "The lesson has started and the teacher has come.",
+    "ar": "بَدَأَتِ الْحِصَّةُ، وَجَاءَ الْمُعَلِّمُ.",
+    "words": [
+     "w_badaati",
+     "w_al_hissatu",
+     "w_wa_jaa",
+     "w_al_muallimu"
+    ]
+   },
+   {
+    "n": 272,
+    "who": "B (Ghalib)",
+    "en": "Come on, let's go to the classroom.",
+    "ar": "هَيَّا بِنَا إِلَى الصَّفِّ.",
+    "words": [
+     "w_hayya_come_on",
+     "w_bina_with_us",
+     "w_ila",
+     "w_as_saffi"
+    ]
+   },
+   {
+    "n": 273,
+    "who": "A (Ghanim)",
+    "en": "Come on, let's go.",
+    "ar": "هَيَّا بِنَا.",
+    "words": [
+     "w_hayya_come_on",
+     "w_bina_with_us"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "d22",
+  "unit": 22,
+  "title": "At university (A is Nada, B is Ilham)",
+  "speakers": {
+   "A": "Nada",
+   "B": "Ilham"
+  },
+  "lines": [
+   {
+    "n": 274,
+    "who": "A (Nada)",
+    "en": "Peace be upon you.",
+    "ar": "السَّلَامُ عَلَيْكُمْ.",
+    "words": [
+     "w_as_salamu",
+     "w_alaykum_upon_you"
+    ]
+   },
+   {
+    "n": 275,
+    "who": "B (Ilham)",
+    "en": "And upon you be peace.",
+    "ar": "وَعَلَيْكُمُ السَّلَامُ.",
+    "words": [
+     "w_wa_alaykumu_and_upon_you",
+     "w_as_salamu_the_peace"
+    ]
+   },
+   {
+    "n": 276,
+    "who": "A (Nada)",
+    "en": "My name is Nada. I am Syrian.",
+    "ar": "اِسْمِي نَدَى. أَنَا سُورِيَّةٌ.",
+    "words": [
+     "w_ismi_my_name",
+     "w_nada",
+     "w_ana_i_am",
+     "w_suriyyatun"
+    ]
+   },
+   {
+    "n": 277,
+    "who": "B (Ilham)",
+    "en": "My name is Ilham. I am Saudi.",
+    "ar": "اِسْمِي إِلْهَامُ. أَنَا سُعُودِيَّةٌ.",
+    "words": [
+     "w_ismi_my_name",
+     "w_ilhamu",
+     "w_ana_i_am",
+     "w_suudiyyatun"
+    ]
+   },
+   {
+    "n": 278,
+    "who": "A (Nada)",
+    "en": "I am a student at Damascus University.",
+    "ar": "أَنَا طَالِبَةٌ فِي جَامِعَةِ دِمَشْقَ.",
+    "words": [
+     "w_ana_i_am",
+     "w_talibatun_a_student_f",
+     "w_fi",
+     "w_jamiati",
+     "w_dimashqa"
+    ]
+   },
+   {
+    "n": 279,
+    "who": "B (Ilham)",
+    "en": "I am a student at Umm al-Qura University.",
+    "ar": "أَنَا طَالِبَةٌ فِي جَامِعَةِ أُمِّ الْقُرَى.",
+    "words": [
+     "w_ana_i_am",
+     "w_talibatun_a_student_f",
+     "w_fi",
+     "w_jamiati",
+     "w_ummi_umm_mother_of",
+     "w_al_qura"
+    ]
+   },
+   {
+    "n": 280,
+    "who": "A (Nada)",
+    "en": "In which college do you study?",
+    "ar": "فِي أَيِّ كُلِّيَّةٍ تَدْرُسِينَ؟",
+    "words": [
+     "w_fi",
+     "w_ayyi",
+     "w_kulliyyatin",
+     "w_tadrusina"
+    ]
+   },
+   {
+    "n": 281,
+    "who": "B (Ilham)",
+    "en": "I study in the College of Education.",
+    "ar": "أَدْرُسُ فِي كُلِّيَّةِ التَّرْبِيَةِ.",
+    "words": [
+     "w_adrusu",
+     "w_fi",
+     "w_kulliyyati",
+     "w_at_tarbiyati"
+    ]
+   },
+   {
+    "n": 282,
+    "who": "B (Ilham)",
+    "en": "And in which college do you study?",
+    "ar": "وَفِي أَيِّ كُلِّيَّةٍ تَدْرُسِينَ أَنْتِ؟",
+    "words": [
+     "w_wa_fi",
+     "w_ayyi",
+     "w_kulliyyatin",
+     "w_tadrusina",
+     "w_anti"
+    ]
+   },
+   {
+    "n": 283,
+    "who": "A (Nada)",
+    "en": "I study in the College of Medicine.",
+    "ar": "أَدْرُسُ فِي كُلِّيَّةِ الطِّبِّ.",
+    "words": [
+     "w_adrusu",
+     "w_fi",
+     "w_kulliyyati",
+     "w_at_tibbi"
+    ]
+   },
+   {
+    "n": 284,
+    "who": "B (Ilham)",
+    "en": "I will be a teacher, God willing.",
+    "ar": "سَأَكُونُ مُدَرِّسَةً، إِنْ شَاءَ اللَّهُ.",
+    "words": [
+     "w_sa_akunu",
+     "w_mudarrisatan",
+     "w_in",
+     "w_shaa_wills",
+     "w_allahu_god"
+    ]
+   },
+   {
+    "n": 285,
+    "who": "A (Nada)",
+    "en": "And I will be a doctor, God willing.",
+    "ar": "وَسَأَكُونُ طَبِيبَةً، إِنْ شَاءَ اللَّهُ.",
+    "words": [
+     "w_wa_sa_akunu",
+     "w_tabibatan",
+     "w_in",
+     "w_shaa_wills",
+     "w_allahu_god"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "d23",
+  "unit": 23,
+  "title": "Going to school (A is Qasim, B is Ghassan)",
+  "speakers": {
+   "A": "Qasim",
+   "B": "Ghassan"
+  },
+  "lines": [
+   {
+    "n": 286,
+    "who": "A (Qasim)",
+    "en": "Where are you going, Ghassan?",
+    "ar": "أَيْنَ تَذْهَبُ يَا غَسَّانُ؟",
+    "words": [
+     "w_ayna",
+     "w_tadhhabu",
+     "w_ya",
+     "w_ghassanu"
+    ]
+   },
+   {
+    "n": 287,
+    "who": "B (Ghassan)",
+    "en": "I am going to school.",
+    "ar": "أَذْهَبُ إِلَى الْمَدْرَسَةِ.",
+    "words": [
+     "w_adhhabu",
+     "w_ila",
+     "w_al_madrasati"
+    ]
+   },
+   {
+    "n": 288,
+    "who": "A (Qasim)",
+    "en": "The time is early. The hour now is six in the morning.",
+    "ar": "الْوَقْتُ مُبَكِّرٌ. السَّاعَةُ الْآنَ السَّادِسَةُ صَبَاحًا.",
+    "words": [
+     "w_al_waqtu",
+     "w_mubakkirun",
+     "w_as_saatu",
+     "w_al_ana",
+     "w_as_sadisatu",
+     "w_sabahan"
+    ]
+   },
+   {
+    "n": 289,
+    "who": "B (Ghassan)",
+    "en": "The school is far from the house.",
+    "ar": "الْمَدْرَسَةُ بَعِيدَةٌ عَنِ الْبَيْتِ.",
+    "words": [
+     "w_al_madrasatu",
+     "w_baidatun",
+     "w_ani_from",
+     "w_al_bayti"
+    ]
+   },
+   {
+    "n": 290,
+    "who": "A (Qasim)",
+    "en": "When does the school day begin?",
+    "ar": "مَتَى يَبْدَأُ الْيَوْمُ الدِّرَاسِيُّ؟",
+    "words": [
+     "w_mata",
+     "w_yabdau",
+     "w_al_yawmu",
+     "w_ad_dirasiyyu"
+    ]
+   },
+   {
+    "n": 291,
+    "who": "B (Ghassan)",
+    "en": "It begins at seven in the morning.",
+    "ar": "يَبْدَأُ السَّاعَةَ السَّابِعَةَ صَبَاحًا.",
+    "words": [
+     "w_yabdau_it_begins",
+     "w_as_saata",
+     "w_as_sabiata",
+     "w_sabahan"
+    ]
+   },
+   {
+    "n": 292,
+    "who": "A (Qasim)",
+    "en": "Do you go by bus?",
+    "ar": "هَلْ تَذْهَبُ بِالْحَافِلَةِ؟",
+    "words": [
+     "w_hal",
+     "w_tadhhabu",
+     "w_bi_l_hafilati"
+    ]
+   },
+   {
+    "n": 293,
+    "who": "B (Ghassan)",
+    "en": "No, I go by car.",
+    "ar": "لَا، أَذْهَبُ بِالسَّيَّارَةِ.",
+    "words": [
+     "w_la",
+     "w_adhhabu",
+     "w_bi_s_sayyarati"
+    ]
+   },
+   {
+    "n": 294,
+    "who": "A (Qasim)",
+    "en": "When does the school day end?",
+    "ar": "مَتَى يَنْتَهِي الْيَوْمُ الدِّرَاسِيُّ؟",
+    "words": [
+     "w_mata",
+     "w_yantahi",
+     "w_al_yawmu",
+     "w_ad_dirasiyyu"
+    ]
+   },
+   {
+    "n": 295,
+    "who": "B (Ghassan)",
+    "en": "It ends at one in the afternoon.",
+    "ar": "يَنْتَهِي السَّاعَةَ الْوَاحِدَةَ ظُهْرًا.",
+    "words": [
+     "w_yantahi_it_ends",
+     "w_as_saata",
+     "w_al_wahidata",
+     "w_zuhran"
+    ]
+   },
+   {
+    "n": 296,
+    "who": "A (Qasim)",
+    "en": "How many lessons do you study in the day?",
+    "ar": "كَمْ حِصَّةً تَدْرُسُ فِي الْيَوْمِ؟",
+    "words": [
+     "w_kam",
+     "w_hissatan",
+     "w_tadrusu",
+     "w_fi",
+     "w_al_yawmi"
+    ]
+   },
+   {
+    "n": 297,
+    "who": "B (Ghassan)",
+    "en": "I study six lessons in the day.",
+    "ar": "أَدْرُسُ سِتَّ حِصَصٍ فِي الْيَوْمِ.",
+    "words": [
+     "w_adrusu",
+     "w_sitta",
+     "w_hisasin",
+     "w_fi",
+     "w_al_yawmi"
+    ]
+   },
+   {
+    "n": 298,
+    "who": "A (Qasim)",
+    "en": "What do you do at break?",
+    "ar": "مَاذَا تَفْعَلُ فِي الِاسْتِرَاحَةِ؟",
+    "words": [
+     "w_madha",
+     "w_tafalu",
+     "w_fi",
+     "w_al_istirahati"
+    ]
+   },
+   {
+    "n": 299,
+    "who": "B (Ghassan)",
+    "en": "I go to the library or to the lab.",
+    "ar": "أَذْهَبُ إِلَى الْمَكْتَبَةِ، أَوْ إِلَى الْمُخْتَبَرِ.",
+    "words": [
+     "w_adhhabu",
+     "w_ila",
+     "w_al_maktabati",
+     "w_aw",
+     "w_ila",
+     "w_al_mukhtabari"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "d24",
+  "unit": 24,
+  "title": "Work (A is Uthman, B is Ali)",
+  "speakers": {
+   "A": "Uthman",
+   "B": "Ali"
+  },
+  "lines": [
+   {
+    "n": 300,
+    "who": "A (Uthman)",
+    "en": "I work as a doctor. What do you do for work?",
+    "ar": "أَعْمَلُ طَبِيبًا، مَاذَا تَعْمَلُ أَنْتَ؟",
+    "words": [
+     "w_amalu",
+     "w_tabiban",
+     "w_madha",
+     "w_tamalu",
+     "w_anta"
+    ]
+   },
+   {
+    "n": 301,
+    "who": "B (Ali)",
+    "en": "I work as an engineer.",
+    "ar": "أَعْمَلُ مُهَنْدِسًا.",
+    "words": [
+     "w_amalu",
+     "w_muhandisan"
+    ]
+   },
+   {
+    "n": 302,
+    "who": "A (Uthman)",
+    "en": "Where do you work?",
+    "ar": "أَيْنَ تَعْمَلُ؟",
+    "words": [
+     "w_ayna",
+     "w_tamalu"
+    ]
+   },
+   {
+    "n": 303,
+    "who": "B (Ali)",
+    "en": "I work in a company, and where do you work?",
+    "ar": "أَعْمَلُ فِي شَرِكَةٍ، وَأَيْنَ تَعْمَلُ أَنْتَ؟",
+    "words": [
+     "w_amalu",
+     "w_fi",
+     "w_sharikatin",
+     "w_wa_ayna",
+     "w_tamalu",
+     "w_anta"
+    ]
+   },
+   {
+    "n": 304,
+    "who": "A (Uthman)",
+    "en": "I work in the hospital.",
+    "ar": "أَعْمَلُ فِي الْمُسْتَشْفَى.",
+    "words": [
+     "w_amalu",
+     "w_fi",
+     "w_al_mustashfa"
+    ]
+   },
+   {
+    "n": 305,
+    "who": "B (Ali)",
+    "en": "How many hours do you work in the day?",
+    "ar": "كَمْ سَاعَةً تَعْمَلُ فِي الْيَوْمِ؟",
+    "words": [
+     "w_kam",
+     "w_saatan",
+     "w_tamalu",
+     "w_fi",
+     "w_al_yawmi"
+    ]
+   },
+   {
+    "n": 306,
+    "who": "A (Uthman)",
+    "en": "I work eight hours in the day. And how many hours do you work?",
+    "ar": "أَعْمَلُ ثَمَانِيَ سَاعَاتٍ فِي الْيَوْمِ. وَكَمْ سَاعَةً تَعْمَلُ أَنْتَ؟",
+    "words": [
+     "w_amalu",
+     "w_thamaniya",
+     "w_saatin",
+     "w_fi",
+     "w_al_yawmi",
+     "w_wa_kam",
+     "w_saatan",
+     "w_tamalu",
+     "w_anta"
+    ]
+   },
+   {
+    "n": 307,
+    "who": "B (Ali)",
+    "en": "I work seven hours.",
+    "ar": "أَعْمَلُ سَبْعَ سَاعَاتٍ.",
+    "words": [
+     "w_amalu",
+     "w_saba",
+     "w_saatin"
+    ]
+   },
+   {
+    "n": 308,
+    "who": "A (Uthman)",
+    "en": "Do you like your work?",
+    "ar": "هَلْ تُحِبُّ عَمَلَكَ؟",
+    "words": [
+     "w_hal_question_word",
+     "w_tuhibbu",
+     "w_amalaka"
+    ]
+   },
+   {
+    "n": 309,
+    "who": "B (Ali)",
+    "en": "Yes, I like my work.",
+    "ar": "نَعَمْ، أُحِبُّ عَمَلِي.",
+    "words": [
+     "w_naam",
+     "w_uhibbu",
+     "w_amali"
+    ]
+   },
+   {
+    "n": 310,
+    "who": "A (Uthman)",
+    "en": "And I like my work too.",
+    "ar": "وَأَنَا أُحِبُّ عَمَلِي أَيْضًا.",
+    "words": [
+     "w_wa_ana",
+     "w_uhibbu",
+     "w_amali",
+     "w_aydan"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "d25",
+  "unit": 25,
+  "title": "After the study (six students)",
+  "speakers": {},
+  "lines": [
+   {
+    "n": 311,
+    "who": "Student 1",
+    "en": "What will we do after the study?",
+    "ar": "مَاذَا سَنَعْمَلُ بَعْدَ الدِّرَاسَةِ؟",
+    "words": [
+     "w_madha",
+     "w_sanamalu",
+     "w_bada_after",
+     "w_ad_dirasati"
+    ]
+   },
+   {
+    "n": 312,
+    "who": "Student 2",
+    "en": "I study medicine in the College of Medicine, I will work as a doctor, God willing.",
+    "ar": "أَنَا أَدْرُسُ الطِّبَّ فِي كُلِّيَّةِ الطِّبِّ، سَأَعْمَلُ طَبِيبًا، إِنْ شَاءَ اللَّهُ.",
+    "words": [
+     "w_ana",
+     "w_adrusu",
+     "w_at_tibba",
+     "w_fi",
+     "w_kulliyyati",
+     "w_at_tibbi",
+     "w_sa_amalu",
+     "w_tabiban",
+     "w_in",
+     "w_shaa",
+     "w_allahu_god"
+    ]
+   },
+   {
+    "n": 313,
+    "who": "Student 3",
+    "en": "I study pharmacy in the College of Pharmacy, I will work as a pharmacist, God willing.",
+    "ar": "أَنَا أَدْرُسُ الصَّيْدَلَةَ فِي كُلِّيَّةِ الصَّيْدَلَةِ، سَأَعْمَلُ صَيْدَلِيًّا، إِنْ شَاءَ اللَّهُ.",
+    "words": [
+     "w_ana",
+     "w_adrusu",
+     "w_as_saydalata",
+     "w_fi",
+     "w_kulliyyati",
+     "w_as_saydalati",
+     "w_sa_amalu",
+     "w_saydaliyyan",
+     "w_in",
+     "w_shaa",
+     "w_allahu_god"
+    ]
+   },
+   {
+    "n": 314,
+    "who": "Student 4",
+    "en": "I study nursing in the College of Nursing, I will work as a nurse, God willing.",
+    "ar": "أَنَا أَدْرُسُ التَّمْرِيضَ فِي كُلِّيَّةِ التَّمْرِيضِ، سَأَعْمَلُ مُمَرِّضًا، إِنْ شَاءَ اللَّهُ.",
+    "words": [
+     "w_ana",
+     "w_adrusu",
+     "w_at_tamrida",
+     "w_fi",
+     "w_kulliyyati",
+     "w_at_tamridi",
+     "w_sa_amalu",
+     "w_mumarridan",
+     "w_in",
+     "w_shaa",
+     "w_allahu_god"
+    ]
+   },
+   {
+    "n": 315,
+    "who": "Student 5",
+    "en": "I study engineering in the College of Engineering, I will work as an engineer, God willing.",
+    "ar": "أَنَا أَدْرُسُ الْهَنْدَسَةَ فِي كُلِّيَّةِ الْهَنْدَسَةِ، سَأَعْمَلُ مُهَنْدِسًا، إِنْ شَاءَ اللَّهُ.",
+    "words": [
+     "w_ana",
+     "w_adrusu",
+     "w_al_handasata",
+     "w_fi",
+     "w_kulliyyati",
+     "w_al_handasati",
+     "w_sa_amalu",
+     "w_muhandisan",
+     "w_in",
+     "w_shaa",
+     "w_allahu_god"
+    ]
+   },
+   {
+    "n": 316,
+    "who": "Student 6",
+    "en": "I study aviation in the College of Aviation, I will work as a pilot, God willing.",
+    "ar": "أَنَا أَدْرُسُ الطَّيَرَانَ فِي كُلِّيَّةِ الطَّيَرَانِ، سَأَعْمَلُ طَيَّارًا، إِنْ شَاءَ اللَّهُ.",
+    "words": [
+     "w_ana",
+     "w_adrusu",
+     "w_at_tayarana",
+     "w_fi",
+     "w_kulliyyati",
+     "w_at_tayarani",
+     "w_sa_amalu",
+     "w_tayyaran",
+     "w_in",
+     "w_shaa",
+     "w_allahu_god"
+    ]
+   },
+   {
+    "n": 317,
+    "who": "Student 1",
+    "en": "I study education in the College of Education, I will work as a teacher, God willing.",
+    "ar": "أَنَا أَدْرُسُ التَّرْبِيَةَ فِي كُلِّيَّةِ التَّرْبِيَةِ، سَأَعْمَلُ مُدَرِّسًا، إِنْ شَاءَ اللَّهُ.",
+    "words": [
+     "w_ana",
+     "w_adrusu",
+     "w_at_tarbiyata",
+     "w_fi",
+     "w_kulliyyati",
+     "w_at_tarbiyati",
+     "w_sa_amalu",
+     "w_mudarrisan",
+     "w_in",
+     "w_shaa",
+     "w_allahu_god"
+    ]
+   }
+  ]
+ }
+]
