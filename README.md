@@ -31,3 +31,6 @@ GitHub Pages from the repo root. All paths are relative. (Not set up yet.)
 
 ## Tests
 `python3 tests/ui_test.py` and `python3 tests/offline_test.py` (Playwright for Python). Screenshots go to `test-results/`.
+
+## Dictionary (stage 6)
+Tap or hover any Arabic word to see a card (Arabic, how to say it, English, Urdu, unit, speak). The Dictionary area searches Arabic, English and Urdu. Language setting: English, Urdu or both. Code: js/dict.js, css/dict.css.

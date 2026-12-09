@@ -1,5 +1,6 @@
 // Draws Vocabulary, Practice and Speeches from the data. Nothing here knows any Arabic text.
 import { h } from "./dom.js";
+import { tappable, wordSpan } from "./dict.js";
 
 export const secId = (id) => `sec-${id}`;
 
@@ -26,6 +27,7 @@ export const ICON = {
   star: "m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z",
   path: "M5 21V4M5 4h11l-2 4 2 4H5",
   grammar: "M4 5h16M4 10h10M4 15h16M4 20h8",
+  dictionary: "M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM4 21V5M9 8h6",
   flame: "M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 2 1.5 3 2.5 3 0-3-1-5 0-8z",
 };
 const TINT = { vocab: "t1", practice: "t2", speech: "t3", grammar: "t4" };
@@ -46,21 +48,21 @@ function section(item, meta, body, cls = "") {
 
 const note = (text) => h("p", { class: "note" }, text);
 // Page head card: title and lead on the left, a big "opened" number on the right
-const head = (id, total, word, title, lead) => h("header", { class: "phead card" },
+export const head = (id, total, word, title, lead, verb = "opened") => h("header", { class: "phead card" },
   h("div", { class: "phead-text" },
     h("p", { class: "level kicker" }, icon(ICON[id]), `${total} ${word}`),
     h("h2", { id: `h-${id}` }, title),
     h("p", { class: "lead" }, lead)),
   h("div", { class: "phead-stat" },
     h("p", { class: "stat-num", "data-opened": id }, "0"),
-    h("p", { class: "stat-cap" }, `of ${total} opened`)));
+    h("p", { class: "stat-cap" }, `of ${total} ${verb}`)));
 
 // ---- word by word table, generated from the word bank ----
 function wordTable(ids, wordById) {
   const rows = ids.map((id) => {
     const w = wordById.get(id);
     return h("tr", {},
-      h("td", { class: "wa", lang: "ar", dir: "rtl" }, w.ar),
+      h("td", { class: "wa", lang: "ar", dir: "rtl" }, wordSpan(id, w.ar)),
       h("td", { class: "wt" }, w.tr),
       h("td", { class: "we" }, w.en));
   });
@@ -72,9 +74,10 @@ function wordTable(ids, wordById) {
 // ---- Vocabulary (groups arrive sorted by unit, see data.js) ----
 function vocabRows(group, wordById) {
   return group.rows.map((r) => {
-    const ws = r.word ? [wordById.get(r.word)] : r.words.map((id) => wordById.get(id));
+    const ids = r.word ? [r.word] : r.words;
+    const ws = ids.map((id) => wordById.get(id));
     return h("tr", {},
-      h("td", { class: "ar", lang: "ar", dir: "rtl" }, ws.map((w) => w.ar).join(" / ")),
+      h("td", { class: "ar", lang: "ar", dir: "rtl" }, ws.flatMap((w, i) => [i ? " / " : "", wordSpan(w.id, w.ar)])),
       h("td", { class: "tr" }, ws.map((w) => w.tr).join(" / ")),
       h("td", { class: "en" }, r.en || ws[0].en));
   });
@@ -110,9 +113,9 @@ function bubble(line, wordById) {
   return h("div", { class: `line bubble ${you ? "you" : "them"}` },
     h("p", { class: "who" }, you ? `You (B) · ${line.n}` : `Partner (${line.who}) · ${line.n}`),
     h("p", { class: "prompt pen" }, line.en),
-    h("p", { class: "ar-copy", lang: "ar", dir: "rtl" }, line.ar),
+    h("p", { class: "ar-copy", lang: "ar", dir: "rtl" }, tappable(line.ar, line.words, wordById)),
     h("details", { class: "answer" }, h("summary", {}, "Show answer"),
-      h("p", { class: "arabic-answer", lang: "ar", dir: "rtl" }, line.ar),
+      h("p", { class: "arabic-answer", lang: "ar", dir: "rtl" }, tappable(line.ar, line.words, wordById)),
       wordTable(line.words, wordById)));
 }
 
@@ -130,7 +133,7 @@ function speechSentence(s, i, wordById) {
     h("div", { class: "num" }, i + 1),
     h("div", { class: "line-main" },
       h("p", { class: "prompt pen" }, s.en),
-      h("p", { class: "arabic-answer", lang: "ar", dir: "rtl" }, s.ar),
+      h("p", { class: "arabic-answer", lang: "ar", dir: "rtl" }, tappable(s.ar, s.words, wordById)),
       h("details", { class: "answer" }, h("summary", {}, "Word by word"), wordTable(s.words, wordById))));
 }
 
@@ -175,7 +178,7 @@ function grammarTable(b) {
 function grammarExample(it, wordById) {
   return h("li", { class: "gr-ex" },
     h("p", { class: "gr-ex-en" }, it.en),
-    h("p", { class: "arabic-answer", lang: "ar", dir: "rtl" }, it.ar),
+    h("p", { class: "arabic-answer", lang: "ar", dir: "rtl" }, tappable(it.ar, it.words, wordById)),
     h("p", { class: "gr-ex-from" }, `From ${it.from.startsWith("d") ? `scene ${Number(it.from.slice(1, 3))}, line ${it.from.split(":")[1]}` : `speech ${it.from.slice(1, 2)}, sentence ${it.from.split("#")[1]}`}`),
     h("details", { class: "answer" }, h("summary", {}, "Word by word"), wordTable(it.words, wordById)));
 }

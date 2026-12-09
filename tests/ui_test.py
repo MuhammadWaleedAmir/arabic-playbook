@@ -170,6 +170,35 @@ def run(b, base, name, scheme):
     cont = page.locator("#home .continue-title").inner_text()
     check("Family" in cont, f"{tag}: continue shows the last section ({cont!r})")
 
+    # Dictionary: word card (tap, Urdu, Escape) and page search in Arabic, English, Urdu
+    area(page, "speech")
+    page.click("#speech [data-act=expand]")
+    page.locator("#speech .w:visible").first.click()
+    card = page.locator("#wcard")
+    check(card.is_visible(), f"{tag}: tapping a word opens the card")
+    check(page.locator("#wcard .m-ur").count() > 0, f"{tag}: card has Urdu")
+    page.keyboard.press("Escape")
+    check(not card.is_visible(), f"{tag}: Escape closes the card")
+    if page.locator("#menu-btn").is_visible():
+        page.click("#menu-btn")   # Dictionary sits in the phone drawer
+    area(page, "dictionary")
+    q = page.locator("#dict-q")
+    for term in ("شكر", "thank", "شکریہ"):
+        q.fill(term)
+        page.wait_for_timeout(300)
+        check(page.locator(".dict-row").count() > 0, f"{tag}: dictionary finds {term}")
+    q.fill("zzzzqq")
+    page.wait_for_timeout(300)
+    check(page.locator(".dict-row").count() == 0, f"{tag}: no match shows no rows")
+    q.fill("")
+    page.select_option("#dict-unit", "1")
+    page.wait_for_timeout(300)
+    check(page.locator(".dict-row").count() > 0, f"{tag}: unit filter works")
+    page.locator('[data-lang="ur"]').first.click()
+    check(page.evaluate("document.documentElement.dataset.lang") == "ur", f"{tag}: language setting changes")
+    page.locator('[data-lang="both"]').first.click()
+    check(no_sideways(page), f"{tag}: dictionary no sideways scroll")
+
     # 200% text must not scroll sideways
     page.evaluate("document.documentElement.style.fontSize = '200%'")
     area(page, "practice")

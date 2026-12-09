@@ -2,13 +2,14 @@
 import { loadData } from "./data.js";
 import { renderVocab, renderPractice, renderSpeeches, renderGrammar } from "./views.js";
 import { renderHome } from "./home.js";
+import { renderDictionary, setupWordCard } from "./dict.js";
 import { buildIndex, setupNav } from "./nav.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const root = document.documentElement;
 
-// ---- areas: Home, Vocabulary, Practice, Speeches, Grammar. Each keeps its own scroll position ----
+// ---- areas: Home, Vocabulary, Practice, Speeches, Grammar, Dictionary. Each keeps its own scroll position ----
 const scroll = {};
 let current = null;
 
@@ -94,9 +95,11 @@ async function start() {
     renderPractice($("#practice"), data);
     renderSpeeches($("#speech"), data);
     renderGrammar($("#grammar"), data);
+    renderDictionary($("#dictionary"), data);
+    setupWordCard(data);
     setupToolbars();
     $$("[data-count]").forEach((el) => {
-      el.textContent = items.filter((it) => it.area === el.dataset.count).length;
+      el.textContent = el.dataset.count === "dictionary" ? data.words.length.toLocaleString("en") : items.filter((it) => it.area === el.dataset.count).length;
     });
     setupNav(data, items, showArea);
     measureToolbar();

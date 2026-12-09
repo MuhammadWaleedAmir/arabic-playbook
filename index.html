@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="css/shell.css">
 <link rel="stylesheet" href="css/home.css">
 <link rel="stylesheet" href="css/content.css">
+<link rel="stylesheet" href="css/dict.css">
 <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -70,6 +71,17 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h10M4 15h16M4 20h8"/></svg>
         <span>Grammar</span><span class="count" data-count="grammar"></span>
       </button>
+      <button type="button" data-area="dictionary">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM4 21V5M9 8h6"/></svg>
+        <span>Dictionary</span><span class="count" data-count="dictionary"></span>
+      </button>
+    </nav>
+    <!-- phone drawer only: the sixth area is not in the bottom bar -->
+    <nav class="areas phone-only" aria-label="More areas">
+      <button type="button" data-area="dictionary">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM4 21V5M9 8h6"/></svg>
+        <span>Dictionary</span><span class="count" data-count="dictionary"></span>
+      </button>
     </nav>
 
     <nav class="outline" aria-labelledby="outline-title">
@@ -94,6 +106,7 @@
     <section id="practice" class="panel" aria-labelledby="h-practice" hidden></section>
     <section id="speech" class="panel" aria-labelledby="h-speech" hidden></section>
     <section id="grammar" class="panel" aria-labelledby="h-grammar" hidden></section>
+    <section id="dictionary" class="panel" aria-labelledby="h-dictionary" hidden></section>
     <div id="status" class="status" role="status">
       <span class="sr-only">Loading...</span>
       <span class="skel w60"></span><span class="skel w90"></span><span class="skel card"></span><span class="skel card"></span>

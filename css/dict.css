@@ -1,0 +1,66 @@
+/* Dictionary: tappable words, the word card, and the Dictionary page. Arabic stays plain ink. */
+:root { --ur-font: "Noto Nastaliq Urdu", "Amiri", serif; }
+[lang="ur"] { font-family: var(--ur-font); }
+
+/* meanings follow the language setting (html[data-lang]) */
+html[data-lang="en"] .m-ur, html[data-lang="ur"] .m-en { display: none; }
+.m-en { margin: 0; }
+.m-ur { margin: 2px 0 0; direction: rtl; text-align: right; font-size: 1.2rem; line-height: 2.1; }
+
+/* a tappable Arabic word: no colour change, only a soft background on hover, focus and open */
+.w { cursor: pointer; border-radius: 8px; transition: background var(--fast); }
+.w:hover, .w.is-open { background: var(--accent-soft); }
+.w:focus-visible { background: var(--accent-soft); }
+td.wa .w { display: inline-block; padding: 0 4px; }
+
+/* ---- the word card: a popover on desktop, a bottom sheet on phones ---- */
+.wcard {
+  position: fixed; z-index: 90; top: 0; left: 0; width: min(360px, calc(100vw - 24px)); padding: var(--s4);
+  background: var(--surface); border-radius: var(--r-card); box-shadow: var(--shadow-lift), 0 0 0 1px var(--line-strong);
+  animation: rise .14s ease-out;
+}
+.wc-top { display: flex; align-items: flex-start; gap: var(--s3); }
+.wc-ar { flex: 1; margin: 0; font-size: 2.6rem; line-height: 1.7; text-align: right; color: var(--ink); direction: rtl; }
+.wc-close { flex: none; order: -1; min-width: 40px; min-height: 40px; box-shadow: none; background: var(--surface-2); }
+.wc-close svg { width: 18px; height: 18px; }
+.wc-tr { margin: 0 0 var(--s2); color: var(--gold); font-style: italic; }
+.wc-mean { display: grid; gap: 2px; font-size: var(--fs-md); }
+.wc-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-top: var(--s3); }
+.wc-unit { border: 0; cursor: pointer; font: inherit; font-size: var(--fs-xs); font-weight: 500; }
+.wc-unit:hover { background: var(--surface-3); }
+.wc-voice, .dr-voice { margin: var(--s2) 0 0; font-size: var(--fs-xs); color: var(--muted); }
+.wcard .lang-seg { margin-top: var(--s3); }
+@media (max-width: 699px) {
+  .wcard { left: 10px !important; right: 10px; top: auto !important; width: auto; bottom: calc(var(--bar-h) + 22px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* ---- language segmented control (English | اردو | Both) ---- */
+.lang-seg { display: inline-flex; }
+.lang-seg > button { min-width: 64px; }
+
+/* ---- Dictionary page ---- */
+.dict-tools { display: grid; gap: var(--s3); margin-bottom: var(--s3); }
+.dict-search input { width: 100%; }
+.dict-filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+.dict-filters select {
+  min-height: var(--tap); max-width: 100%; padding: 0 var(--s4); border: 0; border-radius: var(--r3);
+  background: var(--surface-2); color: var(--ink); font: inherit; font-size: var(--fs-sm); font-weight: 500;
+}
+.dict-count { margin: 0 4px var(--s2); color: var(--muted); font-size: var(--fs-sm); }
+.dict-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.dict-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "ar side" "body body";
+  gap: var(--s2) var(--s3); align-items: center; padding: var(--s3) var(--s4); background: var(--surface); border-radius: var(--r2); box-shadow: var(--shadow-card);
+}
+.dr-ar { grid-area: ar; margin: 0; font-size: var(--ar-md); line-height: 1.8; text-align: right; direction: rtl; color: var(--ink); }
+.dr-body { grid-area: body; min-width: 0; }
+.dr-body .m-ur { text-align: left; }
+.dr-tr { margin: 0; color: var(--gold); font-style: italic; font-size: var(--fs-sm); }
+.dr-side { grid-area: side; display: flex; align-items: center; gap: var(--s2); }
+.dr-speak { min-width: 40px; min-height: 40px; box-shadow: none; background: var(--surface-2); }
+.dr-speak svg { width: 18px; height: 18px; }
+@media (min-width: 700px) {
+  .dict-row { grid-template-columns: minmax(150px, 240px) minmax(0, 1fr) auto; grid-template-areas: "ar body side"; }
+  .dr-ar { font-size: var(--ar-sm); text-align: left; }
+}
+@media (min-width: 1400px) { .dict-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

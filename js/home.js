@@ -4,6 +4,7 @@
 import { h } from "./dom.js";
 import { secId, icon, ICON } from "./views.js";
 import { flower, updateFlower, activity, streak, dayKey } from "./charts.js";
+import { lookedCount } from "./dict.js";
 
 const KIND = { vocab: "Words", practice: "Dialogue", speech: "Speech", grammar: "Grammar" };
 const AREAS = [
@@ -11,10 +12,10 @@ const AREAS = [
   { id: "practice", name: "Practice Test", tint: "t2", unit: "scenes" },
   { id: "speech", name: "Speeches", tint: "t3", unit: "speeches" },
   { id: "grammar", name: "Grammar", tint: "t4", unit: "topics" },
+  { id: "dictionary", name: "Dictionary", tint: "t5", unit: "words", sub: "words looked up" },
 ];
 // planned areas, shown greyed out so students know what is coming
 const SOON = [
-  { name: "Dictionary", sub: "English and Urdu meanings", tint: "t4", icon: "M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM4 21V5M9 8h6" },
   { name: "Flashcards", sub: "Review words every day", tint: "t5", icon: "M4 7h12v12H4zM8 3h12v12" },
 ];
 const DAYS_KEY = "ap-days";
@@ -57,7 +58,7 @@ const stat = (tint, path, id, cap, deltaId) => h("article", { class: "card stat"
   h("p", { class: "stat-cap" }, cap),
   h("p", { class: "stat-delta", id: deltaId }));
 
-function areasCard(items) {
+function areasCard(items, words) {
   return h("section", { class: "card areas-card", "aria-labelledby": "areas-title" },
     h("div", { class: "card-head" },
       h("h2", { id: "areas-title" }, "Study areas"),
@@ -66,8 +67,8 @@ function areasCard(items) {
       h("button", { type: "button", class: "row", "data-area": a.id },
         h("span", { class: `tile ${a.tint}` }, icon(ICON[a.id])),
         h("span", { class: "row-text" }, h("span", { class: "row-title" }, a.name),
-          h("span", { class: "row-sub" }, h("span", { "data-opened": a.id }, "0"), " opened")),
-        h("span", { class: "row-num" }, items.filter((it) => it.area === a.id).length, h("span", { class: "sr-only" }, ` ${a.unit}`))))),
+          h("span", { class: "row-sub" }, h("span", { "data-opened": a.id }, "0"), ` ${a.sub || "opened"}`)),
+        h("span", { class: "row-num" }, a.id === "dictionary" ? words : items.filter((it) => it.area === a.id).length, h("span", { class: "sr-only" }, ` ${a.unit}`))))),
       SOON.map((a) => h("li", { class: "row soon" },
         h("span", { class: `tile ${a.tint}` }, icon(a.icon)),
         h("span", { class: "row-text" }, h("span", { class: "row-title" }, a.name), h("span", { class: "row-sub" }, a.sub)),
@@ -79,7 +80,7 @@ function trendsCard() {
     h("div", { class: "card-head" }, h("h2", { id: "trends-title" }, icon(ICON.star), "Progress overview")),
     h("div", { class: "flower-wrap" }),
     h("ul", { class: "sr-only", id: "trends-list" }),
-    h("p", { class: "card-sub soon-note" }, "Dictionary and Flashcards are coming soon."));
+    h("p", { class: "card-sub soon-note" }, "Flashcards are coming soon."));
 }
 
 // A unit row: number tile, topic, topic count chip, ring. Below it: links to each topic.
@@ -135,7 +136,7 @@ export function renderHome(root, data, items) {
       h("p", { class: "hello-ar", lang: "ar", dir: "rtl" }, "السَّلَامُ عَلَيْكُمْ")),
     h("div", { class: "bento" },
       hero(items.length),
-      areasCard(items),
+      areasCard(items, data.words.length.toLocaleString("en")),
       h("div", { class: "stats" },
         stat("t2", ICON.check, "seen-count", "topics opened", "seen-delta"),
         stat("t1", ICON.vocab, "word-count", "words in the bank", "word-delta"),
@@ -146,7 +147,7 @@ export function renderHome(root, data, items) {
 
   $("#word-count", root).textContent = data.words.length.toLocaleString("en");
   $("#word-delta", root).textContent = `across ${data.units.length} units`;
-  const fl = flower(petals(items, new Set()));
+  const fl = flower(petals(items, new Set(), data.words.length));
   $(".flower-wrap", root).append(fl);
 
   // All | Started filter on the unit path
@@ -185,10 +186,13 @@ export function renderHome(root, data, items) {
   expand(units[at], true);   // open the unit you are working on
 
   document.addEventListener("progress", (e) => update(root, data, items, e.detail.seen, fl));
+  // looking up a word updates the Dictionary numbers and petal
+  document.addEventListener("lookup", () => update(root, data, items, new Set(JSON.parse(localStorage.getItem("ap-seen") || "[]")), fl));
 }
 
 // six petals: three live areas, three coming soon
-function petals(items, seen) {
+function petals(items, seen, words) {
+  const lookedShare = (n) => Math.min(1, lookedCount() / n);
   const share = (area) => {
     const mine = items.filter((it) => it.area === area);
     return mine.filter((it) => seen.has(it.id)).length / mine.length;
@@ -196,7 +200,7 @@ function petals(items, seen) {
   return [
     { label: "Vocabulary", value: share("vocab") }, { label: "Practice", value: share("practice") },
     { label: "Speeches", value: share("speech") }, { label: "Flashcards", value: null },
-    { label: "Dictionary", value: null }, { label: "Grammar", value: share("grammar") },
+    { label: "Dictionary", value: lookedShare(words) }, { label: "Grammar", value: share("grammar") },
   ];
 }
 
@@ -230,9 +234,9 @@ function update(root, data, items, seen, fl) {
   $("#act-summary").textContent = `You studied on ${act.count} days in the last three months.`;
 
   AREAS.forEach((a) => $$(`[data-opened="${a.id}"]`).forEach((el) => {
-    el.textContent = items.filter((it) => it.area === a.id && seen.has(it.id)).length;
+    el.textContent = a.id === "dictionary" ? lookedCount() : items.filter((it) => it.area === a.id && seen.has(it.id)).length;
   }));
-  const ps = petals(items, seen);
+  const ps = petals(items, seen, data.words.length);
   updateFlower(fl, ps);
   $("#trends-list").replaceChildren(...ps.map((p) => h("li", {}, `${p.label}: ${p.value == null ? "coming soon" : `${Math.round(p.value * 100)}% opened`}`)));
 }
