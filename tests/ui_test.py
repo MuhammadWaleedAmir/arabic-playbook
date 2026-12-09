@@ -208,6 +208,61 @@ def run(b, base, name, scheme):
     ctx.close()
 
 
+def run_profile(b, base, name, scheme):
+    """My profile: the questions open, Escape and Skip work, a typed name shows in My speech."""
+    tag = f"{name} {scheme} profile"
+    ctx = b.new_context(viewport=SIZES[name], color_scheme=scheme, reduced_motion="reduce", service_workers="block")
+    page = ctx.new_page()
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("console", lambda m: m.type == "error" and errors.append(m.text))
+    page.goto(base)
+    page.wait_for_selector("#home .unit.near")
+    area(page, "speech")
+    check(page.locator("#speech .me-cta").is_visible(), f"{tag}: no answers yet shows the My profile card")
+    page.click("#speech .me-cta [data-area=profile]")
+    check(page.locator("#profile").is_visible(), f"{tag}: card opens My profile")
+    page.click(".pf-start")
+    check(page.locator(".pf-flow").is_visible() and page.locator(".pf-count").inner_text() == "Step 1 of 5", f"{tag}: questions open at step 1")
+    page.keyboard.press("Escape")
+    check(not page.locator(".pf-flow").is_visible() and page.evaluate("document.activeElement.classList.contains('pf-start')"),
+          f"{tag}: Escape closes the questions and returns focus")
+    page.click(".pf-start")
+    page.locator("input[name=name]").fill("وَلِيد")
+    page.locator("input[name=name_en]").fill("Waleed")
+    check(page.locator("input[name=name]").get_attribute("dir") == "rtl", f"{tag}: Arabic field is right to left")
+    page.click("[data-step-go=skip]")
+    check(page.locator(".pf-count").inner_text() == "Step 2 of 5", f"{tag}: Skip moves to step 2")
+    page.locator("input[name=job][value=teacher]").check()
+    page.click("[data-step-go=back]")
+    check(page.locator("input[name=name]").input_value() == "وَلِيد", f"{tag}: Back keeps the answers")
+    check(no_sideways(page), f"{tag}: no sideways scroll in My profile")
+    page.locator('[data-pf="download"]').wait_for()
+    page.locator(".pf-data input[type=file]").set_input_files(files=[{"name": "bad.json", "mimeType": "application/json", "buffer": b"not json"}])
+    page.wait_for_timeout(200)
+    check(page.locator(".pf-msg.bad").is_visible(), f"{tag}: a bad file shows an error")
+    area(page, "speech")
+    check(page.locator("#speech details.sec").count() == 5, f"{tag}: My speech is added to Speeches")
+    page.locator("#speech details.me > summary").click()
+    check("وَلِيد" in page.locator("#speech details.me").inner_text(), f"{tag}: typed name appears in My speech")
+    check(page.locator("#speech details.me .sent").count() >= 4, f"{tag}: My speech has sentences")
+    check(no_sideways(page), f"{tag}: no sideways scroll with My speech open")
+    seen = page.evaluate("localStorage.getItem('ap-last')")
+    check(seen != "me", f"{tag}: My speech does not replace continue where you left off")
+    page.evaluate("document.documentElement.style.fontSize = '200%'")
+    if page.locator("#menu-btn").is_visible():
+        page.click("#menu-btn")
+    area(page, "profile")
+    check(no_sideways(page), f"{tag}: no sideways scroll at 200% text")
+    page.evaluate("document.documentElement.style.fontSize = ''")
+    page.once("dialog", lambda d: d.accept())
+    page.click('[data-pf="clear"]')
+    area(page, "speech") if not page.locator("#menu-btn").is_visible() else (page.click("#tab-speech"))
+    check(page.locator("#speech .me-cta").is_visible(), f"{tag}: Clear answers removes My speech")
+    check(not errors, f"{tag}: no console errors {errors[:2]}")
+    ctx.close()
+
+
 def main():
     srv, port = serve()
     base = f"http://127.0.0.1:{port}/index.html"
@@ -216,6 +271,7 @@ def main():
         for name in SIZES:
             for scheme in ("light", "dark"):
                 run(b, base, name, scheme)
+                run_profile(b, base, name, scheme)
         b.close()
     srv.shutdown()
     print("\nFAILED" if fails else "\nall ok", len(fails) or "")

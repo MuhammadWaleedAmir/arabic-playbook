@@ -5,7 +5,7 @@ import { logDay } from "./home.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
-export const AREA_NAMES = { home: "Home", vocab: "Vocabulary", practice: "Practice", speech: "Speeches", grammar: "Grammar", dictionary: "Dictionary" };
+export const AREA_NAMES = { home: "Home", vocab: "Vocabulary", practice: "Practice", speech: "Speeches", grammar: "Grammar", dictionary: "Dictionary", profile: "My profile" };
 const LAST_KEY = "ap-last";
 const SEEN_KEY = "ap-seen";
 
@@ -49,7 +49,7 @@ export function setupNav(data, items, showArea) {
   function filter() {
     const q = (inputs[0].value || "").trim().toLowerCase();
     const hit = (it) => text(it).includes(q);
-    const onHome = (area === "home" || area === "dictionary") && !q;
+    const onHome = (area === "home" || area === "dictionary" || area === "profile") && !q;
     let shown = 0;
     $$("li", outline).forEach((li) => {
       const it = byId.get(li.dataset.id);
@@ -149,7 +149,7 @@ export function setupNav(data, items, showArea) {
     if (unit) { e.preventDefault(); goUnit(unit.dataset.unitGo); return; }
     // opening a section by hand counts as "opened" and "where you left off"
     const sum = e.target.closest("details.sec > summary");
-    if (sum && !sum.parentElement.open) markSeen(sum.parentElement.id.slice(4));
+    if (sum && !sum.parentElement.open && byId.has(sum.parentElement.id.slice(4))) markSeen(sum.parentElement.id.slice(4));   // not "My speech"
   });
 
   // ---- phone drawer (the sidebar slides in) ----

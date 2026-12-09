@@ -4,12 +4,13 @@ import { renderVocab, renderPractice, renderSpeeches, renderGrammar } from "./vi
 import { renderHome } from "./home.js";
 import { renderDictionary, setupWordCard } from "./dict.js";
 import { buildIndex, setupNav } from "./nav.js";
+import { renderProfile, renderMySpeech } from "./profile.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const root = document.documentElement;
 
-// ---- areas: Home, Vocabulary, Practice, Speeches, Grammar, Dictionary. Each keeps its own scroll position ----
+// ---- areas: Home, Vocabulary, Practice, Speeches, Grammar, Dictionary, My profile. Each keeps its own scroll position ----
 const scroll = {};
 let current = null;
 
@@ -96,6 +97,8 @@ async function start() {
     renderSpeeches($("#speech"), data);
     renderGrammar($("#grammar"), data);
     renderDictionary($("#dictionary"), data);
+    renderProfile($("#profile"), data);
+    renderMySpeech($("#my-speech"), data);
     setupWordCard(data);
     setupToolbars();
     $$("[data-count]").forEach((el) => {

@@ -5,6 +5,7 @@ import { h } from "./dom.js";
 import { secId, icon, ICON } from "./views.js";
 import { flower, updateFlower, activity, streak, dayKey } from "./charts.js";
 import { lookedCount } from "./dict.js";
+import { answeredSteps } from "./profile.js";
 
 const KIND = { vocab: "Words", practice: "Dialogue", speech: "Speech", grammar: "Grammar" };
 const AREAS = [
@@ -13,6 +14,7 @@ const AREAS = [
   { id: "speech", name: "Speeches", tint: "t3", unit: "speeches" },
   { id: "grammar", name: "Grammar", tint: "t4", unit: "topics" },
   { id: "dictionary", name: "Dictionary", tint: "t5", unit: "words", sub: "words looked up" },
+  { id: "profile", name: "My profile", tint: "t3", unit: "steps", sub: "steps answered" },
 ];
 // planned areas, shown greyed out so students know what is coming
 const SOON = [
@@ -68,7 +70,7 @@ function areasCard(items, words) {
         h("span", { class: `tile ${a.tint}` }, icon(ICON[a.id])),
         h("span", { class: "row-text" }, h("span", { class: "row-title" }, a.name),
           h("span", { class: "row-sub" }, h("span", { "data-opened": a.id }, "0"), ` ${a.sub || "opened"}`)),
-        h("span", { class: "row-num" }, a.id === "dictionary" ? words : items.filter((it) => it.area === a.id).length, h("span", { class: "sr-only" }, ` ${a.unit}`))))),
+        h("span", { class: "row-num" }, a.id === "dictionary" ? words : a.id === "profile" ? 4 : items.filter((it) => it.area === a.id).length, h("span", { class: "sr-only" }, ` ${a.unit}`))))),
       SOON.map((a) => h("li", { class: "row soon" },
         h("span", { class: `tile ${a.tint}` }, icon(a.icon)),
         h("span", { class: "row-text" }, h("span", { class: "row-title" }, a.name), h("span", { class: "row-sub" }, a.sub)),
@@ -187,7 +189,9 @@ export function renderHome(root, data, items) {
 
   document.addEventListener("progress", (e) => update(root, data, items, e.detail.seen, fl));
   // looking up a word updates the Dictionary numbers and petal
-  document.addEventListener("lookup", () => update(root, data, items, new Set(JSON.parse(localStorage.getItem("ap-seen") || "[]")), fl));
+  const again = () => update(root, data, items, new Set(JSON.parse(localStorage.getItem("ap-seen") || "[]")), fl);
+  document.addEventListener("lookup", again);
+  document.addEventListener("profile", again);   // My profile answers count on the Study areas row
 }
 
 // six petals: three live areas, three coming soon
@@ -234,7 +238,7 @@ function update(root, data, items, seen, fl) {
   $("#act-summary").textContent = `You studied on ${act.count} days in the last three months.`;
 
   AREAS.forEach((a) => $$(`[data-opened="${a.id}"]`).forEach((el) => {
-    el.textContent = a.id === "dictionary" ? lookedCount() : items.filter((it) => it.area === a.id && seen.has(it.id)).length;
+    el.textContent = a.id === "dictionary" ? lookedCount() : a.id === "profile" ? answeredSteps() : items.filter((it) => it.area === a.id && seen.has(it.id)).length;
   }));
   const ps = petals(items, seen, data.words.length);
   updateFlower(fl, ps);

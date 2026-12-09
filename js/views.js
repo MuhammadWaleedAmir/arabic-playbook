@@ -29,12 +29,13 @@ export const ICON = {
   grammar: "M4 5h16M4 10h10M4 15h16M4 20h8",
   dictionary: "M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM4 21V5M9 8h6",
   flame: "M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 2 1.5 3 2.5 3 0-3-1-5 0-8z",
+  profile: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0",
 };
 const TINT = { vocab: "t1", practice: "t2", speech: "t3", grammar: "t4" };
 
 // One collapsible section: tinted area tile, title and meta, "opened" check, round chevron.
 // Title and unit come from the shared index (nav.js).
-function section(item, meta, body, cls = "") {
+export function section(item, meta, body, cls = "") {
   return h("details", { class: `sec ${cls}`.trim(), id: secId(item.id), "data-unit": item.unit },
     h("summary", {},
       h("span", { class: `tile ${TINT[item.area]}`, "aria-hidden": "true" }, icon(ICON[item.area])),
@@ -46,7 +47,7 @@ function section(item, meta, body, cls = "") {
     h("div", { class: "sec-body" }, body));
 }
 
-const note = (text) => h("p", { class: "note" }, text);
+export const note = (text) => h("p", { class: "note" }, text);
 // Page head card: title and lead on the left, a big "opened" number on the right
 export const head = (id, total, word, title, lead, verb = "opened") => h("header", { class: "phead card" },
   h("div", { class: "phead-text" },
@@ -128,7 +129,7 @@ export function renderPractice(root, data) {
 }
 
 // ---- Speeches: numbered sentences ----
-function speechSentence(s, i, wordById) {
+export function speechSentence(s, i, wordById) {
   return h("div", { class: "line sent" },
     h("div", { class: "num" }, i + 1),
     h("div", { class: "line-main" },
@@ -137,19 +138,26 @@ function speechSentence(s, i, wordById) {
       h("details", { class: "answer" }, h("summary", {}, "Word by word"), wordTable(s.words, wordById))));
 }
 
+// One speech card: notes, the whole speech, then numbered sentences. Also used for "My speech" (profile.js).
+export function speechSection(sp, item, meta, wordById, extra = []) {
+  const whole = sp.sentences.map((s) => s.ar).join(" ");
+  return section(item, meta, [
+    ...extra,
+    ...sp.notes.map(note),
+    h("details", { class: "answer whole" }, h("summary", {}, "Show the whole speech in one go"),
+      h("p", { class: "arabic-answer", lang: "ar", dir: "rtl" }, whole)),
+    ...sp.sentences.map((s, j) => speechSentence(s, j, wordById)),
+  ], "card");
+}
+
 export function renderSpeeches(root, data) {
   root.append(
     head("speech", data.speeches.length, "speeches", "Speeches", "Read one sentence at a time, out loud. About 9 seconds per sentence."),
     toolbar(true),
+    h("div", { class: "my-speech", id: "my-speech" }),   // filled by profile.js
     ...data.speeches.map((sp) => {
-      const whole = sp.sentences.map((s) => s.ar).join(" ");
       const mins = sp.minutes ? ` · about ${sp.minutes} min` : "";
-      return section(data.index.get(sp.id), `Unit ${sp.unit} · ${sp.sentences.length} sentences${mins}`, [
-        ...sp.notes.map(note),
-        h("details", { class: "answer whole" }, h("summary", {}, "Show the whole speech in one go"),
-          h("p", { class: "arabic-answer", lang: "ar", dir: "rtl" }, whole)),
-        ...sp.sentences.map((s, j) => speechSentence(s, j, data.wordById)),
-      ], "card");
+      return speechSection(sp, data.index.get(sp.id), `Unit ${sp.unit} · ${sp.sentences.length} sentences${mins}`, data.wordById);
     }));
 }
 
