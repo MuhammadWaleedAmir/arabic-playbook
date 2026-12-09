@@ -45,23 +45,83 @@ export function tappable(ar, ids, wordById) {
   return alignWords(ar, ids, wordById).map((p) => (p.id ? wordSpan(p.id, p.text) : p.text));
 }
 
+// Speaking is switched OFF for now: on a Mac, Chrome plays the Arabic voice (Majed) as silence or "dot".
+// Set SPEAK to true to bring every speaker button back. The code below is kept and was tested with a mock voice.
+export const SPEAK = false;
+
 // a small speaker button for any Arabic text (the click is handled in setupWordCard)
-export const speakBtn = (text, label = "Speak") =>
+export const speakBtn = (text, label = "Speak") => !SPEAK ? null :
   h("button", { type: "button", class: "icon-btn speak-mini", "data-speak": text, "aria-label": label },
     icon("M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6"));
 
-// ---- speak: browser speech, needs an Arabic voice on the device ----
-export function speak(text) {
-  if (!("speechSynthesis" in window)) return false;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = "ar-SA";
-  u.rate = 0.85;
-  const voices = speechSynthesis.getVoices();
-  const voice = voices.find((v) => v.lang.toLowerCase().startsWith("ar"));
-  if (voice) u.voice = voice;
-  speechSynthesis.speak(u);
-  return !voices.length || !!voice;   // an empty list may only mean the voices have not loaded yet
+// ---- speak: browser speech. It needs an Arabic voice on the device. Without one we do NOT speak,
+// because a different voice just reads the Arabic as "dot dot dot". Press the button again to stop. ----
+export const NO_VOICE = "No Arabic voice on this device. Mac: System Settings, Accessibility, Spoken Content, System Voice, Manage Voices, Arabic. iPhone: Settings, Accessibility, Spoken Content, Voices, Arabic. Android: install Google Speech Services and Arabic.";
+const STOP_ICON = "M7 7h10v10H7z";
+let activeBtn = null;
+let runId = 0;
+
+function voicesReady() {   // voices load late in some browsers: wait a moment for them
+  return new Promise((resolve) => {
+    const have = speechSynthesis.getVoices();
+    if (have.length) return resolve(have);
+    const done = () => resolve(speechSynthesis.getVoices());
+    speechSynthesis.addEventListener("voiceschanged", done, { once: true });
+    setTimeout(done, 1200);
+  });
+}
+const arabicVoice = (voices) => voices.find((v) => v.lang.toLowerCase().replace("_", "-").startsWith("ar"));
+
+function setButton(btn, speaking) {
+  if (!btn) return;
+  if (speaking) {
+    btn.dataset.html = btn.innerHTML;
+    btn.classList.add("speaking");
+    btn.setAttribute("aria-pressed", "true");
+    btn.setAttribute("aria-label", "Stop speaking");
+    btn.replaceChildren(icon(STOP_ICON), ...(btn.classList.contains("wc-speak") ? ["Stop"] : []));
+  } else if (btn.dataset.html) {
+    btn.innerHTML = btn.dataset.html;
+    delete btn.dataset.html;
+    btn.classList.remove("speaking");
+    btn.setAttribute("aria-pressed", "false");
+    btn.setAttribute("aria-label", btn.dataset.label || "Speak");
+  }
+}
+
+export function stopSpeaking() {
+  runId++;
+  if ("speechSynthesis" in window && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel();
+  setButton(activeBtn, false);
+  activeBtn = null;
+}
+
+// Speaks the text one sentence at a time (long text stops early in Chrome otherwise).
+// Returns "ok", "novoice", "unsupported" or "stopped" (the same button pressed again).
+export async function speak(text, btn = null) {
+  if (!("speechSynthesis" in window)) return "unsupported";
+  if (btn && btn === activeBtn) { stopSpeaking(); return "stopped"; }
+  const busy = speechSynthesis.speaking || speechSynthesis.pending;
+  stopSpeaking();
+  // Chrome on Mac drops a speak() that comes right after cancel(), so wait a moment (this was the "dot dot dot" silence)
+  if (busy) await new Promise((r) => setTimeout(r, 200));
+  const voice = arabicVoice(await voicesReady());
+  if (!voice) return "novoice";
+  const id = ++runId;
+  const parts = text.split(/[.،؟!:؛\n]+/).map((t) => t.trim()).filter(Boolean);
+  activeBtn = btn;
+  if (btn) { btn.dataset.label = btn.getAttribute("aria-label") || "Speak"; setButton(btn, true); }
+  parts.forEach((part, i) => {
+    const u = new SpeechSynthesisUtterance(part);
+    u.voice = voice;
+    u.lang = voice.lang;
+    u.rate = 0.85;
+    if (i === parts.length - 1) {
+      u.onend = u.onerror = () => { if (id === runId) { setButton(btn, false); activeBtn = null; } };
+    }
+    speechSynthesis.speak(u);
+  });
+  return "ok";
 }
 
 // ---- looked-up words (feeds the Home chart) ----
@@ -110,7 +170,7 @@ export function setupWordCard(data) {
       h("p", { class: "wc-tr" }, w.tr),
       h("div", { class: "wc-mean" }, meanings(w)),
       h("div", { class: "wc-foot" },
-        h("button", { type: "button", class: "pill wc-speak", "data-speak": w.ar }, icon("M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6"), "Speak"),
+        SPEAK && h("button", { type: "button", class: "pill wc-speak", "data-speak": w.ar }, icon("M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6"), "Speak"),
         h("button", { type: "button", class: "level wc-unit", "data-unit-go": w.unit, title: "Show this unit on Home" },
           `Unit ${w.unit}${topic.get(String(w.unit)) ? `: ${topic.get(String(w.unit))}` : ""}`),
         w.extra && h("span", { class: "level warn" }, "Not in the lessons")),
@@ -160,9 +220,12 @@ export function setupWordCard(data) {
     if (e.target.closest(".wc-close")) { close(true); return; }
     const sp = e.target.closest("[data-speak]");
     if (sp) {
-      const ok = speak(sp.dataset.speak);
       const note = sp.closest(".wcard, .dict-row, .speak-row")?.querySelector(".wc-voice, .dr-voice");
-      if (note) note.hidden = ok;
+      speak(sp.dataset.speak, sp).then((r) => {
+        if (!note) return;
+        note.hidden = r === "ok" || r === "stopped";
+        if (!note.hidden) note.textContent = r === "unsupported" ? "This browser cannot speak." : NO_VOICE;
+      });
       return;
     }
     const lb = e.target.closest("[data-lang]");
@@ -171,6 +234,7 @@ export function setupWordCard(data) {
     if (!card.hidden && !e.target.closest(".wcard")) close();   // click outside
   });
   document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && activeBtn) stopSpeaking();
     if (e.key === "Escape" && !card.hidden) { e.stopPropagation(); close(true); return; }
     const w = e.target.closest?.(".w");
     if (w && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pinned = false; open(w.dataset.w, w, true); }
@@ -189,7 +253,8 @@ export function setupWordCard(data) {
   }
   window.addEventListener("resize", () => current && !card.hidden && place(current));
   document.addEventListener("scroll", () => { if (!card.hidden && !pinned) close(); }, { passive: true });
-  document.addEventListener("areachange", () => close());
+  document.addEventListener("areachange", () => { close(); stopSpeaking(); });
+  addEventListener("pagehide", stopSpeaking);
 }
 
 // ======================= the Dictionary page =======================
@@ -202,7 +267,7 @@ function row(w, topic) {
       h("p", { class: "dr-voice", hidden: true, role: "status" }, "No Arabic voice found on this device.")),
     h("div", { class: "dr-side" },
       h("span", { class: "level" }, `Unit ${w.unit}`),
-      h("button", { type: "button", class: "icon-btn dr-speak", "data-speak": w.ar, "aria-label": `Speak ${w.tr}` },
+      SPEAK && h("button", { type: "button", class: "icon-btn dr-speak", "data-speak": w.ar, "aria-label": `Speak ${w.tr}` },
         icon("M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6"))));
 }
 

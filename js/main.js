@@ -6,6 +6,7 @@ import { renderDictionary, setupWordCard } from "./dict.js";
 import { buildIndex, setupNav } from "./nav.js";
 import { applySizes } from "./prefs.js";
 import { renderProfile, renderMySpeech, setupProfileCard } from "./profile.js";
+import { setupAbout } from "./about.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -81,6 +82,7 @@ function setupTheme() {
 
 async function start() {
   setupTheme();
+  setupAbout();   // works even if the data does not load
   // any [data-area] button opens that area (nav bars and the Home "Study areas" card)
   document.addEventListener("click", (e) => {
     const b = e.target.closest("button[data-area]");

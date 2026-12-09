@@ -32,7 +32,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 
 
 def serve():
-    srv = socketserver.TCPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(ROOT)))
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(ROOT)))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv, srv.server_address[1]
 
@@ -263,6 +263,54 @@ def run_profile(b, base, name, scheme):
     ctx.close()
 
 
+def run_about(b, base, name, scheme):
+    """About the developer: Home card and sidebar chip open one dialog, Escape closes it, no empty links."""
+    tag = f"{name} {scheme} about"
+    ctx = b.new_context(viewport=SIZES[name], color_scheme=scheme, reduced_motion="reduce", service_workers="block")
+    page = ctx.new_page()
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("console", lambda m: m.type == "error" and errors.append(m.text))
+    page.goto(base)
+    page.wait_for_selector("#home .unit.near")
+    card = page.locator("#home .about-card")
+    check(card.count() == 1 and "Muhammad Waleed" in card.inner_text(), f"{tag}: Home card shows the name")
+    dlg = page.locator("#about-dialog")
+    check(not dlg.is_visible(), f"{tag}: dialog starts closed")
+    card.locator("[data-about]").click()
+    check(dlg.is_visible(), f"{tag}: Home card opens the dialog")
+    duas = dlg.locator(".ab-dua-ar").all_inner_texts()
+    check(duas == ["جَزَاكُمُ اللَّهُ خَيْرًا، وَلَكُمْ بِمِثْلٍ", "رَبِّ زِدْنِي عِلْمًا"], f"{tag}: dialog has the two duas, exact text")
+    check(dlg.locator(".w").count() == 0, f"{tag}: duas are not word cards")
+    hrefs = dlg.locator("a").evaluate_all("els => els.map(a => a.getAttribute('href') || '')")
+    check(hrefs and all(h.strip() and h not in ("#", "mailto:") for h in hrefs), f"{tag}: no empty links {hrefs}")
+    held = page.evaluate("document.body.innerText.toLowerCase()")
+    check(not dlg.locator(".ab-support").count() and not any(w in held for w in ("support the work", "donat", "raast")), f"{tag}: no support or payment text")
+    check(no_sideways(page), f"{tag}: no sideways scroll with the dialog open")
+    page.keyboard.press("Escape")
+    check(not dlg.is_visible(), f"{tag}: Escape closes the dialog")
+    check(page.evaluate("document.activeElement.closest('.about-card') !== null"), f"{tag}: focus returns to the card button")
+    phone = page.locator("#menu-btn").is_visible()
+    if phone:
+        page.click("#menu-btn")
+    chip = page.locator("#sidebar .ab-chip")
+    check(chip.is_visible(), f"{tag}: sidebar chip is visible without scrolling")
+    chip.click()
+    check(dlg.is_visible(), f"{tag}: sidebar chip opens the dialog")
+    page.keyboard.press("Escape")
+    check(not dlg.is_visible(), f"{tag}: Escape closes the dialog from the sidebar")
+    if phone:
+        check(page.locator("#sidebar").evaluate("el => el.classList.contains('open')"), f"{tag}: drawer stays open under the dialog")
+    page.evaluate("document.documentElement.style.fontSize = '200%'")
+    chip.click()
+    fits = dlg.evaluate("d => d.scrollWidth <= d.clientWidth + 1 && d.getBoundingClientRect().right <= innerWidth + 1")
+    check(fits, f"{tag}: dialog fits the screen at 200% text")
+    page.locator("#about-dialog .ab-close").click()
+    check(not dlg.is_visible(), f"{tag}: Close button closes the dialog")
+    check(not errors, f"{tag}: no console errors {errors[:2]}")
+    ctx.close()
+
+
 def main():
     srv, port = serve()
     base = f"http://127.0.0.1:{port}/index.html"
@@ -272,6 +320,7 @@ def main():
             for scheme in ("light", "dark"):
                 run(b, base, name, scheme)
                 run_profile(b, base, name, scheme)
+                run_about(b, base, name, scheme)
         b.close()
     srv.shutdown()
     print("\nFAILED" if fails else "\nall ok", len(fails) or "")

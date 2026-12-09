@@ -71,3 +71,8 @@ td.wa .w { display: inline-block; padding: 0 4px; }
 .speak-row .arabic-answer { flex: 1 1 0; min-width: 0; }
 .speak-row .dr-voice { flex-basis: 100%; }
 .speak-mini { flex: none; min-width: 40px; min-height: 40px; box-shadow: none; background: var(--surface-2); }
+
+.speaking { background: var(--accent); color: var(--surface); }
+.speak-mini.speaking, .dr-speak.speaking { background: var(--accent); color: var(--surface); }
+@media (prefers-reduced-motion: no-preference) { .speaking { animation: speakpulse 1.2s ease-in-out infinite; } }
+@keyframes speakpulse { 50% { opacity: .75; } }
