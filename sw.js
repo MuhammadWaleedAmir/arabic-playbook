@@ -2,7 +2,7 @@
 // The VERSION and ASSETS lines are written by tools/sw_version.py. Do not edit them by hand.
 // Run `python3 tools/sw_version.py` after any change to an app file.
 /* BEGIN GENERATED */
-const VERSION = "ed00e53290";
+const VERSION = "eeaf418922";
 const ASSETS = [
   "./",
   "./index.html",
@@ -19,6 +19,7 @@ const ASSETS = [
   "./js/nav.js",
   "./js/views.js",
   "./data/dialogues.json",
+  "./data/grammar.json",
   "./data/speeches.json",
   "./data/units.json",
   "./data/vocab_groups.json",

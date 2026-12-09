@@ -1,5 +1,5 @@
 // Loads the JSON files. All paths are relative so the app also works under /repo-name/.
-const FILES = ["words", "dialogues", "speeches", "vocab_groups", "units"];
+const FILES = ["words", "dialogues", "speeches", "vocab_groups", "units", "grammar"];
 
 export async function loadData() {
   const parts = await Promise.all(FILES.map(async (name) => {

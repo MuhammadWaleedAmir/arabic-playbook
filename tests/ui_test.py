@@ -135,6 +135,25 @@ def run(b, base, name, scheme):
     page.evaluate("window.scrollTo(0, 0)")
     shot("4-speech")
 
+    # Grammar: 7 topics, collapsed, rules and examples drawn from data, example words match
+    area(page, "grammar")
+    gsecs = page.locator("#grammar details.sec")
+    check(gsecs.count() == 7, f"{tag}: 7 grammar topics")
+    check(page.locator("#grammar details.sec[open]").count() == 0, f"{tag}: grammar collapsed by default")
+    page.locator("#grammar details.sec > summary").first.click()
+    check(gsecs.first.locator(".gr-rules li").count() >= 4, f"{tag}: grammar rules are shown")
+    check(gsecs.first.locator(".gr-ex").count() >= 2, f"{tag}: grammar examples from lessons are shown")
+    gsecs.first.locator(".gr-ex details.answer > summary").first.click()
+    check(gsecs.first.locator(".gr-ex table.wordtable tbody tr").count() >= 2, f"{tag}: grammar example word table")
+    check(gsecs.first.locator("td.ar").count() > 10, f"{tag}: grammar tables show Arabic")
+    check(no_sideways(page), f"{tag}: no sideways scroll in grammar")
+    page.click("#grammar [data-act=expand]")
+    check(page.locator("#grammar details.sec:not([open])").count() == 0, f"{tag}: grammar expand all")
+    check(no_sideways(page), f"{tag}: no sideways scroll with all grammar open")
+    page.click("#grammar [data-act=collapse]")
+    check(page.locator("#grammar details.sec[open]").count() == 0, f"{tag}: grammar collapse all")
+    shot("4b-grammar")
+
     # Navigation: drawer on phones, search, continue after reload
     if page.locator("#menu-btn").is_visible():
         page.click("#menu-btn")

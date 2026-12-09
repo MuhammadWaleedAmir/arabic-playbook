@@ -25,9 +25,10 @@ export const ICON = {
   play: "M8 5v14l11-7z",
   star: "m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z",
   path: "M5 21V4M5 4h11l-2 4 2 4H5",
+  grammar: "M4 5h16M4 10h10M4 15h16M4 20h8",
   flame: "M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 2 1.5 3 2.5 3 0-3-1-5 0-8z",
 };
-const TINT = { vocab: "t1", practice: "t2", speech: "t3" };
+const TINT = { vocab: "t1", practice: "t2", speech: "t3", grammar: "t4" };
 
 // One collapsible section: tinted area tile, title and meta, "opened" check, round chevron.
 // Title and unit come from the shared index (nav.js).
@@ -147,6 +148,59 @@ export function renderSpeeches(root, data) {
         ...sp.sentences.map((s, j) => speechSentence(s, j, data.wordById)),
       ], "card");
     }));
+}
+
+// ---- Grammar: topics with rules, tables and examples taken from your lessons ----
+// Arabic words inside English sentences get the Arabic font (spans with lang="ar")
+const AR_RUN = /[\u0600-\u06ff][\u0600-\u06ff\u064b-\u0652\u0670\u0640\s\u060c\u061f]*[\u0600-\u06ff\u064b-\u0652\u0670]|[\u0600-\u06ff]/g;
+function mixed(text) {
+  const out = [];
+  let last = 0;
+  for (const m of text.matchAll(AR_RUN)) {
+    if (m.index > last) out.push(text.slice(last, m.index));
+    out.push(h("span", { class: "ar-inline", lang: "ar", dir: "rtl" }, m[0]));
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return out;
+}
+
+function grammarTable(b) {
+  const rows = b.rows.map((cells) => h("tr", {}, cells.map((c) =>
+    c.ar != null ? h("td", { class: "ar", lang: "ar", dir: "rtl" }, c.ar) : h("td", {}, mixed(c.en)))));
+  return h("div", { class: "tablewrap" }, h("table", { class: "vtable grid" },
+    h("thead", {}, h("tr", {}, b.headers.map((t) => h("th", {}, t)))), h("tbody", {}, rows)));
+}
+
+function grammarExample(it, wordById) {
+  return h("li", { class: "gr-ex" },
+    h("p", { class: "gr-ex-en" }, it.en),
+    h("p", { class: "arabic-answer", lang: "ar", dir: "rtl" }, it.ar),
+    h("p", { class: "gr-ex-from" }, `From ${it.from.startsWith("d") ? `scene ${Number(it.from.slice(1, 3))}, line ${it.from.split(":")[1]}` : `speech ${it.from.slice(1, 2)}, sentence ${it.from.split("#")[1]}`}`),
+    h("details", { class: "answer" }, h("summary", {}, "Word by word"), wordTable(it.words, wordById)));
+}
+
+function grammarBlock(b, data) {
+  switch (b.type) {
+    case "rules": return h("ul", { class: "gr-rules" }, b.items.map((t) => h("li", {}, mixed(t))));
+    case "heading": return h("h3", { class: "gr-h" }, b.text);
+    case "note": return h("p", { class: "note" }, b.check && h("span", { class: "level warn" }, "Check needed"), " ", mixed(b.text));
+    case "table": return grammarTable(b);
+    case "examples": return h("div", { class: "gr-examples" }, h("p", { class: "gr-ex-title" }, b.title),
+      h("ul", {}, b.items.map((it) => grammarExample(it, data.wordById))));
+    case "group": return h("p", {}, h("a", { class: "pill ghost", href: `#${secId(b.group)}`, "data-go": b.group }, icon(ICON.vocab), b.text));
+    default: return null;
+  }
+}
+
+export function renderGrammar(root, data) {
+  root.append(
+    head("grammar", data.grammar.length, "topics", "Grammar", "The rules from your lessons, in easy English, with examples from your own dialogues and speeches."),
+    toolbar(false),
+    ...data.grammar.map((g) => section(data.index.get(g.id), `Unit ${g.unit} · ${g.summary}`, [
+      g.title_ar && h("p", { class: "gr-title-ar", lang: "ar", dir: "rtl" }, g.title_ar),
+      ...g.blocks.map((b) => grammarBlock(b, data)),
+    ], "card")));
 }
 
 // ---- toolbar: Expand all, Collapse all, and the English / Arabic checkboxes ----

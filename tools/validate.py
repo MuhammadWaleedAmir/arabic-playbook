@@ -113,7 +113,49 @@ for s in speeches:
 for sid, ts in extras_used.items():
     warn(f"{sid} uses extra words (not in lessons, added at Waleed's request): {sorted(ts)}")
 
-# 5. the service worker cache list and version must match the files
+# 5. grammar topics
+grammar = load("grammar.json")
+group_ids = {g["id"] for g in groups}
+line_src = {}
+for d in dialogues:
+    for l in d["lines"]:
+        line_src[f"{d['id']}:{l['n']}"] = l
+for s_ in speeches:
+    for i, x in enumerate(s_["sentences"], 1):
+        line_src[f"{s_['id']}#{i}"] = x
+TASHKEEL = "\u064b\u064c\u064d\u064e\u064f\u0650\u0651\u0652"
+seen_gr = set()
+for g in grammar:
+    gid = g["id"]
+    if gid in seen_gr:
+        err(f"grammar: duplicate id {gid}")
+    seen_gr.add(gid)
+    if not isinstance(g.get("unit"), int) or not 1 <= g["unit"] <= len(dialogues):
+        err(f"{gid}: bad unit {g.get('unit')}")
+    for b in g["blocks"]:
+        if b.get("check"):
+            warn(f"{gid}: note marked check: {b.get('text', '')[:60]}")
+        if b["type"] == "examples":
+            for it in b["items"]:
+                src = line_src.get(it["from"])
+                if src is None:
+                    err(f"{gid}: example source {it['from']} not found")
+                elif (it["ar"], it["en"], it["words"]) != (src["ar"], src["en"], src["words"]):
+                    err(f"{gid}: example {it['from']} differs from the lesson line")
+        elif b["type"] == "table":
+            for row in b["rows"]:
+                if len(row) != len(b["headers"]):
+                    err(f"{gid}: table row has {len(row)} cells, headers {len(b['headers'])}")
+                for c in row:
+                    t = c.get("ar")
+                    if t and not any(ch in TASHKEEL for ch in t) and norm(t) not in ("هم",):
+                        err(f"{gid}: Arabic without vowel marks in a table: {t}")
+        elif b["type"] == "group" and b["group"] not in group_ids:
+            err(f"{gid}: unknown vocab group {b['group']}")
+        elif b["type"] not in ("rules", "heading", "note", "group", "table", "examples"):
+            err(f"{gid}: unknown block type {b['type']}")
+
+# 6. the service worker cache list and version must match the files
 import subprocess
 sw = subprocess.run([sys.executable, str(Path(__file__).with_name("sw_version.py")), "--check"],
                     capture_output=True, text=True)

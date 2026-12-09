@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Arabic Playbook</title>
-<meta name="description" content="Arabic vocabulary, practice dialogues and speeches for Al-Arabiyya Bayna Yadayka.">
+<meta name="description" content="Arabic vocabulary, practice dialogues, speeches and grammar for Al-Arabiyya Bayna Yadayka.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#e4e9f0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#050506" media="(prefers-color-scheme: dark)">
@@ -66,6 +66,10 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
         <span>Speeches</span><span class="count" data-count="speech"></span>
       </button>
+      <button type="button" data-area="grammar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h10M4 15h16M4 20h8"/></svg>
+        <span>Grammar</span><span class="count" data-count="grammar"></span>
+      </button>
     </nav>
 
     <nav class="outline" aria-labelledby="outline-title">
@@ -89,6 +93,7 @@
     <section id="vocab" class="panel" aria-labelledby="h-vocab" hidden></section>
     <section id="practice" class="panel" aria-labelledby="h-practice" hidden></section>
     <section id="speech" class="panel" aria-labelledby="h-speech" hidden></section>
+    <section id="grammar" class="panel" aria-labelledby="h-grammar" hidden></section>
     <div id="status" class="status" role="status">
       <span class="sr-only">Loading...</span>
       <span class="skel w60"></span><span class="skel w90"></span><span class="skel card"></span><span class="skel card"></span>
@@ -96,7 +101,7 @@
   </main>
 </div>
 
-<!-- Phone only: bottom bar with the four areas and the contents drawer -->
+<!-- Phone only: bottom bar with the areas and the contents drawer -->
 <nav class="bottombar phone-only" aria-label="Areas">
   <button type="button" id="tab-home" data-area="home">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7M6 10v10h12V10"/></svg><span>Home</span>
@@ -110,8 +115,11 @@
   <button type="button" id="tab-speech" data-area="speech">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Speeches</span>
   </button>
+  <button type="button" id="tab-grammar" data-area="grammar">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h10M4 15h16M4 20h8"/></svg><span>Grammar</span>
+  </button>
   <button type="button" id="menu-btn" aria-controls="sidebar" aria-expanded="false">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Menu</span>
   </button>
 </nav>
 </body>

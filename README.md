@@ -1,12 +1,13 @@
 # Arabic Playbook
 
-An offline-first Arabic study app (for the textbook Al-Arabiyya Bayna Yadayka). Plain HTML, CSS and JavaScript, no build step, hosted on GitHub Pages. Stages 1 to 3 (data, app shell, offline) are done.
+An offline-first Arabic study app (for the textbook Al-Arabiyya Bayna Yadayka). Plain HTML, CSS and JavaScript, no build step, hosted on GitHub Pages. Stages 1 to 5 (data, app shell, offline, redesign, grammar) are done.
 
 ## Data (`data/`)
 - `words.json`: the one word bank. One entry per form and meaning.
 - `dialogues.json`, `speeches.json`: sentences list word IDs.
 - `vocab_groups.json`: the topic tables. Rows point to word IDs. `grid` groups keep plain cells.
 - `units.json`: unit numbers (one unit per dialogue).
+- `grammar.json`: grammar topics (rules, tables, examples taken from lesson lines). `validate.py` checks the examples still match their lesson lines.
 
 ## Tools (`tools/`, Python 3, standard library only)
 ```

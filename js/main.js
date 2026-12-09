@@ -1,6 +1,6 @@
 // Starts the app: theme, areas, toolbars, home, navigation and the offline service worker.
 import { loadData } from "./data.js";
-import { renderVocab, renderPractice, renderSpeeches } from "./views.js";
+import { renderVocab, renderPractice, renderSpeeches, renderGrammar } from "./views.js";
 import { renderHome } from "./home.js";
 import { buildIndex, setupNav } from "./nav.js";
 
@@ -8,7 +8,7 @@ const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const root = document.documentElement;
 
-// ---- areas: Home, Vocabulary, Practice, Speeches. Each keeps its own scroll position ----
+// ---- areas: Home, Vocabulary, Practice, Speeches, Grammar. Each keeps its own scroll position ----
 const scroll = {};
 let current = null;
 
@@ -93,6 +93,7 @@ async function start() {
     renderVocab($("#vocab"), data);
     renderPractice($("#practice"), data);
     renderSpeeches($("#speech"), data);
+    renderGrammar($("#grammar"), data);
     setupToolbars();
     $$("[data-count]").forEach((el) => {
       el.textContent = items.filter((it) => it.area === el.dataset.count).length;

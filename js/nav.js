@@ -5,7 +5,7 @@ import { logDay } from "./home.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
-export const AREA_NAMES = { home: "Home", vocab: "Vocabulary", practice: "Practice", speech: "Speeches" };
+export const AREA_NAMES = { home: "Home", vocab: "Vocabulary", practice: "Practice", speech: "Speeches", grammar: "Grammar" };
 const LAST_KEY = "ap-last";
 const SEEN_KEY = "ap-seen";
 
@@ -16,6 +16,7 @@ export function buildIndex(data) {
     ...data.vocab_groups.map((g) => ({ id: g.id, area: "vocab", title: g.title, short: g.title, unit: g.unit })),
     ...data.dialogues.map((d, i) => ({ id: d.id, area: "practice", title: `Scene ${i + 1}: ${d.title}`, short: `Scene ${i + 1}`, unit: d.unit })),
     ...data.speeches.map((s, i) => ({ id: s.id, area: "speech", title: `Speech ${i + 1}: ${s.title}`, short: s.title, unit: s.unit })),
+    ...data.grammar.map((g) => ({ id: g.id, area: "grammar", title: g.title, short: g.title, unit: g.unit })),
   ];
   items.forEach((it) => { it.topic = topic.get(String(it.unit)) || ""; });
   return items;

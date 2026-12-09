@@ -5,11 +5,12 @@ import { h } from "./dom.js";
 import { secId, icon, ICON } from "./views.js";
 import { flower, updateFlower, activity, streak, dayKey } from "./charts.js";
 
-const KIND = { vocab: "Words", practice: "Dialogue", speech: "Speech" };
+const KIND = { vocab: "Words", practice: "Dialogue", speech: "Speech", grammar: "Grammar" };
 const AREAS = [
   { id: "vocab", name: "Vocabulary", tint: "t1", unit: "topics" },
   { id: "practice", name: "Practice Test", tint: "t2", unit: "scenes" },
   { id: "speech", name: "Speeches", tint: "t3", unit: "speeches" },
+  { id: "grammar", name: "Grammar", tint: "t4", unit: "topics" },
 ];
 // planned areas, shown greyed out so students know what is coming
 const SOON = [
@@ -78,7 +79,7 @@ function trendsCard() {
     h("div", { class: "card-head" }, h("h2", { id: "trends-title" }, icon(ICON.star), "Progress overview")),
     h("div", { class: "flower-wrap" }),
     h("ul", { class: "sr-only", id: "trends-list" }),
-    h("p", { class: "card-sub soon-note" }, "Grammar, Dictionary and Flashcards are coming soon."));
+    h("p", { class: "card-sub soon-note" }, "Dictionary and Flashcards are coming soon."));
 }
 
 // A unit row: number tile, topic, topic count chip, ring. Below it: links to each topic.
@@ -195,7 +196,7 @@ function petals(items, seen) {
   return [
     { label: "Vocabulary", value: share("vocab") }, { label: "Practice", value: share("practice") },
     { label: "Speeches", value: share("speech") }, { label: "Flashcards", value: null },
-    { label: "Dictionary", value: null }, { label: "Grammar", value: null },
+    { label: "Dictionary", value: null }, { label: "Grammar", value: share("grammar") },
   ];
 }
 

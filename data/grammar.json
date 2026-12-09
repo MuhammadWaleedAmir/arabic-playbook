@@ -1,0 +1,851 @@
+[
+ {
+  "id": "gr_jumla_ismiyya",
+  "title": "Jumla ismiyya (the nominal sentence)",
+  "title_ar": "الْجُمْلَةُ الاِسْمِيَّةُ",
+  "unit": 1,
+  "summary": "A sentence that starts with a noun. It has two pillars: the mubtada and the khabar.",
+  "source": "docs/jumla-ismiyya.md (from your instructor's PDF)",
+  "blocks": [
+   {
+    "type": "rules",
+    "items": [
+     "A sentence that starts with a noun (اِسْم) is a jumla ismiyya.",
+     "الْمُبْتَدَأُ (mubtada) is the thing we talk about. It answers: who or what?",
+     "الْخَبَرُ (khabar) is the news about it. It answers: how is it? What is said?",
+     "Both are nominative: they end in damma (like بُ) or tanween damma (like بٌ).",
+     "Test: ask 'about whom?' to find the mubtada, then 'what is said?' to find the khabar."
+    ]
+   },
+   {
+    "type": "table",
+    "headers": [
+     "Sentence",
+     "Mubtada",
+     "Khabar",
+     "English"
+    ],
+    "rows": [
+     [
+      {
+       "ar": "الطَّالِبُ مُجْتَهِدٌ"
+      },
+      {
+       "ar": "الطَّالِبُ"
+      },
+      {
+       "ar": "مُجْتَهِدٌ"
+      },
+      {
+       "en": "The student is hardworking"
+      }
+     ],
+     [
+      {
+       "ar": "الْمُعَلِّمُ حَاضِرٌ"
+      },
+      {
+       "ar": "الْمُعَلِّمُ"
+      },
+      {
+       "ar": "حَاضِرٌ"
+      },
+      {
+       "en": "The teacher is present"
+      }
+     ],
+     [
+      {
+       "ar": "الْبَيْتُ كَبِيرٌ"
+      },
+      {
+       "ar": "الْبَيْتُ"
+      },
+      {
+       "ar": "كَبِيرٌ"
+      },
+      {
+       "en": "The house is big"
+      }
+     ],
+     [
+      {
+       "ar": "مُحَمَّدٌ طَالِبٌ"
+      },
+      {
+       "ar": "مُحَمَّدٌ"
+      },
+      {
+       "ar": "طَالِبٌ"
+      },
+      {
+       "en": "Muhammad is a student"
+      }
+     ],
+     [
+      {
+       "ar": "الْكِتَابُ مُفِيدٌ"
+      },
+      {
+       "ar": "الْكِتَابُ"
+      },
+      {
+       "ar": "مُفِيدٌ"
+      },
+      {
+       "en": "The book is useful"
+      }
+     ],
+     [
+      {
+       "ar": "الْجَوُّ جَمِيلٌ"
+      },
+      {
+       "ar": "الْجَوُّ"
+      },
+      {
+       "ar": "جَمِيلٌ"
+      },
+      {
+       "en": "The weather is beautiful"
+      }
+     ]
+    ]
+   },
+   {
+    "type": "examples",
+    "title": "From your lessons",
+    "items": [
+     {
+      "from": "d21:269",
+      "ar": "الْعُطْلَةُ ثَلَاثَةُ أَشْهُرٍ.",
+      "en": "The holiday is three months.",
+      "words": [
+       "w_al_utlatu",
+       "w_thalathatu",
+       "w_ashhurin"
+      ]
+     },
+     {
+      "from": "d21:260",
+      "ar": "الدِّرَاسَةُ خَمْسَةُ أَيَّامٍ فِي الْأُسْبُوعِ.",
+      "en": "Study is five days in the week.",
+      "words": [
+       "w_ad_dirasatu",
+       "w_khamsatu",
+       "w_ayyamin",
+       "w_fi",
+       "w_al_usbui"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "heading",
+    "text": "Three types of khabar"
+   },
+   {
+    "type": "table",
+    "headers": [
+     "Type",
+     "What it is",
+     "Example",
+     "Khabar"
+    ],
+    "rows": [
+     [
+      {
+       "ar": "الْخَبَرُ الْمُفْرَدُ"
+      },
+      {
+       "en": "One word (a plural word still counts as one word)"
+      },
+      {
+       "ar": "الطَّالِبُ مُجْتَهِدٌ"
+      },
+      {
+       "ar": "مُجْتَهِدٌ"
+      }
+     ],
+     [
+      {
+       "ar": "الْخَبَرُ الْجُمْلَةُ"
+      },
+      {
+       "en": "A full sentence (starts with a verb or a noun)"
+      },
+      {
+       "ar": "الطَّالِبُ يَقْرَأُ الْكِتَابَ"
+      },
+      {
+       "ar": "يَقْرَأُ الْكِتَابَ"
+      }
+     ],
+     [
+      {
+       "ar": "الْخَبَرُ شِبْهُ الْجُمْلَةِ"
+      },
+      {
+       "en": "Jar and majrur, or a place or time word"
+      },
+      {
+       "ar": "الطَّالِبُ فِي الْفَصْلِ"
+      },
+      {
+       "ar": "فِي الْفَصْلِ"
+      }
+     ]
+    ]
+   },
+   {
+    "type": "heading",
+    "text": "Khabar first (taqdim al-khabar)"
+   },
+   {
+    "type": "rules",
+    "items": [
+     "Normally the mubtada comes first. Sometimes the khabar comes first. It is then called khabar muqaddam (advanced), and the mubtada is mubtada mu'akhkhar (delayed).",
+     "فِي الْفَصْلِ طَالِبٌ: فِي الْفَصْلِ is the khabar muqaddam, طَالِبٌ is the mubtada mu'akhkhar (there is a student in the class).",
+     "فَوْقَ الْمَكْتَبِ كِتَابٌ: فَوْقَ الْمَكْتَبِ is the khabar muqaddam, كِتَابٌ is the mubtada mu'akhkhar."
+    ]
+   },
+   {
+    "type": "heading",
+    "text": "Leaving a word out (hadhf)"
+   },
+   {
+    "type": "rules",
+    "items": [
+     "Hadhf al-mubtada: كَيْفَ الطَّالِبُ؟ Answer: مُجْتَهِدٌ. The hidden mubtada is (هُوَ).",
+     "Hadhf al-khabar: مَنْ فِي الْبَيْتِ؟ Answer: مُحَمَّدٌ. The hidden khabar is (فِي الْبَيْتِ)."
+    ]
+   },
+   {
+    "type": "heading",
+    "text": "Ten Quran examples"
+   },
+   {
+    "type": "note",
+    "check": true,
+    "text": "These verses were typed from memory. Every verse must be checked against a mushaf before you present."
+   },
+   {
+    "type": "table",
+    "headers": [
+     "Verse",
+     "Sentence",
+     "Mubtada",
+     "Khabar",
+     "Type"
+    ],
+    "rows": [
+     [
+      {
+       "en": "1:2"
+      },
+      {
+       "ar": "الْحَمْدُ لِلَّهِ"
+      },
+      {
+       "ar": "الْحَمْدُ"
+      },
+      {
+       "ar": "لِلَّهِ"
+      },
+      {
+       "en": "shibh jumla (jar and majrur)"
+      }
+     ],
+     [
+      {
+       "en": "24:35"
+      },
+      {
+       "ar": "اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ"
+      },
+      {
+       "ar": "اللَّهُ"
+      },
+      {
+       "ar": "نُورُ السَّمَاوَاتِ وَالْأَرْضِ"
+      },
+      {
+       "en": "mufrad (idafa phrase)"
+      }
+     ],
+     [
+      {
+       "en": "4:128"
+      },
+      {
+       "ar": "وَالصُّلْحُ خَيْرٌ"
+      },
+      {
+       "ar": "الصُّلْحُ"
+      },
+      {
+       "ar": "خَيْرٌ"
+      },
+      {
+       "en": "mufrad"
+      }
+     ],
+     [
+      {
+       "en": "3:185"
+      },
+      {
+       "ar": "كُلُّ نَفْسٍ ذَائِقَةُ الْمَوْتِ"
+      },
+      {
+       "ar": "كُلُّ نَفْسٍ"
+      },
+      {
+       "ar": "ذَائِقَةُ الْمَوْتِ"
+      },
+      {
+       "en": "mufrad (idafa phrase)"
+      }
+     ],
+     [
+      {
+       "en": "2:216"
+      },
+      {
+       "ar": "وَاللَّهُ يَعْلَمُ وَأَنتُمْ لَا تَعْلَمُونَ"
+      },
+      {
+       "ar": "اللَّهُ / أَنتُمْ"
+      },
+      {
+       "ar": "يَعْلَمُ / لَا تَعْلَمُونَ"
+      },
+      {
+       "en": "jumla fi'liyya (twice)"
+      }
+     ],
+     [
+      {
+       "en": "101:1-2"
+      },
+      {
+       "ar": "الْقَارِعَةُ مَا الْقَارِعَةُ"
+      },
+      {
+       "ar": "الْقَارِعَةُ"
+      },
+      {
+       "ar": "مَا الْقَارِعَةُ"
+      },
+      {
+       "en": "jumla ismiyya"
+      }
+     ],
+     [
+      {
+       "en": "8:42"
+      },
+      {
+       "ar": "وَالرَّكْبُ أَسْفَلَ مِنكُمْ"
+      },
+      {
+       "ar": "الرَّكْبُ"
+      },
+      {
+       "ar": "أَسْفَلَ مِنكُمْ"
+      },
+      {
+       "en": "shibh jumla (zarf)"
+      }
+     ],
+     [
+      {
+       "en": "2:7"
+      },
+      {
+       "ar": "وَعَلَىٰ أَبْصَارِهِمْ غِشَاوَةٌ"
+      },
+      {
+       "ar": "غِشَاوَةٌ (mu'akhkhar)"
+      },
+      {
+       "ar": "عَلَىٰ أَبْصَارِهِمْ (muqaddam)"
+      },
+      {
+       "en": "taqdim al-khabar"
+      }
+     ],
+     [
+      {
+       "en": "2:18"
+      },
+      {
+       "ar": "صُمٌّ بُكْمٌ عُمْيٌ"
+      },
+      {
+       "ar": "(هُمْ) hidden"
+      },
+      {
+       "ar": "صُمٌّ بُكْمٌ عُمْيٌ"
+      },
+      {
+       "en": "hadhf al-mubtada"
+      }
+     ],
+     [
+      {
+       "en": "13:35"
+      },
+      {
+       "ar": "أُكُلُهَا دَائِمٌ وَظِلُّهَا"
+      },
+      {
+       "ar": "أُكُلُهَا / ظِلُّهَا"
+      },
+      {
+       "ar": "دَائِمٌ / (دَائِمٌ) hidden"
+      },
+      {
+       "en": "hadhf al-khabar"
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "gr_kana",
+  "title": "Kāna and kānat (was)",
+  "title_ar": "كَانَ وَكَانَتْ",
+  "unit": 12,
+  "summary": "كَانَ and كَانَتْ agree with the subject, not with the place.",
+  "blocks": [
+   {
+    "type": "rules",
+    "items": [
+     "كَانَ means was. Use كَانَ for a male subject and كَانَتْ for a female subject.",
+     "It agrees with the subject (what was there), not with the place word.",
+     "After كَانَ the khabar (the news) ends in fatha (like بَ) or tanween fatha (like بً): كَبِيرَةً وَجَمِيلَةً."
+    ]
+   },
+   {
+    "type": "examples",
+    "title": "From your lessons",
+    "items": [
+     {
+      "from": "d12:129",
+      "ar": "كَيْفَ كَانَتِ الْمَدْرَسَةُ؟",
+      "en": "What was the school like?",
+      "words": [
+       "w_kayfa",
+       "w_kanati",
+       "w_al_madrasatu"
+      ]
+     },
+     {
+      "from": "d12:130",
+      "ar": "كَانَتِ الْمَدْرَسَةُ كَبِيرَةً وَجَمِيلَةً.",
+      "en": "The school was big and beautiful.",
+      "words": [
+       "w_kanati",
+       "w_al_madrasatu",
+       "w_kabiratan",
+       "w_wa_jamilatan"
+      ]
+     },
+     {
+      "from": "d12:141",
+      "ar": "كَيْفَ كَانَ فَصْلُكَ؟",
+      "en": "How was your classroom?",
+      "words": [
+       "w_kayfa",
+       "w_kana",
+       "w_fasluka"
+      ]
+     },
+     {
+      "from": "d12:142",
+      "ar": "كَانَ فَصْلِي مُرَتَّبًا وَنَظِيفًا.",
+      "en": "My classroom was tidy and clean.",
+      "words": [
+       "w_kana",
+       "w_fasli",
+       "w_murattaban",
+       "w_wa_nazifan"
+      ]
+     },
+     {
+      "from": "s3#6",
+      "ar": "كَانَتِ الْجَامِعَةُ كَبِيرَةً وَجَمِيلَةً.",
+      "en": "The university was big and beautiful.",
+      "words": [
+       "w_kanati",
+       "w_al_jamiatu",
+       "w_kabiratan_big_f",
+       "w_wa_jamilatan_and_beautiful"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "note",
+    "check": true,
+    "text": "A strict form uses كَانَتْ for a female subject and for a plural of things, even when a place comes first. A few lines use the easy form كَانَ. Waleed will choose strict or easy."
+   }
+  ]
+ },
+ {
+  "id": "gr_numbers",
+  "title": "Numbers 3 to 10",
+  "unit": 7,
+  "summary": "The number takes the opposite gender. The counted noun is plural.",
+  "blocks": [
+   {
+    "type": "rules",
+    "items": [
+     "The number from 3 to 10 takes the opposite gender of the thing counted.",
+     "A female thing (like سَاعَة) gets the male number without ة: سَبْعَ سَاعَاتٍ.",
+     "A male thing (like يَوْم) gets the number with ة: خَمْسَةُ أَيَّامٍ.",
+     "The thing counted is plural and ends in tanween kasra (like بٍ)."
+    ]
+   },
+   {
+    "type": "table",
+    "headers": [
+     "Number",
+     "Thing counted",
+     "Gender of the thing",
+     "English"
+    ],
+    "rows": [
+     [
+      {
+       "ar": "خَمْسُ غُرَفٍ"
+      },
+      {
+       "ar": "غُرْفَة"
+      },
+      {
+       "en": "female"
+      },
+      {
+       "en": "five rooms"
+      }
+     ],
+     [
+      {
+       "ar": "سِتَّ حِصَصٍ"
+      },
+      {
+       "ar": "حِصَّة"
+      },
+      {
+       "en": "female"
+      },
+      {
+       "en": "six lessons"
+      }
+     ],
+     [
+      {
+       "ar": "سَبْعَ سَاعَاتٍ"
+      },
+      {
+       "ar": "سَاعَة"
+      },
+      {
+       "en": "female"
+      },
+      {
+       "en": "seven hours"
+      }
+     ],
+     [
+      {
+       "ar": "خَمْسَةُ أَيَّامٍ"
+      },
+      {
+       "ar": "يَوْم"
+      },
+      {
+       "en": "male"
+      },
+      {
+       "en": "five days"
+      }
+     ],
+     [
+      {
+       "ar": "ثَلَاثَةُ أَشْهُرٍ"
+      },
+      {
+       "ar": "شَهْر"
+      },
+      {
+       "en": "male"
+      },
+      {
+       "en": "three months"
+      }
+     ]
+    ]
+   },
+   {
+    "type": "examples",
+    "title": "From your lessons",
+    "items": [
+     {
+      "from": "d07:72",
+      "ar": "فِي الشَّقَّةِ خَمْسُ غُرَفٍ.",
+      "en": "In the apartment there are five rooms.",
+      "words": [
+       "w_fi",
+       "w_ash_shaqqati",
+       "w_khamsu",
+       "w_ghurafin"
+      ]
+     },
+     {
+      "from": "d21:260",
+      "ar": "الدِّرَاسَةُ خَمْسَةُ أَيَّامٍ فِي الْأُسْبُوعِ.",
+      "en": "Study is five days in the week.",
+      "words": [
+       "w_ad_dirasatu",
+       "w_khamsatu",
+       "w_ayyamin",
+       "w_fi",
+       "w_al_usbui"
+      ]
+     },
+     {
+      "from": "d21:269",
+      "ar": "الْعُطْلَةُ ثَلَاثَةُ أَشْهُرٍ.",
+      "en": "The holiday is three months.",
+      "words": [
+       "w_al_utlatu",
+       "w_thalathatu",
+       "w_ashhurin"
+      ]
+     },
+     {
+      "from": "d23:297",
+      "ar": "أَدْرُسُ سِتَّ حِصَصٍ فِي الْيَوْمِ.",
+      "en": "I study six lessons in the day.",
+      "words": [
+       "w_adrusu",
+       "w_sitta",
+       "w_hisasin",
+       "w_fi",
+       "w_al_yawmi"
+      ]
+     },
+     {
+      "from": "d24:307",
+      "ar": "أَعْمَلُ سَبْعَ سَاعَاتٍ.",
+      "en": "I work seven hours.",
+      "words": [
+       "w_amalu",
+       "w_saba",
+       "w_saatin"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "gr_sa",
+  "title": "سَـ means will",
+  "unit": 11,
+  "summary": "Put سَـ before a verb to say it will happen soon.",
+  "blocks": [
+   {
+    "type": "rules",
+    "items": [
+     "سَـ attached to a verb means will (near future): سَأَكْنُسُ = I will sweep.",
+     "سَوْفَ as its own word before the verb is the far future.",
+     "يَا is used to call someone by name: يَا طَارِقُ."
+    ]
+   },
+   {
+    "type": "examples",
+    "title": "From your lessons",
+    "items": [
+     {
+      "from": "d11:107",
+      "ar": "مَاذَا سَتَفْعَلُ يَا طَارِقُ؟",
+      "en": "What will you do, O Tariq?",
+      "words": [
+       "w_madha",
+       "w_sa_tafalu",
+       "w_ya",
+       "w_tariqu"
+      ]
+     },
+     {
+      "from": "d11:108",
+      "ar": "سَأَكْنُسُ غُرْفَةَ الْجُلُوسِ.",
+      "en": "I will sweep the living room.",
+      "words": [
+       "w_sa_aknusu",
+       "w_ghurfata",
+       "w_al_julusi_the_sitting"
+      ]
+     },
+     {
+      "from": "d11:110",
+      "ar": "سَأَكْنُسُ غُرْفَةَ النَّوْمِ.",
+      "en": "I will sweep the bedroom.",
+      "words": [
+       "w_sa_aknusu",
+       "w_ghurfata",
+       "w_an_nawmi"
+      ]
+     },
+     {
+      "from": "d11:112",
+      "ar": "سَأَغْسِلُ الْمَلَابِسَ.",
+      "en": "I will wash the clothes.",
+      "words": [
+       "w_sa_aghsilu",
+       "w_al_malabisa"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "gr_job_after_amal",
+  "title": "A job after أَعْمَلُ",
+  "unit": 24,
+  "summary": "A job after أَعْمَلُ or سَأَعْمَلُ ends with ـًا.",
+  "blocks": [
+   {
+    "type": "rules",
+    "items": [
+     "A job after أَعْمَلُ (I work) or سَأَعْمَلُ (I will work) ends with ـًا, for example طَبِيبًا (as a doctor).",
+     "It means: I work as a doctor.",
+     "After فِي (in) the place is different: أَعْمَلُ فِي شَرِكَةٍ means I work in a company."
+    ]
+   },
+   {
+    "type": "examples",
+    "title": "From your lessons",
+    "items": [
+     {
+      "from": "d24:300",
+      "ar": "أَعْمَلُ طَبِيبًا، مَاذَا تَعْمَلُ أَنْتَ؟",
+      "en": "I work as a doctor. What do you do for work?",
+      "words": [
+       "w_amalu",
+       "w_tabiban",
+       "w_madha",
+       "w_tamalu",
+       "w_anta"
+      ]
+     },
+     {
+      "from": "d24:301",
+      "ar": "أَعْمَلُ مُهَنْدِسًا.",
+      "en": "I work as an engineer.",
+      "words": [
+       "w_amalu",
+       "w_muhandisan"
+      ]
+     },
+     {
+      "from": "d24:303",
+      "ar": "أَعْمَلُ فِي شَرِكَةٍ، وَأَيْنَ تَعْمَلُ أَنْتَ؟",
+      "en": "I work in a company, and where do you work?",
+      "words": [
+       "w_amalu",
+       "w_fi",
+       "w_sharikatin",
+       "w_wa_ayna",
+       "w_tamalu",
+       "w_anta"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "gr_his_endings",
+  "title": "\"His ___\" endings",
+  "unit": 4,
+  "summary": "Add ـهُ to a noun to say his.",
+  "blocks": [
+   {
+    "type": "rules",
+    "items": [
+     "Add ـهُ at the end of a noun to say his: جَدٌّ becomes جَدُّهُ (his grandfather).",
+     "The same idea works for your (ـكَ for a man) and my (ـي)."
+    ]
+   },
+   {
+    "type": "examples",
+    "title": "From your lessons",
+    "items": [
+     {
+      "from": "d04:35",
+      "ar": "وَهَذَا جَدُّهُ عَبْدُ المُطَّلِب.",
+      "en": "And this is his grandfather Abd al-Muttalib.",
+      "words": [
+       "w_wa_hadha",
+       "w_jadduhu",
+       "w_abdu",
+       "w_al_muttalib"
+      ]
+     },
+     {
+      "from": "d04:36",
+      "ar": "وَهَذَا عَمُّهُ العَبَّاس.",
+      "en": "And this is his uncle Al-Abbas.",
+      "words": [
+       "w_wa_hadha",
+       "w_ammuhu",
+       "w_al_abbas"
+      ]
+     },
+     {
+      "from": "d04:40",
+      "ar": "وَهَذَا ابْنُهُ القَاسِم.",
+      "en": "And this is his son Al-Qasim.",
+      "words": [
+       "w_wa_hadha",
+       "w_ibnuhu",
+       "w_al_qasim"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "group",
+    "group": "g08",
+    "text": "All the \"his ___\" words are in the vocabulary table."
+   }
+  ]
+ },
+ {
+  "id": "gr_male_female",
+  "title": "Male and female",
+  "unit": 1,
+  "summary": "For a woman, most words add ة, and you / your changes from the a sound to the i sound.",
+  "blocks": [
+   {
+    "type": "rules",
+    "items": [
+     "For a woman, most words add ة at the end: مُدَرِّس becomes مُدَرِّسَة.",
+     "You and your change from the a sound to the i sound: اِسْمُكَ (your name, to a man) and اِسْمُكِ (to a woman)."
+    ]
+   },
+   {
+    "type": "group",
+    "group": "g34",
+    "text": "The full male and female switch list."
+   }
+  ]
+ }
+]
