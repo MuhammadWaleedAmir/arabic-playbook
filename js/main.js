@@ -9,6 +9,7 @@ import { applySizes } from "./prefs.js";
 import { renderProfile, renderMySpeech, setupProfileCard } from "./profile.js";
 import { setupAbout } from "./about.js";
 import { applyTrail } from "./playful.js";
+import { setupCat } from "./cat.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -109,6 +110,7 @@ async function start() {
     setupProfileCard();
     renderMySpeech($("#my-speech"), data);
     setupWordCard(data);
+    setupCat(data);   // the greeting and the cat friend (it waits 1.2 s, and only shows once a day)
     setupToolbars();
     $$("[data-count]").forEach((el) => {
       el.textContent = el.dataset.count === "dictionary" || el.dataset.count === "cards" ? data.words.length.toLocaleString("en") : items.filter((it) => it.area === el.dataset.count).length;

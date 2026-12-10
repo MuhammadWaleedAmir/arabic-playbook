@@ -2,6 +2,7 @@
 // and one small dialog they both open. Edit ABOUT to change the words or links.
 import { h } from "./dom.js";
 import { icon } from "./views.js";
+import { fx } from "./fx.js";
 
 // ---- edit here. Empty strings are not shown. ----
 export const ABOUT = {
@@ -12,6 +13,7 @@ export const ABOUT = {
   bio: [
     "I build mobile apps for a living, and I am also a student of Arabic, like you.",
     "I made this app from my own course notes for Al-Arabiyya Bayna Yadayka, so I could study on my phone, even with no internet.",
+    "I made this app for me and my wife to learn together.",
     "It is free to use, with no ads.",
   ],
   // "Duas and good wishes" in the dialog. The first dua also shows on the Home card.
@@ -138,25 +140,54 @@ export function aboutCard() {
       h("button", { type: "button", class: "pill ghost small", "data-about": "", "aria-haspopup": "dialog" }, "About")));
 }
 
-// ---- the footer band effect ----
-// "shine": a soft light streak sweeps across the band every few seconds (CSS only).
-// "paw": a cat paw on a long arm reaches out of the "Made by" block for the mouse (js/tug.js, desktop only).
-// Change FOOT_EFFECT to switch. To preview without editing, open the app with ?foot=paw or ?foot=shine
-// (read once at start, not saved). Only the chosen effect loads. Both are off with reduced motion.
-const FOOT_EFFECT = "shine";
-const footEffect = () => {
-  const asked = new URLSearchParams(location.search).get("foot");
-  return asked === "paw" || asked === "shine" ? asked : FOOT_EFFECT;
-};
+// ---- the footer band effects ----
+// shine: a soft light streak sweeps across the band every few seconds (CSS only).
+// paw: a cat paw on a long arm reaches out of the "Made by" block for the mouse (js/tug.js, desktop mouse only).
+// Both run by default. They never overlap: while the paw is out the shine fades and waits, and after the paw is
+// back the shine starts again with its normal rest first. The shine stops for good once About has been opened.
+// The on and off settings live in js/fx.js ("footShine", "footPaw", switches on My profile), and so do the
+// visit overrides ?foot=both (default), ?foot=shine, ?foot=paw and ?foot=none. A change takes effect at once.
+// js/tug.js loads only when the paw is on. Both are off on touch screens and with reduced motion.
+const FOOT_SHINE = () => fx.get("footShine");
+const FOOT_PAW = () => fx.get("footPaw");
 
-// the shine runs in CSS; this only pauses it while the tab is hidden or the band is off screen
+// once the user has opened About, the shine has done its job: it stops for good (the paw stays).
+// Saved as "ap-about-seen" (not profile data: Clear answers removes only the profile key).
+// ?about=reset removes it, for testing (read once).
+const SEEN_KEY = "ap-about-seen";
+if (new URLSearchParams(location.search).get("about") === "reset") localStorage.removeItem(SEEN_KEY);
+const aboutSeen = () => localStorage.getItem(SEEN_KEY) === "1";
+function markAboutSeen() {
+  localStorage.setItem(SEEN_KEY, "1");
+  const band = document.querySelector("#sidebar .side-foot.shine");
+  if (band) unshine(band);
+}
+function unshine(band) {
+  band.classList.remove("shine", "shine-paused", "shine-rested");
+  band.querySelector(".ab-shine")?.remove();
+}
+
+// the shine runs in CSS; this pauses it while the tab is hidden or the band is off screen,
+// and restarts it cleanly (rest first, then a sweep) when the paw is fully back
+const watched = new WeakSet();
 function shine(band) {
+  if (band.querySelector(".ab-shine")) return;
   band.classList.add("shine");
   band.prepend(h("span", { class: "ab-shine", "aria-hidden": "true" }));
+  if (watched.has(band)) return;              // the listeners below are added once per band
+  watched.add(band);
   let seen = true;
   const sync = () => band.classList.toggle("shine-paused", document.hidden || !seen);
   document.addEventListener("visibilitychange", sync);
   if ("IntersectionObserver" in window) new IntersectionObserver(([en]) => { seen = en.isIntersecting; sync(); }).observe(band);
+  band.addEventListener("pawend", () => {
+    const streak = band.querySelector(".ab-shine");
+    if (!streak) return;                      // the shine is off, or About was opened
+    streak.style.animation = "none";
+    void streak.offsetWidth;                  // let the browser drop the old run
+    streak.style.animation = "";
+    band.classList.add("shine-rested");       // the new run starts with the rest, not a sweep
+  });
 }
 
 export function setupAbout() {
@@ -164,11 +195,19 @@ export function setupAbout() {
   if (band) {
     const row = sideFoot();
     band.append(row);
-    if (footEffect() === "paw") {
-      import("./tug.js").then(({ tug }) => tug(band, row.querySelector(".ab-chip"), row.querySelector(".ab-foot-share")));
-    } else {
-      shine(band);
-    }
+    let stopPaw = null, loading = false;
+    const apply = () => {
+      if (FOOT_SHINE() && !aboutSeen()) shine(band); else unshine(band);
+      if (FOOT_PAW() && !stopPaw && !loading) {
+        loading = true;
+        import("./tug.js").then(({ tug }) => {
+          loading = false;
+          if (FOOT_PAW() && !stopPaw) stopPaw = tug(band, row.querySelector(".ab-chip"), row.querySelector(".ab-foot-share"));
+        });
+      } else if (!FOOT_PAW() && stopPaw) { stopPaw(); stopPaw = null; }
+    };
+    apply();
+    fx.onChange((key) => { if (key === null || key === "footShine" || key === "footPaw") apply(); });
   }
   const dlg = dialog();
   let opener = null;
@@ -183,7 +222,7 @@ export function setupAbout() {
       return;
     }
     const b = e.target.closest("[data-about]");
-    if (b) { opener = b; dlg.showModal(); dlg.querySelector(".ab-close").focus(); return; }
+    if (b) { opener = b; dlg.showModal(); dlg.querySelector(".ab-close").focus(); markAboutSeen(); return; }
     if (e.target.closest(".ab-close") || e.target === dlg) dlg.close();   // close button, or a tap on the backdrop (the dialog has no padding of its own)
   });
   // Escape closes only the dialog (the drawer under it stays open)

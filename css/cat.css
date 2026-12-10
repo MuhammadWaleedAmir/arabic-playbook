@@ -1,0 +1,34 @@
+/* ---- the cat friend (js/cat.js, art in js/catart.js) and the greeting in the Home header ---- */
+
+/* the greeting replaces the header line (top right of Home); it fades between lines */
+.hello { padding-right: calc(4px + var(--cat-room, 0px)); transition: padding-right .55s cubic-bezier(.22, 1, .36, 1); }
+.hello-say { min-width: 0; max-width: 34rem; margin-left: auto; text-align: right; transition: opacity .22s ease, transform .22s ease; }
+.hello-say.swap { opacity: 0; transform: translateY(3px); }
+.hello-say .hello-ar { margin: 0; }
+.hello-en { margin: 2px 0 0; color: var(--muted); font-size: var(--fs-sm); }
+.hello-words { margin: 6px 0 0; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 4px 12px; font-size: var(--fs-xs); color: var(--muted); }
+.hello-word { font-size: var(--ar-sm); line-height: 1.5; color: var(--ink); }
+.hello-new { white-space: nowrap; cursor: help; }
+.hello-new [lang="ar"] { font-size: 1.6em; color: var(--ink); }
+.hello-new-tag { font-weight: 600; color: var(--t1); text-transform: uppercase; letter-spacing: .04em; font-size: .85em; }
+@media (prefers-reduced-motion: reduce) { .hello, .hello-say { transition: none; } }
+
+/* the cat peeks in from the right edge of the window, beside the header: the wrapper clips it at the edge
+   (no sideways scroll) and fades it out under the shoulder, as if it leans out from behind a wall */
+.cat-peek {
+  position: absolute; z-index: 25; right: 0; top: 0; overflow: clip; pointer-events: none;   /* clip: never scrolls, even when the cat gets focus */
+  -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent 100%); mask-image: linear-gradient(to bottom, #000 86%, transparent 100%);
+}
+.cat-peek[hidden] { display: none; }
+.cat-me {
+  position: absolute; left: var(--cat-left); top: var(--cat-top, 0px); width: var(--cat-w); padding: 0; border: 0; background: none;
+  cursor: pointer; pointer-events: auto; transform-origin: 80% 42%; will-change: transform; border-radius: 45%;
+}
+.cat-me:focus-visible { outline: 2px solid var(--accent); outline-offset: -10px; }
+.cat-art { position: relative; width: 100%; }
+.cat-art img { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; }
+.cat-art .cat-paw { position: absolute; inset: 0; will-change: transform; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .cat-art { filter: drop-shadow(0 0 1px rgb(255 245 235 / .35)); }
+}
+:root[data-theme="dark"] .cat-art { filter: drop-shadow(0 0 1px rgb(255 245 235 / .35)); }

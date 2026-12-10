@@ -54,32 +54,49 @@
 #sidebar .side-foot.shine { overflow: hidden; }
 .side-foot.shine > .ab-foot { position: relative; z-index: 1; }
 .ab-shine {
-  position: absolute; z-index: 3; top: -30%; bottom: -30%; left: 0; width: 46%; pointer-events: none;
+  position: absolute; z-index: 3; top: -30%; bottom: -30%; left: 0; width: 50%; pointer-events: none;
   background: var(--shine-bg); mix-blend-mode: var(--shine-blend);
-  filter: blur(1.5px); transform: translateX(-110%) skewX(-20deg);
-  animation: ab-shine 6.1s cubic-bezier(.35, 0, .65, 1) 1.5s infinite;
-  /* light: a wide soft trail, a violet body, a thin stronger leading edge on the right */
+  filter: blur(2.5px); transform: translateX(-110%) skewX(-20deg); opacity: 0;
+  /* 6.5 s cycle: a 1.5 s sweep (23 %) with a soft sine ease, then 5 s of rest. The fade runs in step,
+     so the streak eases in over the first ~12 % of the sweep and out over the last ~12 % */
+  animation: ab-shine 6.5s cubic-bezier(.37, 0, .63, 1) 1.5s infinite, ab-shine-fade 6.5s linear 1.5s infinite;
+  transition: filter .2s ease;
+  /* light: a wide soft trail, a violet body, a gentle brighter edge on the right */
   --shine-blend: multiply;
   --shine-bg: linear-gradient(90deg, transparent,
-    color-mix(in srgb, var(--t1) 7%, #fff) 35%, color-mix(in srgb, var(--t1) 16%, #fff) 72%,
-    color-mix(in srgb, var(--t1) 26%, #fff) 84%, color-mix(in srgb, var(--t1) 10%, #fff) 90%, transparent);
+    color-mix(in srgb, var(--t1) 3%, #fff) 18%, color-mix(in srgb, var(--t1) 7%, #fff) 36%,
+    color-mix(in srgb, var(--t1) 12%, #fff) 54%, color-mix(in srgb, var(--t1) 17%, #fff) 70%,
+    color-mix(in srgb, var(--t1) 22%, #fff) 80%, color-mix(in srgb, var(--t1) 14%, #fff) 88%,
+    color-mix(in srgb, var(--t1) 5%, #fff) 94%, transparent);
 }
 .side-foot.shine-paused .ab-shine { animation-play-state: paused; }
+/* the paw is out (js/tug.js): the streak fades and waits, it never runs together with the paw.
+   (filter, not opacity: the fade animation owns opacity) */
+.side-foot.paw-active .ab-shine { filter: blur(2.5px) opacity(0); animation-play-state: paused; }
+/* after the paw: about 5 s of rest before the next sweep */
+.side-foot.shine-rested .ab-shine { animation-delay: 5s; }
 @keyframes ab-shine {
   0% { transform: translateX(-110%) skewX(-20deg); }
-  18%, 100% { transform: translateX(235%) skewX(-20deg); }    /* 1.1 s sweep, then a pause */
+  23%, 100% { transform: translateX(235%) skewX(-20deg); }    /* 1.5 s sweep, then a 5 s rest */
+}
+@keyframes ab-shine-fade {
+  0% { opacity: 0; }
+  2.8%, 20.2% { opacity: 1; }
+  23%, 100% { opacity: 0; }
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .ab-shine {
     --shine-blend: screen;
-    --shine-bg: linear-gradient(90deg, transparent, rgba(255, 255, 255, .08) 30%, rgba(255, 255, 255, .22) 62%,
-      rgba(255, 255, 255, .36) 80%, rgba(255, 255, 255, .6) 85%, rgba(255, 255, 255, .12) 90%, transparent);
+    --shine-bg: linear-gradient(90deg, transparent, rgba(255, 255, 255, .04) 16%, rgba(255, 255, 255, .1) 32%,
+      rgba(255, 255, 255, .18) 50%, rgba(255, 255, 255, .28) 66%, rgba(255, 255, 255, .42) 78%, rgba(255, 255, 255, .5) 83%,
+      rgba(255, 255, 255, .3) 88%, rgba(255, 255, 255, .1) 93%, transparent);
   }
 }
 :root[data-theme="dark"] .ab-shine {
   --shine-blend: screen;
-  --shine-bg: linear-gradient(90deg, transparent, rgba(255, 255, 255, .08) 30%, rgba(255, 255, 255, .22) 62%,
-    rgba(255, 255, 255, .36) 80%, rgba(255, 255, 255, .6) 85%, rgba(255, 255, 255, .12) 90%, transparent);
+  --shine-bg: linear-gradient(90deg, transparent, rgba(255, 255, 255, .04) 16%, rgba(255, 255, 255, .1) 32%,
+    rgba(255, 255, 255, .18) 50%, rgba(255, 255, 255, .28) 66%, rgba(255, 255, 255, .42) 78%, rgba(255, 255, 255, .5) 83%,
+    rgba(255, 255, 255, .3) 88%, rgba(255, 255, 255, .1) 93%, transparent);
 }
 @media (prefers-reduced-motion: reduce) { .ab-shine { display: none; } }
 
@@ -97,12 +114,16 @@
 }
 :root[data-theme="dark"] { --tug-fill: #f3e8f0; --tug-edge: #8a4f78; --tug-bean: #ec8d8a; --tug-glow: rgb(255 214 170 / .4); --trail-alpha: .85; }
 #sidebar .side-foot { overflow: hidden; }
-#sidebar .ab-chip { transition: color var(--fast), background .2s ease; }
-/* during the grab the block takes the paw colours (its outline is drawn by the layer, as part of one silhouette) */
+/* during the grab the block takes the paw colours (its outline is drawn by the layer, as part of one silhouette).
+   The colours ease in (ease-out) while the arm grows, and ease back (ease-in-out) while it shrinks. */
+#sidebar .ab-chip, #sidebar .ab-chip-name, #sidebar .ab-chip > svg {
+  transition: color .3s cubic-bezier(.65, 0, .35, 1), background-color .3s cubic-bezier(.65, 0, .35, 1), transform var(--fast);
+}
+#sidebar .side-foot.tug-out :is(.ab-chip, .ab-chip-name, .ab-chip > svg) { transition-timing-function: cubic-bezier(.33, 1, .68, 1); }
 #sidebar .side-foot.tug-out .ab-chip { background: var(--tug-fill); color: var(--tug-edge); }
 #sidebar .side-foot.tug-out .ab-chip-name, #sidebar .side-foot.tug-out .ab-chip > svg { color: var(--tug-edge); }
-.tug-layer { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 61; pointer-events: none; overflow: hidden; opacity: 0; transition: opacity .2s ease; }
-.tug-layer.on { opacity: 1; }
+/* the layer's opacity is set by js/tug.js, in step with the eased arm */
+.tug-layer { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 61; pointer-events: none; overflow: hidden; opacity: 0; }
 .tug-ring { fill: none; stroke: var(--tug-edge); stroke-width: calc(var(--tug-w) * 2); }
 .tug-arm-line { fill: var(--tug-edge); stroke: var(--tug-edge); stroke-width: calc(var(--tug-w) * 2); stroke-linejoin: round; }
 .tug-arm-fill { fill: var(--tug-fill); stroke: none; }

@@ -2,7 +2,7 @@
 // The VERSION and ASSETS lines are written by tools/sw_version.py. Do not edit them by hand.
 // Run `python3 tools/sw_version.py` after any change to an app file.
 /* BEGIN GENERATED */
-const VERSION = "53c1979dad";
+const VERSION = "7ea3737205";
 const ASSETS = [
   "./",
   "./index.html",
@@ -10,6 +10,7 @@ const ASSETS = [
   "./css/about.css",
   "./css/app.css",
   "./css/cards.css",
+  "./css/cat.css",
   "./css/content.css",
   "./css/dict.css",
   "./css/home.css",
@@ -17,10 +18,14 @@ const ASSETS = [
   "./css/shell.css",
   "./js/about.js",
   "./js/cards.js",
+  "./js/cat.js",
+  "./js/catart.js",
   "./js/charts.js",
   "./js/data.js",
   "./js/dict.js",
   "./js/dom.js",
+  "./js/fx.js",
+  "./js/greetings.js",
   "./js/home.js",
   "./js/main.js",
   "./js/nav.js",
@@ -36,6 +41,7 @@ const ASSETS = [
   "./js/views.js",
   "./data/dialogues.json",
   "./data/grammar.json",
+  "./data/greetings.json",
   "./data/speeches.json",
   "./data/units.json",
   "./data/vocab_groups.json",
@@ -45,6 +51,8 @@ const ASSETS = [
   "./fonts/Inter-Variable.ttf",
   "./fonts/NotoNastaliqUrdu-Variable.ttf",
   "./icons/apple-touch-icon.png",
+  "./icons/cat/cat-base.png",
+  "./icons/cat/cat-paw.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png"

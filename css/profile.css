@@ -256,8 +256,14 @@ details.sec.me { box-shadow: var(--shadow-card), inset 0 0 0 2px var(--t3-bg); }
   mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
 }
 
-/* ---- Playful touches (js/playful.js): a small self-contained card with one switch ---- */
+/* ---- Playful touches (js/playful.js): a small self-contained card, one switch per feature ---- */
 .pf-play { display: grid; gap: var(--s3); }
+.pf-play > .card-sub { margin: 0; }
+@media (hover: none) and (pointer: coarse) { .pf-play { display: none; }   /* these need a mouse */ }
+.pf-fx-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.pf-fx-list > li { padding: var(--s3) 0; border-top: 1px solid color-mix(in srgb, var(--ink) 9%, transparent); }
+.pf-fx-list > li:first-child { border-top: 0; padding-top: 0; }
+.pf-fx-foot { display: flex; justify-content: flex-end; }
 .pf-toggle { display: flex; align-items: center; gap: var(--s3); justify-content: space-between; }
 .pf-toggle-text { min-width: 0; }
 .pf-toggle-label { font-weight: 600; cursor: pointer; }

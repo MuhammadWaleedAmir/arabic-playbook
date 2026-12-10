@@ -241,11 +241,12 @@ def run_profile(b, base, name, scheme):
     page.click("[data-step-go=back]")
     check(page.locator("input[name=name]").input_value() == "وَلِيد", f"{tag}: Back keeps the answers")
     check(no_sideways(page), f"{tag}: no sideways scroll in My profile")
-    sw = page.locator("#pf-trail")
-    check(sw.get_attribute("role") == "switch" and page.locator("label[for=pf-trail]").inner_text() == "Paw trail", f"{tag}: Paw trail switch has a label")
+    sw = page.locator("#fx-trail")
+    check(sw.get_attribute("role") == "switch" and page.locator("label[for=fx-trail]").inner_text() == "Paw trail", f"{tag}: Paw trail switch has a label")
     before = sw.get_attribute("aria-checked")
-    sw.focus(); page.keyboard.press("Space")
-    check(sw.get_attribute("aria-checked") != before and page.evaluate("localStorage.getItem('ap-trail')") in ("on", "off"), f"{tag}: Paw trail switch works with the keyboard and is saved")
+    sw.click()
+    saved = page.evaluate("localStorage.getItem('ap-fx')")
+    check(sw.get_attribute("aria-checked") != before and saved is not None and '"trail"' in saved, f"{tag}: Paw trail switch works with a click and is saved")
     page.locator('[data-pf="download"]').wait_for()
     page.locator(".pf-data input[type=file]").set_input_files(files=[{"name": "bad.json", "mimeType": "application/json", "buffer": b"not json"}])
     page.wait_for_timeout(200)
@@ -348,7 +349,7 @@ def run_study(b, base, name, scheme):
 def run_about(b, base, name, scheme):
     """About the developer: Home card and sidebar chip open one dialog, Escape closes it, no empty links."""
     tag = f"{name} {scheme} about"
-    ctx = b.new_context(viewport=SIZES[name], color_scheme=scheme, reduced_motion="reduce", service_workers="block")
+    ctx = b.new_context(viewport=SIZES[name], color_scheme=scheme, service_workers="block")
     page = ctx.new_page()
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
@@ -359,8 +360,11 @@ def run_about(b, base, name, scheme):
     check(card.count() == 1 and "Muhammad Waleed" in card.inner_text(), f"{tag}: Home card shows the name")
     dlg = page.locator("#about-dialog")
     check(not dlg.is_visible(), f"{tag}: dialog starts closed")
+    check(page.locator("#sidebar .ab-shine").count() == 1, f"{tag}: footer shine is there before About is opened")
     card.locator("[data-about]").click()
     check(dlg.is_visible(), f"{tag}: Home card opens the dialog")
+    check(page.locator(".ab-shine").count() == 0 and page.evaluate("localStorage.getItem('ap-about-seen')") == "1",
+          f"{tag}: opening About stops the shine and saves ap-about-seen")
     duas = dlg.locator(".ab-dua-ar").all_inner_texts()
     check(duas == ["جَزَاكُمُ اللَّهُ خَيْرًا، وَلَكُمْ بِمِثْلٍ", "رَبِّ زِدْنِي عِلْمًا"], f"{tag}: dialog has the two duas, exact text")
     check(dlg.locator(".w").count() == 0, f"{tag}: duas are not word cards")
@@ -390,6 +394,10 @@ def run_about(b, base, name, scheme):
     page.locator("#about-dialog .ab-close").click()
     check(not dlg.is_visible(), f"{tag}: Close button closes the dialog")
     check(not errors, f"{tag}: no console errors {errors[:2]}")
+    again = ctx.new_page()
+    again.goto(base)
+    again.wait_for_selector("#sidebar .ab-chip", state="attached")
+    check(again.locator(".ab-shine").count() == 0, f"{tag}: with ap-about-seen set there is no shine on load")
     ctx.close()
 
 

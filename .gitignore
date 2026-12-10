@@ -6,3 +6,6 @@ node_modules/
 test-results/
 CLAUDE.md
 .claude/
+
+# private drafts, not shared on GitHub yet
+ideas/

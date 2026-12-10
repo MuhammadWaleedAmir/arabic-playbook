@@ -155,6 +155,44 @@ for g in grammar:
         elif b["type"] not in ("rules", "heading", "note", "group", "table", "examples"):
             err(f"{gid}: unknown block type {b['type']}")
 
+# 5b. greeting lines for the cat friend
+import re as _re
+try:
+    greetings = load("greetings.json")
+except FileNotFoundError:
+    greetings = None
+if greetings:
+    word_ids = {w["id"] for w in words}
+    seen_g = set()
+    for kind in ("greetings", "farewells", "cat_taps"):
+        for g in greetings.get(kind, []):
+            gid = g.get("id", f"{kind}[?]")
+            if kind != "cat_taps":
+                if gid in seen_g:
+                    err(f"greetings: duplicate id {gid}")
+                seen_g.add(gid)
+            ar = g.get("ar", {})
+            if "n" not in ar and not (kind == "cat_taps" and ar):
+                err(f"{gid}: no neutral ('n') Arabic form")
+            for form, text in ar.items():
+                if form not in ("n", "m", "f"):
+                    err(f"{gid}: unknown form {form}")
+                body = text.replace("{name}", "")
+                if _re.search("[\u0621-\u064a]", body) and not any(ch in TASHKEEL for ch in body):
+                    err(f"{gid}: Arabic without vowel marks: {text}")
+            en_all = " ".join(g["en"].values()) if isinstance(g.get("en"), dict) else g.get("en", "")
+            if "{name}" in ar.get("n", "") and "{name}" not in en_all:
+                warn(f"{gid}: the English line has no {{name}}")
+            for l in g.get("lesson", []):
+                for wid in l["words"]:
+                    if wid not in word_ids:
+                        err(f"{gid}: unknown word id {wid}")
+            for e in g.get("extra", []):
+                if not e.get("tr") or not e.get("en"):
+                    err(f"{gid}: extra word {e.get('ar')} needs tr and en")
+            if g.get("check"):
+                warn(f"{gid}: Arabic marked check, Waleed must confirm")
+
 # 6. the service worker cache list and version must match the files
 import subprocess
 sw = subprocess.run([sys.executable, str(Path(__file__).with_name("sw_version.py")), "--check"],

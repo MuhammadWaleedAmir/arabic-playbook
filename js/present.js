@@ -78,6 +78,7 @@ export function presentSpeech(sp) {
   paint();
   dlg.showModal();
   next.focus();
+  document.dispatchEvent(new CustomEvent("catevent", { detail: "speech_done" }));   // the cat cheers (after this closes)
 }
 
 // the button in a speech section

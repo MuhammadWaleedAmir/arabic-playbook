@@ -1,0 +1,885 @@
+{
+ "_about": "Greeting lines for the cat friend. {name} = the learner's name. ar/en: 'n' neutral, 'm' and 'f' are used only when the profile has a gender. 'lesson' phrases are in the word bank (word IDs). 'extra' words are outside the lessons. check:true = Waleed must confirm the Arabic.",
+ "rules": [
+  "Never show the same greeting twice in a row.",
+  "Most specific line wins: events (unit done, first visit) beat streaks, then back-after-days, then holidays and Friday, then the time of day.",
+  "Show one greeting a day on the first visit (the cat peeks in), and after that only on events.",
+  "No name saved: drop 'يَا {name}' and the English '{name}' (the line still reads fine).",
+  "Gender: use 'm' or 'f' only when the profile has a gender. Otherwise use 'n'. If 'n' is missing, skip the line instead of guessing."
+ ],
+ "greetings": [
+  {
+   "id": "g_morning_1",
+   "when": {
+    "part": [
+     "morning"
+    ]
+   },
+   "ar": {
+    "n": "صَبَاحُ الْخَيْرِ يَا {name}!"
+   },
+   "en": "Good morning, {name}!",
+   "cat_reply": {
+    "ar": "صَبَاحُ النُّورِ",
+    "en": "Morning of light (the usual reply)"
+   },
+   "check": true,
+   "extra": [
+    {
+     "ar": "صَبَاحُ الْخَيْرِ",
+     "tr": "ṣabāḥu l-khayr",
+     "en": "good morning"
+    },
+    {
+     "ar": "صَبَاحُ النُّورِ",
+     "tr": "ṣabāḥu n-nūr",
+     "en": "morning of light (the reply)"
+    }
+   ]
+  },
+  {
+   "id": "g_morning_2",
+   "when": {
+    "part": [
+     "morning"
+    ]
+   },
+   "ar": {
+    "n": "صَبَاحُ الْخَيْرِ يَا {name}، هَيَّا بِنَا!"
+   },
+   "en": "Good morning, {name}, let's go!",
+   "check": true,
+   "lesson": [
+    {
+     "ar": "هَيَّا بِنَا",
+     "words": [
+      "w_hayya_bina"
+     ]
+    }
+   ],
+   "extra": [
+    {
+     "ar": "صَبَاحُ الْخَيْرِ",
+     "tr": "ṣabāḥu l-khayr",
+     "en": "good morning"
+    }
+   ]
+  },
+  {
+   "id": "g_morning_3",
+   "when": {
+    "part": [
+     "morning"
+    ]
+   },
+   "ar": {
+    "n": "أَهْلًا وَسَهْلًا يَا {name}! صَبَاحٌ جَمِيلٌ."
+   },
+   "en": "Welcome, {name}! A beautiful morning.",
+   "check": true,
+   "lesson": [
+    {
+     "ar": "أَهْلًا وَسَهْلًا",
+     "words": [
+      "w_ahlan_wa_sahlan"
+     ]
+    },
+    {
+     "ar": "جَمِيلٌ",
+     "words": [
+      "w_jamilun"
+     ]
+    }
+   ],
+   "extra": [
+    {
+     "ar": "صَبَاحٌ",
+     "tr": "ṣabāḥun",
+     "en": "a morning"
+    }
+   ]
+  },
+  {
+   "id": "g_dawn_1",
+   "when": {
+    "part": [
+     "dawn"
+    ]
+   },
+   "ar": {
+    "n": "مَا شَاءَ اللَّهُ يَا {name}! صَبَاحٌ مُبَكِّرٌ.",
+    "m": "مَا شَاءَ اللَّهُ يَا {name}، أَنْتَ مُبَكِّرٌ!",
+    "f": "مَا شَاءَ اللَّهُ يَا {name}، أَنْتِ مُبَكِّرَةٌ!"
+   },
+   "en": "Mashallah, {name}! An early morning.",
+   "check": true,
+   "lesson": [
+    {
+     "ar": "شَاءَ",
+     "words": [
+      "w_shaa"
+     ]
+    },
+    {
+     "ar": "اللَّهُ",
+     "words": [
+      "w_allahu_god"
+     ]
+    }
+   ],
+   "extra": [
+    {
+     "ar": "صَبَاحٌ مُبَكِّرٌ",
+     "tr": "ṣabāḥun mubakkir",
+     "en": "an early morning"
+    },
+    {
+     "ar": "مُبَكِّرٌ",
+     "tr": "mubakkirun",
+     "en": "early"
+    }
+   ]
+  },
+  {
+   "id": "g_midday_1",
+   "when": {
+    "part": [
+     "midday",
+     "afternoon"
+    ]
+   },
+   "ar": {
+    "n": "مَرْحَبًا يَا {name}! كَيْفَ الْحَالُ؟",
+    "m": "مَرْحَبًا يَا {name}! كَيْفَ حَالُكَ؟",
+    "f": "مَرْحَبًا يَا {name}! كَيْفَ حَالُكِ؟"
+   },
+   "en": "Hello, {name}! How are you?",
+   "check": true,
+   "lesson": [
+    {
+     "ar": "مَرْحَبًا",
+     "words": [
+      "w_marhaban"
+     ]
+    },
+    {
+     "ar": "كَيْفَ حَالُكَ",
+     "words": [
+      "w_kayfa_haluka"
+     ]
+    },
+    {
+     "ar": "كَيْفَ حَالُكِ",
+     "words": [
+      "w_kayfa",
+      "w_haluki"
+     ]
+    }
+   ],
+   "extra": [
+    {
+     "ar": "الْحَالُ",
+     "tr": "al-ḥālu",
+     "en": "the condition, how things are"
+    }
+   ]
+  },
+  {
+   "id": "g_midday_2",
+   "when": {
+    "part": [
+     "midday",
+     "afternoon"
+    ]
+   },
+   "ar": {
+    "n": "أَهْلًا وَسَهْلًا يَا {name}! الْجَوُّ جَمِيلٌ الْيَوْمَ."
+   },
+   "en": "Welcome, {name}! The weather is beautiful today.",
+   "check": true,
+   "lesson": [
+    {
+     "ar": "أَهْلًا وَسَهْلًا",
+     "words": [
+      "w_ahlan_wa_sahlan"
+     ]
+    },
+    {
+     "ar": "جَمِيلٌ",
+     "words": [
+      "w_jamilun"
+     ]
+    },
+    {
+     "ar": "الْيَوْمَ",
+     "words": [
+      "w_al_yawma"
+     ]
+    }
+   ],
+   "extra": [
+    {
+     "ar": "الْجَوُّ",
+     "tr": "al-jawwu",
+     "en": "the weather"
+    }
+   ],
+   "note": "Weather line is a joke line. Could be limited to one random day in five."
+  },
+  {
+   "id": "g_midday_3",
+   "when": {
+    "part": [
+     "midday",
+     "afternoon"
+    ]
+   },
+   "ar": {
+    "n": "هَيَّا بِنَا يَا {name}! حَانَ وَقْتُ الدَّرْسِ."
+   },
+   "en": "Come on, {name}! It's lesson time.",
+   "check": true,
+   "lesson": [
+    {
+     "ar": "هَيَّا بِنَا",
+     "words": [
+      "w_hayya_bina"
+     ]
+    },
+    {
+     "ar": "وَقْتِ",
+     "words": [
+      "w_waqti"
+     ]
+    }
+   ],
+   "extra": [
+    {
+     "ar": "حَانَ",
+     "tr": "ḥāna",
+     "en": "has come"
+    },
+    {
+     "ar": "الدَّرْسِ",
+     "tr": "ad-darsi",
+     "en": "the lesson"
+    }
+   ]
+  },
+  {
+   "id": "g_evening_1",
+   "when": {
+    "part": [
+     "evening"
+    ]
+   },
+   "ar": {
+    "n": "مَسَاءُ الْخَيْرِ يَا {name}!"
+   },
+   "en": "Good evening, {name}!",
+   "cat_reply": {
+    "ar": "مَسَاءُ النُّورِ",
+    "en": "Evening of light (the usual reply)"
+   },
+   "check": true,
+   "extra": [
+    {
+     "ar": "مَسَاءُ الْخَيْرِ",
+     "tr": "masāʾu l-khayr",
+     "en": "good evening"
+    },
+    {
+     "ar": "مَسَاءُ النُّورِ",
+     "tr": "masāʾu n-nūr",
+     "en": "evening of light (the reply)"
+    }
+   ]
+  },
+  {
+   "id": "g_evening_2",
+   "when": {
+    "part": [
+     "evening"
+    ]
+   },
+   "ar": {
+    "n": "مَسَاءُ الْخَيْرِ يَا {name}. هَيَّا بِنَا إِلَى الدَّرْسِ!"
+   },
+   "en": "Good evening, {name}. Let's go to the lesson!",
+   "check": true,
+   "lesson": [
+    {
+     "ar": "هَيَّا بِنَا إِلَى",
+     "words": [
+      "w_hayya",
+      "w_bina",
+      "w_ila"
+     ]
+    }
+   ],
+   "extra": [
+    {
+     "ar": "مَسَاءُ الْخَيْرِ",
+     "tr": "masāʾu l-khayr",
+     "en": "good evening"
+    },
+    {
+     "ar": "الدَّرْسِ",
+     "tr": "ad-darsi",
+     "en": "the lesson"
+    }
+   ],
+   "note": "Pattern copied from dialogue line 'هَيَّا بِنَا إِلَى الْمَسْجِدِ'."
+  },
+  {
+   "id": "g_night_1",
+   "when": {
+    "part": [
+     "night"
+    ]
+   },
+   "ar": {
+    "n": "لَيْلَةٌ طَوِيلَةٌ يَا {name}! مِيَاو."
+   },
+   "en": "A long night, {name}! Meow.",
+   "check": true,
+   "extra": [
+    {
+     "ar": "لَيْلَةٌ",
+     "tr": "laylatun",
+     "en": "a night"
+    },
+    {
+     "ar": "طَوِيلَةٌ",
+     "tr": "ṭawīlatun",
+     "en": "long"
+    },
+    {
+     "ar": "مِيَاو",
+     "tr": "miyāw",
+     "en": "meow"
+    }
+   ],
+   "note": "Good for a night worker. Shown only when the profile says the person works at night, or after 10 pm."
+  },
+  {
+   "id": "g_night_2",
+   "when": {
+    "part": [
+     "night"
+    ]
+   },
+   "ar": {
+    "n": "مَسَاءُ الْخَيْرِ يَا {name}. بِالتَّوْفِيقِ فِي الْعَمَلِ اللَّيْلَةَ!",
+    "m": "مَسَاءُ الْخَيْرِ يَا {name}. بِالتَّوْفِيقِ فِي عَمَلِكَ اللَّيْلَةَ!",
+    "f": "مَسَاءُ الْخَيْرِ يَا {name}. بِالتَّوْفِيقِ فِي عَمَلِكِ اللَّيْلَةَ!"
+   },
+   "en": "Good evening, {name}. Good luck with your work tonight!",
+   "needs": [
+    "profile.job or profile.work_from"
+   ],
+   "check": true,
+   "lesson": [
+    {
+     "ar": "بِالتَّوْفِيقِ",
+     "words": [
+      "w_bi_t_tawfiq"
+     ]
+    },
+    {
+     "ar": "الْعَمَلِ",
+     "words": [
+      "w_al_amali"
+     ]
+    }
+   ],
+   "extra": [
+    {
+     "ar": "مَسَاءُ الْخَيْرِ",
+     "tr": "masāʾu l-khayr",
+     "en": "good evening"
+    },
+    {
+     "ar": "اللَّيْلَةَ",
+     "tr": "al-layla",
+     "en": "tonight"
+    }
+   ]
+  },
+  {
+   "id": "g_friday_1",
+   "when": {
+    "weekday": [
+     "friday"
+    ]
+   },
+   "ar": {
+    "n": "جُمُعَةٌ مُبَارَكَةٌ يَا {name}!"
+   },
+   "en": "Blessed Friday, {name}!",
+   "check": true,
+   "lesson": [
+    {
+     "ar": "الْجُمُعَةِ",
+     "words": [
+      "w_al_jumuati"
+     ]
+    }
+   ],
+   "extra": [
+    {
+     "ar": "جُمُعَةٌ مُبَارَكَةٌ",
+     "tr": "jumuʿatun mubāraka",
+     "en": "blessed Friday"
+    }
+   ]
+  },
+  {
+   "id": "g_friday_2",
+   "when": {
+    "weekday": [
+     "friday"
+    ]
+   },
+   "ar": {
+    "n": "الْيَوْمَ الْجُمُعَةُ! أَهْلًا وَسَهْلًا يَا {name}."
+   },
+   "en": "Today is Friday! Welcome, {name}.",
+   "check": true,
+   "lesson": [
+    {
+     "ar": "الْيَوْمَ",
+     "words": [
+      "w_al_yawma"
+     ]
+    },
+    {
+     "ar": "الْجُمُعَةِ",
+     "words": [
+      "w_al_jumuati"
+     ]
+    },
+    {
+     "ar": "أَهْلًا وَسَهْلًا",
+     "words": [
+      "w_ahlan_wa_sahlan"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g_sunday_1",
+   "when": {
+    "weekday": [
+     "sunday"
+    ]
+   },
+   "ar": {
+    "n": "أُسْبُوعٌ جَدِيدٌ يَا {name}! بِالتَّوْفِيقِ."
+   },
+   "en": "A new week, {name}! Good luck.",
+   "check": true,
+   "lesson": [
+    {
+     "ar": "الْأُسْبُوعِ",
+     "words": [
+      "w_al_usbui"
+     ]
+    },
+    {
+     "ar": "بِالتَّوْفِيقِ",
+     "words": [
+      "w_bi_t_tawfiq"
+     ]
+    }
+   ],
+   "extra": [
+    {
+     "ar": "أُسْبُوعٌ جَدِيدٌ",
+     "tr": "usbūʿun jadīd",
+     "en": "a new week"
+    }
+   ]
+  },
+  {
+   "id": "g_ramadan_1",
+   "when": {
+    "hijri_month": [
+     9
+    ]
+   },
+   "ar": {
+    "n": "رَمَضَانُ كَرِيمٌ يَا {name}!"
+   },
+   "en": "Ramadan Kareem, {name}!",
+   "check": true,
+   "extra": [
+    {
+     "ar": "رَمَضَانُ كَرِيمٌ",
+     "tr": "ramaḍānu karīm",
+     "en": "Ramadan Kareem"
+    }
+   ],
+   "note": "Hijri month read in the browser (Intl islamic calendar), works offline. Dates can be off by a day."
+  },
+  {
+   "id": "g_eid_1",
+   "when": {
+    "hijri_day": [
+     [
+      10,
+      1
+     ],
+     [
+      12,
+      10
+     ]
+    ]
+   },
+   "ar": {
+    "n": "عِيدٌ مُبَارَكٌ يَا {name}! كُلُّ عَامٍ وَأَنْتُمْ بِخَيْرٍ.",
+    "m": "عِيدٌ مُبَارَكٌ يَا {name}! كُلُّ عَامٍ وَأَنْتَ بِخَيْرٍ.",
+    "f": "عِيدٌ مُبَارَكٌ يَا {name}! كُلُّ عَامٍ وَأَنْتِ بِخَيْرٍ."
+   },
+   "en": "Blessed Eid, {name}! May every year find you well.",
+   "check": true,
+   "extra": [
+    {
+     "ar": "عِيدٌ مُبَارَكٌ",
+     "tr": "ʿīdun mubārak",
+     "en": "blessed Eid"
+    },
+    {
+     "ar": "كُلُّ عَامٍ وَأَنْتَ بِخَيْرٍ",
+     "tr": "kullu ʿāmin wa anta bi-khayr",
+     "en": "may you be well every year"
+    }
+   ],
+   "note": "Hijri 1 Shawwal and 10 Dhul Hijjah."
+  },
+  {
+   "id": "g_back_1",
+   "when": {
+    "back_after_days_min": 3
+   },
+   "ar": {
+    "n": "مِيَاو! لَقَدْ عَادَ {name}!",
+    "m": "أَهْلًا بِعَوْدَتِكَ يَا {name}!",
+    "f": "أَهْلًا بِعَوْدَتِكِ يَا {name}!"
+   },
+   "en": {
+    "n": "Meow! {name} is back!",
+    "m": "Welcome back, {name}!",
+    "f": "Welcome back, {name}!"
+   },
+   "check": true,
+   "lesson": [
+    {
+     "ar": "أَهْلًا",
+     "words": [
+      "w_ahlan"
+     ]
+    }
+   ],
+   "extra": [
+    {
+     "ar": "عَوْدَتِكَ",
+     "tr": "ʿawdatika",
+     "en": "your return"
+    },
+    {
+     "ar": "عَادَ",
+     "tr": "ʿāda",
+     "en": "came back"
+    },
+    {
+     "ar": "مِيَاو",
+     "tr": "miyāw",
+     "en": "meow"
+    }
+   ],
+   "note": "Never guilt. The cat is just happy."
+  },
+  {
+   "id": "g_back_2",
+   "when": {
+    "back_after_days_min": 7
+   },
+   "ar": {
+    "n": "مِيَاو! اشْتَقْنَا إِلَى {name}!",
+    "m": "اشْتَقْنَا إِلَيْكَ يَا {name}!",
+    "f": "اشْتَقْنَا إِلَيْكِ يَا {name}!"
+   },
+   "en": {
+    "n": "We missed {name}! Meow.",
+    "m": "We missed you, {name}!",
+    "f": "We missed you, {name}!"
+   },
+   "check": true,
+   "extra": [
+    {
+     "ar": "اشْتَقْنَا",
+     "tr": "ishtaqnā",
+     "en": "we missed"
+    },
+    {
+     "ar": "مِيَاو",
+     "tr": "miyāw",
+     "en": "meow"
+    }
+   ]
+  },
+  {
+   "id": "g_streak_3",
+   "when": {
+    "streak_exact": [
+     3
+    ]
+   },
+   "ar": {
+    "n": "ثَلَاثَةُ أَيَّامٍ مُتَتَالِيَةٍ يَا {name}! بِالتَّوْفِيقِ."
+   },
+   "en": "Three days in a row, {name}! Good luck.",
+   "check": true,
+   "lesson": [
+    {
+     "ar": "بِالتَّوْفِيقِ",
+     "words": [
+      "w_bi_t_tawfiq"
+     ]
+    }
+   ],
+   "extra": [
+    {
+     "ar": "ثَلَاثَةُ أَيَّامٍ",
+     "tr": "thalāthatu ayyāmin",
+     "en": "three days"
+    },
+    {
+     "ar": "مُتَتَالِيَةٍ",
+     "tr": "mutatāliyatin",
+     "en": "in a row"
+    }
+   ],
+   "note": "Number 3 to 10 takes the opposite gender (days = masculine, number ends with ة). Ready for 3, 4, 5, 6, 7, 10."
+  },
+  {
+   "id": "g_streak_7",
+   "when": {
+    "streak_exact": [
+     7
+    ]
+   },
+   "ar": {
+    "n": "سَبْعَةُ أَيَّامٍ يَا {name}! مَا شَاءَ اللَّهُ."
+   },
+   "en": "Seven days, {name}! Mashallah.",
+   "check": true,
+   "lesson": [
+    {
+     "ar": "شَاءَ",
+     "words": [
+      "w_shaa"
+     ]
+    }
+   ],
+   "extra": [
+    {
+     "ar": "سَبْعَةُ أَيَّامٍ",
+     "tr": "sabʿatu ayyāmin",
+     "en": "seven days"
+    }
+   ]
+  },
+  {
+   "id": "g_unit_done",
+   "when": {
+    "event": "unit_done"
+   },
+   "ar": {
+    "n": "مَا شَاءَ اللَّهُ يَا {name}! وَحْدَةٌ أُخْرَى.",
+    "m": "مَا شَاءَ اللَّهُ يَا {name}! أَنْهَيْتَ الْوَحْدَةَ.",
+    "f": "مَا شَاءَ اللَّهُ يَا {name}! أَنْهَيْتِ الْوَحْدَةَ."
+   },
+   "en": "Mashallah, {name}! Another unit done.",
+   "check": true,
+   "lesson": [
+    {
+     "ar": "شَاءَ",
+     "words": [
+      "w_shaa"
+     ]
+    }
+   ],
+   "extra": [
+    {
+     "ar": "وَحْدَةٌ أُخْرَى",
+     "tr": "waḥdatun ukhrā",
+     "en": "another unit"
+    },
+    {
+     "ar": "أَنْهَيْتَ",
+     "tr": "anhayta",
+     "en": "you finished"
+    },
+    {
+     "ar": "الْوَحْدَةَ",
+     "tr": "al-waḥdata",
+     "en": "the unit"
+    }
+   ]
+  },
+  {
+   "id": "g_speech_done",
+   "when": {
+    "event": "speech_done"
+   },
+   "ar": {
+    "n": "بِالتَّوْفِيقِ يَا {name}! هَيَّا بِنَا."
+   },
+   "en": "Good luck, {name}! Let's go.",
+   "check": true,
+   "lesson": [
+    {
+     "ar": "بِالتَّوْفِيقِ",
+     "words": [
+      "w_bi_t_tawfiq"
+     ]
+    },
+    {
+     "ar": "هَيَّا بِنَا",
+     "words": [
+      "w_hayya_bina"
+     ]
+    }
+   ],
+   "note": "Shown when the speech presenting mode opens."
+  },
+  {
+   "id": "g_first_visit",
+   "when": {
+    "event": "first_visit"
+   },
+   "ar": {
+    "n": "السَّلَامُ عَلَيْكُمْ! أَهْلًا وَسَهْلًا."
+   },
+   "en": "Peace be upon you! Welcome.",
+   "check": false,
+   "cat_reply": {
+    "ar": "وَعَلَيْكُمُ السَّلَامُ",
+    "en": "And upon you be peace"
+   },
+   "lesson": [
+    {
+     "ar": "السَّلَامُ عَلَيْكُمْ",
+     "words": [
+      "w_as_salamu",
+      "w_alaykum_upon_you"
+     ]
+    },
+    {
+     "ar": "أَهْلًا وَسَهْلًا",
+     "words": [
+      "w_ahlan_wa_sahlan"
+     ]
+    }
+   ]
+  }
+ ],
+ "farewells": [
+  {
+   "id": "f_1",
+   "ar": {
+    "n": "مَعَ السَّلَامَةِ يَا {name}!"
+   },
+   "en": "Goodbye, {name}!",
+   "check": false,
+   "lesson": [
+    {
+     "ar": "مَعَ السَّلَامَةِ",
+     "words": [
+      "w_maa_s_salamah"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f_2",
+   "ar": {
+    "n": "لَيْلَةٌ سَعِيدَةٌ يَا {name}!",
+    "m": "تُصْبِحُ عَلَى خَيْرٍ يَا {name}!",
+    "f": "تُصْبِحِينَ عَلَى خَيْرٍ يَا {name}!"
+   },
+   "en": "Good night, {name}! (said at night)",
+   "when": {
+    "part": [
+     "night"
+    ]
+   },
+   "check": true,
+   "extra": [
+    {
+     "ar": "لَيْلَةٌ سَعِيدَةٌ",
+     "tr": "laylatun saʿīda",
+     "en": "a happy night"
+    },
+    {
+     "ar": "تُصْبِحُ عَلَى خَيْرٍ",
+     "tr": "tuṣbiḥu ʿalā khayr",
+     "en": "good night (said at night)"
+    }
+   ]
+  }
+ ],
+ "cat_taps": [
+  {
+   "ar": {
+    "n": "مِيَاو!"
+   },
+   "en": "Meow!"
+  },
+  {
+   "ar": {
+    "n": "شُكْرًا يَا {name}!"
+   },
+   "en": "Thank you, {name}!",
+   "lesson": [
+    {
+     "ar": "شُكْرًا",
+     "words": [
+      "w_shukran"
+     ]
+    }
+   ]
+  },
+  {
+   "ar": {
+    "n": "هَيَّا بِنَا!"
+   },
+   "en": "Let's go!",
+   "lesson": [
+    {
+     "ar": "هَيَّا بِنَا",
+     "words": [
+      "w_hayya_bina"
+     ]
+    }
+   ]
+  },
+  {
+   "ar": {
+    "m": "تَفَضَّلْ!",
+    "f": "تَفَضَّلِي!"
+   },
+   "en": "Please, go ahead!",
+   "lesson": [
+    {
+     "ar": "تَفَضَّلْ",
+     "words": [
+      "w_tafaddal"
+     ]
+    }
+   ]
+  }
+ ]
+}

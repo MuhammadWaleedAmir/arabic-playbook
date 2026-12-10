@@ -1,52 +1,58 @@
-// Playful touches: the paw trail switch (a small card on My profile) and loading js/pawtrail.js when it is on.
-// PAW_TRAIL is the default. The user's choice is saved as "ap-trail" (on / off).
-// ?trail=on or ?trail=off overrides both for this visit (read once, not saved) until the user flips the switch.
-// Desktop with a mouse only, and never with reduced motion.
+// Playful touches: the settings card on My profile (one switch per feature) and loading js/pawtrail.js when
+// the trail is on. The settings live in js/fx.js; this file only shows them.
 import { h } from "./dom.js";
 import { icon } from "./views.js";
+import { fx } from "./fx.js";
 
-export const PAW_TRAIL = true;
-const KEY = "ap-trail";
 const PAW = "M12 12.5c3 0 5 2.3 5 4.3 0 1.5-1.1 2.4-2.4 2.4-1 0-1.6-.5-2.6-.5s-1.6.5-2.6.5C8.1 19.2 7 18.3 7 16.8c0-2 2-4.3 5-4.3z"
   + "M4.6 11a1.5 1.9 0 1 0 3 0 1.5 1.9 0 1 0-3 0M8.2 7a1.5 1.9 0 1 0 3 0 1.5 1.9 0 1 0-3 0"
   + "M12.8 7a1.5 1.9 0 1 0 3 0 1.5 1.9 0 1 0-3 0M16.4 11a1.5 1.9 0 1 0 3 0 1.5 1.9 0 1 0-3 0";
 
-let override = { on: true, off: false }[new URLSearchParams(location.search).get("trail")] ?? null;
-const fine = matchMedia("(hover: hover) and (pointer: fine)");
-const still = matchMedia("(prefers-reduced-motion: reduce)");
-const saved = () => ({ on: true, off: false }[localStorage.getItem(KEY)] ?? PAW_TRAIL);
-export const trailOn = () => override ?? saved();
-
+// ---- the paw trail: loaded only when it is on ----
 let mod = null;
 export async function applyTrail() {
-  if (trailOn() && fine.matches && !still.matches) {
+  if (fx.get("trail")) {
     mod = mod || await import("./pawtrail.js");
-    mod.start();
+    if (fx.get("trail")) mod.start();      // still on after the load
   } else if (mod) mod.stop();
 }
-fine.addEventListener("change", applyTrail);
-still.addEventListener("change", applyTrail);
+fx.onChange((key) => { if (key === "trail" || key === null) applyTrail(); });
 
-// the card: one row with a label, a hint and a real switch button. Self-contained, easy to move.
+// ---- the card: a list of features, each with a label, a hint and a real switch ----
+const FEATURES = [
+  ["cat", "Cat friend", "A friendly cat peeks in with the greeting. Needs Greetings on."],
+  ["greeting", "Greetings", "A short Arabic greeting once a day, and when you finish a unit or start a speech."],
+  ["footPaw", "Footer paw", "A paw reaches out of the Made by box for your mouse."],
+  ["footShine", "Footer shine", "A soft light sweeps over the footer now and then, until you open About."],
+  ["trail", "Paw trail", "Little paw prints follow your mouse."],
+];
+
 export function playfulCard() {
-  const sw = h("button", {
-    type: "button", role: "switch", id: "pf-trail", class: "pf-switch",
-    "aria-checked": String(trailOn()), "aria-describedby": "pf-trail-hint",
-  }, h("span", { class: "pf-knob", "aria-hidden": "true" }));
-  sw.addEventListener("click", () => {
-    const on = sw.getAttribute("aria-checked") !== "true";
-    sw.setAttribute("aria-checked", String(on));
-    localStorage.setItem(KEY, on ? "on" : "off");
-    override = null;
-    applyTrail();
+  const row = ([key, label, hint]) => {
+    const id = `fx-${key}`;
+    const sw = h("button", { type: "button", role: "switch", id, class: "pf-switch", "data-fx": key, "aria-describedby": `${id}-hint` },
+      h("span", { class: "pf-knob", "aria-hidden": "true" }));
+    return h("li", { class: "pf-toggle" },
+      h("div", { class: "pf-toggle-text" },
+        h("label", { for: id, class: "pf-toggle-label" }, label),
+        h("p", { id: `${id}-hint`, class: "card-sub" }, hint)),
+      sw);
+  };
+  const list = h("ul", { class: "pf-fx-list" }, FEATURES.map(row));
+  const reset = h("button", { type: "button", class: "pill ghost small pf-fx-reset" }, "Reset to defaults");
+  const sync = () => list.querySelectorAll("[data-fx]").forEach((b) => b.setAttribute("aria-checked", String(fx.pref(b.dataset.fx))));
+  sync();
+  fx.onChange(sync);
+  list.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-fx]");
+    if (b) fx.set(b.dataset.fx, b.getAttribute("aria-checked") !== "true");
   });
+  reset.addEventListener("click", () => fx.reset());
   return h("section", { class: "card pf-play", "aria-labelledby": "pf-play-title" },
     h("div", { class: "pf-card-head" },
       h("span", { class: "tile t3", "aria-hidden": "true" }, icon(PAW, "fill-icon")),
-      h("h3", { id: "pf-play-title" }, "Playful touches")),
-    h("div", { class: "pf-toggle" },
-      h("div", { class: "pf-toggle-text" },
-        h("label", { for: "pf-trail", class: "pf-toggle-label" }, "Paw trail"),
-        h("p", { id: "pf-trail-hint", class: "card-sub" }, "Little paw prints follow your mouse. On a computer only.")),
-      sw));
+      h("h3", { id: "pf-play-title" }, "Playful touches (desktop only)")),
+    h("p", { class: "card-sub" }, "These are for computers with a mouse. They turn on or off at once."),
+    list,
+    h("div", { class: "pf-fx-foot" }, reset));
 }
