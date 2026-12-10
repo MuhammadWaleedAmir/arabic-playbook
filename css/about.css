@@ -48,21 +48,82 @@
 .ab-chip > svg { width: 14px; height: 14px; color: var(--t1); flex: none; transition: transform var(--fast); }
 .ab-chip:hover > svg, .ab-chip:focus-visible > svg { transform: translateX(2px); }
 
-/* ---- the tug (js/tug.js): hand and drawn cursor, clipped inside the band, never over the list above ---- */
+/* ---- the shine (default footer effect): a glossy slab sweeps over the whole band, Share included, then rests ~5 s ----
+   It sits on top of everything in the band and blends in, so text stays crisp:
+   dark uses "screen" (lightens, white text stays white), light uses "multiply" (a violet sheen, dark text stays dark). */
+#sidebar .side-foot.shine { overflow: hidden; }
+.side-foot.shine > .ab-foot { position: relative; z-index: 1; }
+.ab-shine {
+  position: absolute; z-index: 3; top: -30%; bottom: -30%; left: 0; width: 46%; pointer-events: none;
+  background: var(--shine-bg); mix-blend-mode: var(--shine-blend);
+  filter: blur(1.5px); transform: translateX(-110%) skewX(-20deg);
+  animation: ab-shine 6.1s cubic-bezier(.35, 0, .65, 1) 1.5s infinite;
+  /* light: a wide soft trail, a violet body, a thin stronger leading edge on the right */
+  --shine-blend: multiply;
+  --shine-bg: linear-gradient(90deg, transparent,
+    color-mix(in srgb, var(--t1) 7%, #fff) 35%, color-mix(in srgb, var(--t1) 16%, #fff) 72%,
+    color-mix(in srgb, var(--t1) 26%, #fff) 84%, color-mix(in srgb, var(--t1) 10%, #fff) 90%, transparent);
+}
+.side-foot.shine-paused .ab-shine { animation-play-state: paused; }
+@keyframes ab-shine {
+  0% { transform: translateX(-110%) skewX(-20deg); }
+  18%, 100% { transform: translateX(235%) skewX(-20deg); }    /* 1.1 s sweep, then a pause */
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ab-shine {
+    --shine-blend: screen;
+    --shine-bg: linear-gradient(90deg, transparent, rgba(255, 255, 255, .08) 30%, rgba(255, 255, 255, .22) 62%,
+      rgba(255, 255, 255, .36) 80%, rgba(255, 255, 255, .6) 85%, rgba(255, 255, 255, .12) 90%, transparent);
+  }
+}
+:root[data-theme="dark"] .ab-shine {
+  --shine-blend: screen;
+  --shine-bg: linear-gradient(90deg, transparent, rgba(255, 255, 255, .08) 30%, rgba(255, 255, 255, .22) 62%,
+    rgba(255, 255, 255, .36) 80%, rgba(255, 255, 255, .6) 85%, rgba(255, 255, 255, .12) 90%, transparent);
+}
+@media (prefers-reduced-motion: reduce) { .ab-shine { display: none; } }
+
+/* ---- the reaching paw (js/tug.js): the "Made by" block, the arm and the paw share one outline and one fill ---- */
+:root {
+  --tug-fill: #fff6ea;      /* cream */
+  --tug-edge: #6b3554;      /* deep violet brown */
+  --tug-bean: #f39a8d;      /* pink beans */
+  --tug-glow: rgb(255 186 110 / .55);
+  --tug-w: 1.4px;
+  --trail-alpha: .6;        /* the paw trail (js/pawtrail.js) uses --tug-bean and this */
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --tug-fill: #f3e8f0; --tug-edge: #8a4f78; --tug-bean: #ec8d8a; --tug-glow: rgb(255 214 170 / .4); --trail-alpha: .85; }
+}
+:root[data-theme="dark"] { --tug-fill: #f3e8f0; --tug-edge: #8a4f78; --tug-bean: #ec8d8a; --tug-glow: rgb(255 214 170 / .4); --trail-alpha: .85; }
 #sidebar .side-foot { overflow: hidden; }
-.tug-wrap { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 2; }
-.tug-hand, .tug-cur { position: absolute; left: 0; top: 0; overflow: visible; }
-.tug-hand { transform-origin: 14px 2px; }
-.tug-line rect { fill: var(--t1); stroke: var(--t1); stroke-width: 2.6; }
-.tug-fill rect { fill: var(--t1-bg); }
-.tug-finger { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .15s ease; }
-.tug-grab .tug-finger { transform: scaleY(.55); }      /* fingers close around the cursor */
-.tug-cur { opacity: 0; }
-.tug-cur path { fill: #111; stroke: #fff; stroke-width: 1.2; stroke-linejoin: round; }
-.tug-cur-on .tug-cur { opacity: 1; }
-/* while the tug plays the real cursor hides, so only the drawn one shows */
-#sidebar .side-foot.tugging, #sidebar .side-foot.tugging * { cursor: none; }
-@media (prefers-reduced-motion: reduce) { .tug-wrap { display: none; } .ab-chip > svg { transition: none; } }
+#sidebar .ab-chip { transition: color var(--fast), background .2s ease; }
+/* during the grab the block takes the paw colours (its outline is drawn by the layer, as part of one silhouette) */
+#sidebar .side-foot.tug-out .ab-chip { background: var(--tug-fill); color: var(--tug-edge); }
+#sidebar .side-foot.tug-out .ab-chip-name, #sidebar .side-foot.tug-out .ab-chip > svg { color: var(--tug-edge); }
+.tug-layer { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 61; pointer-events: none; overflow: hidden; opacity: 0; transition: opacity .2s ease; }
+.tug-layer.on { opacity: 1; }
+.tug-ring { fill: none; stroke: var(--tug-edge); stroke-width: calc(var(--tug-w) * 2); }
+.tug-arm-line { fill: var(--tug-edge); stroke: var(--tug-edge); stroke-width: calc(var(--tug-w) * 2); stroke-linejoin: round; }
+.tug-arm-fill { fill: var(--tug-fill); stroke: none; }
+/* the cat paw: same outline and fill as the arm, pink beans, a soft warm glow */
+.tug-hand-line { filter: drop-shadow(0 0 5px var(--tug-glow)); }
+.tug-hand-line * { fill: var(--tug-edge); stroke: var(--tug-edge); stroke-width: calc(var(--tug-w) * 2 / 1.1); }   /* same visible edge as the arm (paw scale 1.1) */
+.tug-hand-fill * { fill: var(--tug-fill); stroke: none; }   /* the app sets a stroke on every svg */
+.tug-beans * { fill: var(--tug-bean); stroke: none; }
+.tug-squish { transform-origin: 20px 2px; transition: transform .18s ease; }
+.tug-toe { transition: transform .18s ease; }
+/* reaching: toes spread a little. Holding: toes a little closer and the paw presses gently */
+.tug-layer .t0 { transform: translate(-.7px, -.3px); } .tug-layer .t3 { transform: translate(.7px, -.3px); }
+.tug-layer .t1 { transform: translate(-.3px, -.5px); } .tug-layer .t2 { transform: translate(.3px, -.5px); }
+.tug-layer.grab .t0 { transform: translate(.9px, .9px); } .tug-layer.grab .t3 { transform: translate(-.9px, .9px); }
+.tug-layer.grab .t1 { transform: translate(.4px, .7px); } .tug-layer.grab .t2 { transform: translate(-.4px, .7px); }
+.tug-layer.grab .tug-squish { transform: scale(1.04, .95); }
+/* option: a dashed outline like the sketch (only the outer edge of the merged shape shows, the fills cover the rest) */
+.tug-layer.dashed .tug-ring, .tug-layer.dashed .tug-arm-line { stroke-dasharray: 5 4; }
+/* the paw trail (js/pawtrail.js): above the sidebar (same z-index, later in the page), below the footer paw and dialogs */
+.paw-trail { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 60; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .tug-layer, .paw-trail { display: none; } .ab-chip > svg { transition: none; } }
 
 /* ---- Home: last card, one slim muted row with small ghost buttons ---- */
 .about-card {

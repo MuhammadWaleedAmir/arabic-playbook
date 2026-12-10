@@ -2,7 +2,6 @@
 // and one small dialog they both open. Edit ABOUT to change the words or links.
 import { h } from "./dom.js";
 import { icon } from "./views.js";
-import { tug } from "./tug.js";
 
 // ---- edit here. Empty strings are not shown. ----
 export const ABOUT = {
@@ -122,7 +121,6 @@ function dialog() {
 }
 
 // sidebar footer: one quiet row, a "Made by" text link (with a small chevron) and a small Share link.
-// On desktop, a little hand tugs the mouse toward the name (js/tug.js).
 function sideFoot() {
   return h("div", { class: "ab-foot" },
     h("button", { type: "button", class: "ab-chip", "data-about": "", "aria-haspopup": "dialog" },
@@ -140,12 +138,37 @@ export function aboutCard() {
       h("button", { type: "button", class: "pill ghost small", "data-about": "", "aria-haspopup": "dialog" }, "About")));
 }
 
+// ---- the footer band effect ----
+// "shine": a soft light streak sweeps across the band every few seconds (CSS only).
+// "paw": a cat paw on a long arm reaches out of the "Made by" block for the mouse (js/tug.js, desktop only).
+// Change FOOT_EFFECT to switch. To preview without editing, open the app with ?foot=paw or ?foot=shine
+// (read once at start, not saved). Only the chosen effect loads. Both are off with reduced motion.
+const FOOT_EFFECT = "shine";
+const footEffect = () => {
+  const asked = new URLSearchParams(location.search).get("foot");
+  return asked === "paw" || asked === "shine" ? asked : FOOT_EFFECT;
+};
+
+// the shine runs in CSS; this only pauses it while the tab is hidden or the band is off screen
+function shine(band) {
+  band.classList.add("shine");
+  band.prepend(h("span", { class: "ab-shine", "aria-hidden": "true" }));
+  let seen = true;
+  const sync = () => band.classList.toggle("shine-paused", document.hidden || !seen);
+  document.addEventListener("visibilitychange", sync);
+  if ("IntersectionObserver" in window) new IntersectionObserver(([en]) => { seen = en.isIntersecting; sync(); }).observe(band);
+}
+
 export function setupAbout() {
   const band = document.querySelector("#sidebar .side-foot");
   if (band) {
     const row = sideFoot();
     band.append(row);
-    tug(band, row.querySelector(".ab-chip-name"));
+    if (footEffect() === "paw") {
+      import("./tug.js").then(({ tug }) => tug(band, row.querySelector(".ab-chip"), row.querySelector(".ab-foot-share")));
+    } else {
+      shine(band);
+    }
   }
   const dlg = dialog();
   let opener = null;
