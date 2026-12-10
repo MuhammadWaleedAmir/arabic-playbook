@@ -8,6 +8,7 @@ import { buildIndex, setupNav } from "./nav.js";
 import { applySizes } from "./prefs.js";
 import { renderProfile, renderMySpeech, setupProfileCard } from "./profile.js";
 import { setupAbout } from "./about.js";
+import { applyTrail } from "./playful.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -84,6 +85,7 @@ function setupTheme() {
 async function start() {
   setupTheme();
   setupAbout();   // works even if the data does not load
+  applyTrail();   // the paw trail (desktop mouse only), loaded only when it is on
   // any [data-area] button opens that area (nav bars and the Home "Study areas" card)
   document.addEventListener("click", (e) => {
     const b = e.target.closest("button[data-area]");

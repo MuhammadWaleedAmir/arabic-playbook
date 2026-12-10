@@ -9,7 +9,7 @@
 [data-tint="t5"] { --tint: var(--t5); --tint-bg: var(--t5-bg); }
 
 .pf-layout { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); align-items: start; }
-.pf-main, .pf-data, .pf-preview, .pf-read { min-width: 0; }
+.pf-main, .pf-data, .pf-preview, .pf-read, .pf-play { min-width: 0; }
 .pf-layout h3 { font-size: var(--fs-xl); line-height: 1.2; }
 .pf-card-head { display: flex; align-items: center; gap: var(--s3); min-width: 0; }
 .pf-card-head h3 { min-width: 0; }
@@ -231,7 +231,8 @@
 }
 /* desktop: questions on the left, the speech on the right, sticky so it stays in view */
 @media (min-width: 1100px) {
-  .pf-layout { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "main prev" "read prev" "data prev"; }
+  .pf-layout { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "main prev" "read prev" "data prev" "play prev"; }
+  .pf-play { grid-area: play; }
   .pf-main { grid-area: main; }
   .pf-data { grid-area: data; }
   .pf-read { grid-area: read; }
@@ -254,3 +255,22 @@ details.sec.me { box-shadow: var(--shadow-card), inset 0 0 0 2px var(--t3-bg); }
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
   mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
 }
+
+/* ---- Playful touches (js/playful.js): a small self-contained card with one switch ---- */
+.pf-play { display: grid; gap: var(--s3); }
+.pf-toggle { display: flex; align-items: center; gap: var(--s3); justify-content: space-between; }
+.pf-toggle-text { min-width: 0; }
+.pf-toggle-label { font-weight: 600; cursor: pointer; }
+.pf-toggle .card-sub { margin: 2px 0 0; }
+.pf-switch {
+  position: relative; flex: none; width: 52px; height: 32px; padding: 0; border: 0; border-radius: 999px; cursor: pointer;
+  background: color-mix(in srgb, var(--ink) 18%, var(--surface)); transition: background var(--fast);
+}
+.pf-switch[aria-checked="true"] { background: var(--t1); }
+.pf-knob {
+  position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .3); transition: transform var(--fast);
+}
+.pf-switch[aria-checked="true"] .pf-knob { transform: translateX(20px); }
+.pf-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (forced-colors: active) { .pf-switch { border: 2px solid ButtonText; } .pf-knob { background: ButtonText; } }

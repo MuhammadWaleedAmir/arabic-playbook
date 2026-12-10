@@ -5,6 +5,7 @@ import { h } from "./dom.js";
 import { icon, ICON, speechSection } from "./views.js";
 import { tappable } from "./dict.js";
 import { SIZES, getSize, setSize } from "./prefs.js";
+import { playfulCard } from "./playful.js";
 import {
   loadProfile, saveProfile, clearProfile, hasProfile,
   downloadProfile, readProfileFile, HOURS, CHOICES, buildSpeech,
@@ -310,7 +311,7 @@ export function renderProfile(root, data) {
     reading.querySelectorAll(`[data-size^="${kind}:"]`).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
   });
 
-  const layout = h("div", { class: "pf-layout" }, h("div", { class: "pf-main" }, intro, flow), prev, reading, backup);
+  const layout = h("div", { class: "pf-layout" }, h("div", { class: "pf-main" }, intro, flow), prev, reading, backup, playfulCard());
   root.append(hero, layout);
 
   // ---- flow control ----
