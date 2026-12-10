@@ -847,5 +847,805 @@
     "text": "The full male and female switch list."
    }
   ]
+ },
+ {
+  "id": "gr_pronouns",
+  "title": "Detached and attached pronouns",
+  "title_ar": "الضَّمِيرُ الْمُنْفَصِلُ وَالضَّمِيرُ الْمُتَّصِلُ",
+  "unit": 2,
+  "summary": "Detached pronouns stand alone (هُوَ). Attached pronouns join the end of a word (ـهُ).",
+  "source": "understand-arabic.com, Attached and Detached Pronouns (ARIC class notes, part 5)",
+  "blocks": [
+   {
+    "type": "heading",
+    "text": "Detached pronouns (ضَمِيرٌ مُنْفَصِلٌ)"
+   },
+   {
+    "type": "rules",
+    "items": [
+     "A detached pronoun is a separate word: أَنَا, هُوَ, هِيَ, أَنْتَ.",
+     "It is always definite (مَعْرِفَةٌ).",
+     "It is fixed (مَبْنِيٌّ): its ending never changes.",
+     "It is always nominative (مَرْفُوعٌ). It is usually the subject of the sentence."
+    ]
+   },
+   {
+    "type": "heading",
+    "text": "Attached pronouns (ضَمِيرٌ مُتَّصِلٌ)"
+   },
+   {
+    "type": "rules",
+    "items": [
+     "An attached pronoun is joined to the end of another word: ـهُ in كِتَابُهُ (his book).",
+     "It is always definite (مَعْرِفَةٌ) and fixed (مَبْنِيٌّ).",
+     "It is never nominative. It is genitive (مَجْرُورٌ) or accusative (مَنْصُوبٌ).",
+     "It can join a noun, a verb or a particle (a preposition).",
+     "The ـِي of the first person (I, my, me) is called يَاءُ الْمُتَكَلِّمِ."
+    ]
+   },
+   {
+    "type": "heading",
+    "text": "All the pronouns together"
+   },
+   {
+    "type": "table",
+    "headers": [
+     "Who",
+     "Detached",
+     "Attached",
+     "Meaning when attached"
+    ],
+    "rows": [
+     [
+      {
+       "en": "He"
+      },
+      {
+       "ar": "هُوَ"
+      },
+      {
+       "ar": "ـهُ"
+      },
+      {
+       "en": "his, him"
+      }
+     ],
+     [
+      {
+       "en": "They (2, m)"
+      },
+      {
+       "ar": "هُمَا"
+      },
+      {
+       "ar": "ـهُمَا"
+      },
+      {
+       "en": "their, them"
+      }
+     ],
+     [
+      {
+       "en": "They (m)"
+      },
+      {
+       "ar": "هُمْ"
+      },
+      {
+       "ar": "ـهُمْ"
+      },
+      {
+       "en": "their, them"
+      }
+     ],
+     [
+      {
+       "en": "She"
+      },
+      {
+       "ar": "هِيَ"
+      },
+      {
+       "ar": "ـهَا"
+      },
+      {
+       "en": "her"
+      }
+     ],
+     [
+      {
+       "en": "They (2, f)"
+      },
+      {
+       "ar": "هُمَا"
+      },
+      {
+       "ar": "ـهُمَا"
+      },
+      {
+       "en": "their, them"
+      }
+     ],
+     [
+      {
+       "en": "They (f)"
+      },
+      {
+       "ar": "هُنَّ"
+      },
+      {
+       "ar": "ـهُنَّ"
+      },
+      {
+       "en": "their, them"
+      }
+     ],
+     [
+      {
+       "en": "You (m)"
+      },
+      {
+       "ar": "أَنْتَ"
+      },
+      {
+       "ar": "ـكَ"
+      },
+      {
+       "en": "your, you"
+      }
+     ],
+     [
+      {
+       "en": "You (2, m)"
+      },
+      {
+       "ar": "أَنْتُمَا"
+      },
+      {
+       "ar": "ـكُمَا"
+      },
+      {
+       "en": "your, you"
+      }
+     ],
+     [
+      {
+       "en": "You (m, 3 or more)"
+      },
+      {
+       "ar": "أَنْتُمْ"
+      },
+      {
+       "ar": "ـكُمْ"
+      },
+      {
+       "en": "your, you"
+      }
+     ],
+     [
+      {
+       "en": "You (f)"
+      },
+      {
+       "ar": "أَنْتِ"
+      },
+      {
+       "ar": "ـكِ"
+      },
+      {
+       "en": "your, you"
+      }
+     ],
+     [
+      {
+       "en": "You (2, f)"
+      },
+      {
+       "ar": "أَنْتُمَا"
+      },
+      {
+       "ar": "ـكُمَا"
+      },
+      {
+       "en": "your, you"
+      }
+     ],
+     [
+      {
+       "en": "You (f, 3 or more)"
+      },
+      {
+       "ar": "أَنْتُنَّ"
+      },
+      {
+       "ar": "ـكُنَّ"
+      },
+      {
+       "en": "your, you"
+      }
+     ],
+     [
+      {
+       "en": "I"
+      },
+      {
+       "ar": "أَنَا"
+      },
+      {
+       "ar": "ـِي"
+      },
+      {
+       "en": "my, me"
+      }
+     ],
+     [
+      {
+       "en": "We"
+      },
+      {
+       "ar": "نَحْنُ"
+      },
+      {
+       "ar": "ـنَا"
+      },
+      {
+       "en": "our, us"
+      }
+     ]
+    ]
+   },
+   {
+    "type": "heading",
+    "text": "Attached to a noun: it shows who owns it"
+   },
+   {
+    "type": "rules",
+    "items": [
+     "When the pronoun joins a noun, the noun is مُضَافٌ and the pronoun is مُضَافٌ إِلَيْهِ.",
+     "The pronoun is always مَجْرُورٌ here. Example: كِتَابُ مُحَمَّدٍ (Muhammad's book), كِتَابُهُ (his book).",
+     "The round ة (تَاءٌ مَرْبُوطَةٌ) becomes an open ت before the pronoun: سَيَّارَةٌ becomes سَيَّارَتُهُ.",
+     "Before ـِي (my), the last letter of the noun takes kasra: كِتَابٌ becomes كِتَابِي."
+    ]
+   },
+   {
+    "type": "table",
+    "headers": [
+     "Pronoun",
+     "كِتَابٌ (book)",
+     "سَيَّارَةٌ (car)"
+    ],
+    "rows": [
+     [
+      {
+       "en": "his"
+      },
+      {
+       "ar": "كِتَابُهُ"
+      },
+      {
+       "ar": "سَيَّارَتُهُ"
+      }
+     ],
+     [
+      {
+       "en": "their (2)"
+      },
+      {
+       "ar": "كِتَابُهُمَا"
+      },
+      {
+       "ar": "سَيَّارَتُهُمَا"
+      }
+     ],
+     [
+      {
+       "en": "their (m)"
+      },
+      {
+       "ar": "كِتَابُهُمْ"
+      },
+      {
+       "ar": "سَيَّارَتُهُمْ"
+      }
+     ],
+     [
+      {
+       "en": "her"
+      },
+      {
+       "ar": "كِتَابُهَا"
+      },
+      {
+       "ar": "سَيَّارَتُهَا"
+      }
+     ],
+     [
+      {
+       "en": "their (f)"
+      },
+      {
+       "ar": "كِتَابُهُنَّ"
+      },
+      {
+       "ar": "سَيَّارَتُهُنَّ"
+      }
+     ],
+     [
+      {
+       "en": "your (m)"
+      },
+      {
+       "ar": "كِتَابُكَ"
+      },
+      {
+       "ar": "سَيَّارَتُكَ"
+      }
+     ],
+     [
+      {
+       "en": "your (2)"
+      },
+      {
+       "ar": "كِتَابُكُمَا"
+      },
+      {
+       "ar": "سَيَّارَتُكُمَا"
+      }
+     ],
+     [
+      {
+       "en": "your (m, 3 or more)"
+      },
+      {
+       "ar": "كِتَابُكُمْ"
+      },
+      {
+       "ar": "سَيَّارَتُكُمْ"
+      }
+     ],
+     [
+      {
+       "en": "your (f)"
+      },
+      {
+       "ar": "كِتَابُكِ"
+      },
+      {
+       "ar": "سَيَّارَتُكِ"
+      }
+     ],
+     [
+      {
+       "en": "your (f, 3 or more)"
+      },
+      {
+       "ar": "كِتَابُكُنَّ"
+      },
+      {
+       "ar": "سَيَّارَتُكُنَّ"
+      }
+     ],
+     [
+      {
+       "en": "my"
+      },
+      {
+       "ar": "كِتَابِي"
+      },
+      {
+       "ar": "سَيَّارَتِي"
+      }
+     ],
+     [
+      {
+       "en": "our"
+      },
+      {
+       "ar": "كِتَابُنَا"
+      },
+      {
+       "ar": "سَيَّارَتُنَا"
+      }
+     ]
+    ]
+   },
+   {
+    "type": "heading",
+    "text": "Special nouns: أَبٌ (father) and أَخٌ (brother)"
+   },
+   {
+    "type": "rules",
+    "items": [
+     "These two nouns add an extra و before the pronoun: أَبُوهُ (his father), أَخُوهُ (his brother).",
+     "The same happens with a name: أَبُو مُحَمَّدٍ (Muhammad's father).",
+     "The extra و does not come before ـِي (my): أَبِي, أَخِي.",
+     "There are 4 nouns like this. The other two come in a later lesson."
+    ]
+   },
+   {
+    "type": "table",
+    "headers": [
+     "Pronoun",
+     "أَبٌ (father)",
+     "أَخٌ (brother)"
+    ],
+    "rows": [
+     [
+      {
+       "en": "his"
+      },
+      {
+       "ar": "أَبُوهُ"
+      },
+      {
+       "ar": "أَخُوهُ"
+      }
+     ],
+     [
+      {
+       "en": "their (2)"
+      },
+      {
+       "ar": "أَبُوهُمَا"
+      },
+      {
+       "ar": "أَخُوهُمَا"
+      }
+     ],
+     [
+      {
+       "en": "their (m)"
+      },
+      {
+       "ar": "أَبُوهُمْ"
+      },
+      {
+       "ar": "أَخُوهُمْ"
+      }
+     ],
+     [
+      {
+       "en": "her"
+      },
+      {
+       "ar": "أَبُوهَا"
+      },
+      {
+       "ar": "أَخُوهَا"
+      }
+     ],
+     [
+      {
+       "en": "your (m)"
+      },
+      {
+       "ar": "أَبُوكَ"
+      },
+      {
+       "ar": "أَخُوكَ"
+      }
+     ],
+     [
+      {
+       "en": "your (m, 3 or more)"
+      },
+      {
+       "ar": "أَبُوكُمْ"
+      },
+      {
+       "ar": "أَخُوكُمْ"
+      }
+     ],
+     [
+      {
+       "en": "your (f)"
+      },
+      {
+       "ar": "أَبُوكِ"
+      },
+      {
+       "ar": "أَخُوكِ"
+      }
+     ],
+     [
+      {
+       "en": "my"
+      },
+      {
+       "ar": "أَبِي"
+      },
+      {
+       "ar": "أَخِي"
+      }
+     ],
+     [
+      {
+       "en": "our"
+      },
+      {
+       "ar": "أَبُونَا"
+      },
+      {
+       "ar": "أَخُونَا"
+      }
+     ]
+    ]
+   },
+   {
+    "type": "heading",
+    "text": "Attached to a preposition: عَنْ، إِلَى، لِ، بِ"
+   },
+   {
+    "type": "rules",
+    "items": [
+     "After a preposition, the attached pronoun is مَجْرُورٌ, because the preposition (حَرْفُ جَرٍّ) pulls it.",
+     "إِلَى and عَلَى: the ى becomes يْ before the pronoun: إِلَى becomes إِلَيْهِ.",
+     "After ـيْ or ـِ, ـهُ becomes ـهِ, and ـهُمْ becomes ـهِمْ: إِلَيْهِ, بِهِ, بِهِمْ.",
+     "لِ gets fatha before a pronoun: لَهُ, لَكَ, لَنَا. With ـِي it keeps kasra: لِي.",
+     "إِلَى + ـِي = إِلَيَّ, and عَنْ + ـِي = عَنِّي."
+    ]
+   },
+   {
+    "type": "table",
+    "headers": [
+     "Pronoun",
+     "عَنْ",
+     "إِلَى",
+     "لِ",
+     "بِ"
+    ],
+    "rows": [
+     [
+      {
+       "en": "him"
+      },
+      {
+       "ar": "عَنْهُ"
+      },
+      {
+       "ar": "إِلَيْهِ"
+      },
+      {
+       "ar": "لَهُ"
+      },
+      {
+       "ar": "بِهِ"
+      }
+     ],
+     [
+      {
+       "en": "them (m)"
+      },
+      {
+       "ar": "عَنْهُمْ"
+      },
+      {
+       "ar": "إِلَيْهِمْ"
+      },
+      {
+       "ar": "لَهُمْ"
+      },
+      {
+       "ar": "بِهِمْ"
+      }
+     ],
+     [
+      {
+       "en": "her"
+      },
+      {
+       "ar": "عَنْهَا"
+      },
+      {
+       "ar": "إِلَيْهَا"
+      },
+      {
+       "ar": "لَهَا"
+      },
+      {
+       "ar": "بِهَا"
+      }
+     ],
+     [
+      {
+       "en": "you (m)"
+      },
+      {
+       "ar": "عَنْكَ"
+      },
+      {
+       "ar": "إِلَيْكَ"
+      },
+      {
+       "ar": "لَكَ"
+      },
+      {
+       "ar": "بِكَ"
+      }
+     ],
+     [
+      {
+       "en": "you (f)"
+      },
+      {
+       "ar": "عَنْكِ"
+      },
+      {
+       "ar": "إِلَيْكِ"
+      },
+      {
+       "ar": "لَكِ"
+      },
+      {
+       "ar": "بِكِ"
+      }
+     ],
+     [
+      {
+       "en": "me"
+      },
+      {
+       "ar": "عَنِّي"
+      },
+      {
+       "ar": "إِلَيَّ"
+      },
+      {
+       "ar": "لِي"
+      },
+      {
+       "ar": "بِي"
+      }
+     ],
+     [
+      {
+       "en": "us"
+      },
+      {
+       "ar": "عَنَّا"
+      },
+      {
+       "ar": "إِلَيْنَا"
+      },
+      {
+       "ar": "لَنَا"
+      },
+      {
+       "ar": "بِنَا"
+      }
+     ]
+    ]
+   },
+   {
+    "type": "heading",
+    "text": "Attached to a verb: it is the object"
+   },
+   {
+    "type": "rules",
+    "items": [
+     "On a verb, the attached pronoun is the object: سَأَلَنَا (he asked us), أَعْطَتْنِي (she gave me).",
+     "Before ـِي on a verb, a ن joins in to protect the verb: أَعْطَتْنِي, حَدِّثْنِي."
+    ]
+   },
+   {
+    "type": "examples",
+    "title": "From your lessons",
+    "items": [
+     {
+      "from": "d02:13",
+      "ar": "هَذَا أَخِي. هُوَ مُدَرِّسٌ.",
+      "en": "This is my brother. He is a teacher.",
+      "words": [
+       "w_hadha",
+       "w_akhi",
+       "w_huwa",
+       "w_mudarrisun"
+      ]
+     },
+     {
+      "from": "d02:16",
+      "ar": "أَهْلًا وَسَهْلًا. هَذِهِ أُخْتِي. هِيَ طَبِيبَةٌ.",
+      "en": "Welcome. This is my sister. She is a doctor.",
+      "words": [
+       "w_ahlan",
+       "w_wa_sahlan",
+       "w_hadhihi",
+       "w_ukhti",
+       "w_hiya",
+       "w_tabibatun"
+      ]
+     },
+     {
+      "from": "d01:3",
+      "ar": "اِسْمِي أَحْمَد، مَا اسْمُكَ؟",
+      "en": "My name is Ahmad. What is your name?",
+      "words": [
+       "w_ismi",
+       "w_ahmad",
+       "w_ma",
+       "w_ismuka"
+      ]
+     },
+     {
+      "from": "d04:33",
+      "ar": "هَذَا وَالِدُهُ عَبْدُ الله.",
+      "en": "This is his father Abdullah.",
+      "words": [
+       "w_hadha",
+       "w_waliduhu",
+       "w_abdu",
+       "w_llah"
+      ]
+     },
+     {
+      "from": "d04:32",
+      "ar": "صَلَّى اللهُ عَلَيْهِ وَسَلَّم.",
+      "en": "Peace and blessings be upon him.",
+      "words": [
+       "w_salla",
+       "w_allahu",
+       "w_alayhi",
+       "w_wa_sallam"
+      ]
+     },
+     {
+      "from": "d12:126",
+      "ar": "قَالَتْ لِي أُمِّي: بِالتَّوْفِيقِ يَا سَمِير.",
+      "en": "My mother said to me: good luck, O Samir.",
+      "words": [
+       "w_qalat",
+       "w_li",
+       "w_ummi",
+       "w_bi_t_tawfiq",
+       "w_ya",
+       "w_samir"
+      ]
+     },
+     {
+      "from": "d12:122",
+      "ar": "أَعْطَتْنِي أُمِّي حَقِيبَةً جَدِيدَةً.",
+      "en": "My mother gave me a new bag.",
+      "words": [
+       "w_atatni",
+       "w_ummi",
+       "w_haqibatan",
+       "w_jadidatan"
+      ]
+     },
+     {
+      "from": "d12:156",
+      "ar": "سَأَلَنَا الْمُعَلِّمُ أَسْئِلَةً سَهْلَةً.",
+      "en": "The teacher asked us easy questions.",
+      "words": [
+       "w_saalana",
+       "w_al_muallimu",
+       "w_asilatan",
+       "w_sahlatan"
+      ]
+     },
+     {
+      "from": "d05:58",
+      "ar": "هَيَّا بِنَا إِلَى المَسْجِدِ.",
+      "en": "Let's go to the mosque.",
+      "words": [
+       "w_hayya",
+       "w_bina",
+       "w_ila",
+       "w_al_masjidi"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "group",
+    "group": "g02",
+    "text": "The pronouns from your lessons are in the vocabulary table."
+   },
+   {
+    "type": "note",
+    "check": true,
+    "text": "The last rule (the extra ن before ـِي on a verb) is not on the source slides. It is the standard rule from the lessons' examples. Please check it with your teacher."
+   }
+  ]
  }
 ]

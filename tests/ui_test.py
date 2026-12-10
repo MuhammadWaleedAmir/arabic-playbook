@@ -142,7 +142,7 @@ def run(b, base, name, scheme):
     # Grammar: 7 topics, collapsed, rules and examples drawn from data, example words match
     area(page, "grammar")
     gsecs = page.locator("#grammar details.sec")
-    check(gsecs.count() == 7, f"{tag}: 7 grammar topics")
+    check(gsecs.count() == 8, f"{tag}: 8 grammar topics")
     check(page.locator("#grammar details.sec[open]").count() == 0, f"{tag}: grammar collapsed by default")
     page.locator("#grammar details.sec > summary").first.click()
     check(gsecs.first.locator(".gr-rules li").count() >= 4, f"{tag}: grammar rules are shown")
