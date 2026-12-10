@@ -23,8 +23,6 @@ export const ABOUT = {
   ],
   shareLine: "Sharing the app with a friend who is learning Arabic is a gift too.",
   // the Share button and the Home card
-  shareTitle: "Know someone learning Arabic?",
-  shareText: "Send them this app. It is free, has no ads, and works with no internet after the first visit.",
   shareMessage: "A free Arabic study app for Al-Arabiyya Bayna Yadayka students. No ads, works offline.",
   github: "https://github.com/MuhammadWaleedAmir/arabic-playbook",
   email: "",
@@ -66,16 +64,6 @@ export async function shareApp() {
 }
 export const shareButton = (cls = "", label = "Share this app") =>
   h("button", { type: "button", class: `pill share-btn ${cls}`, "data-share": "" }, icon(PATH.share), h("span", { class: "share-label" }, label));
-
-// the Home card: a clear call to share
-export function shareCard() {
-  return h("section", { class: "card share-card", "aria-labelledby": "share-card-title" },
-    h("span", { class: "share-icon", "aria-hidden": "true" }, icon(PATH.share)),
-    h("div", { class: "ab-card-text" },
-      h("h2", { id: "share-card-title" }, ABOUT.shareTitle),
-      h("p", { class: "ab-muted" }, ABOUT.shareText)),
-    shareButton());
-}
 
 // a link only when its value is set
 function links() {
@@ -132,33 +120,26 @@ function dialog() {
   return dlg;
 }
 
-// the chip in the sidebar footer: avatar, name, short role
-export function aboutChip() {
-  return h("button", { type: "button", class: "ab-chip", "data-about": "", "aria-haspopup": "dialog" },
-    avatar(),
-    h("span", { class: "ab-chip-text" },
-      h("span", { class: "ab-chip-kicker" }, "Made by"),
-      h("span", { class: "ab-chip-name" }, ABOUT.name),
-      h("span", { class: "ab-chip-role" }, ABOUT.role)),
-    icon(PATH.chev));
+// sidebar footer: one quiet row, a "Made by" text link and a small Share link
+function sideFoot() {
+  return h("div", { class: "ab-foot" },
+    h("button", { type: "button", class: "ab-chip", "data-about": "", "aria-haspopup": "dialog" },
+      h("span", { class: "ab-chip-kicker" }, "Made by "), h("span", { class: "ab-chip-name" }, ABOUT.name)),
+    h("button", { type: "button", class: "ab-foot-share", "data-share": "" }, icon(PATH.share),
+      h("span", { class: "share-label" }, "Share")));
 }
 
-// the card at the bottom of Home
+// the card at the end of Home: one slim, muted row with small Share and About buttons
 export function aboutCard() {
   return h("section", { class: "card about-card", "aria-labelledby": "about-card-title" },
-    avatar("lg"),
-    h("div", { class: "ab-card-text" },
-      h("p", { class: "ab-kicker" }, "About the developer"),
-      h("h2", { id: "about-card-title" }, ABOUT.name),
-      h("p", { class: "ab-muted" }, `${ABOUT.roleLong}. A student of Arabic who built this app from his own notes.`),
-      ABOUT.duas[0] && h("p", { class: "ab-card-dua" },
-        h("span", { class: "ab-card-dua-ar", lang: "ar", dir: "rtl" }, ABOUT.duas[0].ar), " ",
-        h("span", { class: "ab-muted" }, ABOUT.duas[0].en))),
-    h("button", { type: "button", class: "pill ghost", "data-about": "", "aria-haspopup": "dialog" }, "About", icon(PATH.chev)));
+    h("p", { class: "ab-card-text", id: "about-card-title" }, "Arabic Playbook is free and works offline. Made by ", h("span", { class: "ab-card-name" }, ABOUT.name), "."),
+    h("div", { class: "ab-card-actions" },
+      h("button", { type: "button", class: "pill ghost small", "data-share": "" }, icon(PATH.share), h("span", { class: "share-label" }, "Share")),
+      h("button", { type: "button", class: "pill ghost small", "data-about": "", "aria-haspopup": "dialog" }, "About")));
 }
 
 export function setupAbout() {
-  document.querySelector("#sidebar .side-foot")?.append(shareButton("wide"), aboutChip());
+  document.querySelector("#sidebar .side-foot")?.append(sideFoot());
   const dlg = dialog();
   let opener = null;
   document.addEventListener("click", async (e) => {

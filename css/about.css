@@ -1,4 +1,4 @@
-/* About the developer: "Made by" chip in the sidebar footer, card at the bottom of Home, small dialog.
+/* About the developer: a quiet "Made by" row in the sidebar footer, a slim card at the end of Home, small dialog.
    Uses the tokens in app.css. */
 
 .ab-avatar {
@@ -16,24 +16,30 @@
   background: var(--surface); border-top: 1px solid var(--line);
 }
 .side-foot:empty { display: none; }
-.ab-chip {
-  display: flex; align-items: center; gap: var(--s3); width: 100%; min-height: 56px; padding: 6px var(--s3) 6px 6px;
-  border: 0; border-radius: var(--r2); background: none; color: var(--ink); text-align: left;
-  transition: background var(--fast);
+/* one quiet row: "Made by" text link on the left, a small Share link on the right */
+.ab-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); flex-wrap: wrap; }
+.ab-chip, .ab-foot-share {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 40px; min-width: 0; padding: 0 var(--s2); margin: 0 calc(-1 * var(--s2));
+  border: 0; border-radius: var(--r2); background: none; color: var(--muted); font-size: var(--fs-xs); text-align: left;
+  transition: color var(--fast), background var(--fast);
 }
-.ab-chip:hover { background: var(--surface-2); }
-.ab-chip-text { flex: 1; min-width: 0; display: grid; line-height: 1.25; }
-.ab-chip-kicker { font-size: var(--fs-xs); color: var(--muted); }
-.ab-chip-name { font-weight: 600; font-size: var(--fs-sm); }
-.ab-chip-role { font-size: var(--fs-xs); color: var(--muted); }
-.ab-chip-name, .ab-chip-role { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ab-chip > svg { width: 18px; height: 18px; color: var(--muted); }
+.ab-foot-share { margin: 0; }
+.ab-chip { flex-wrap: wrap; column-gap: .3em; }
+.ab-chip:hover, .ab-foot-share:hover { color: var(--ink); background: var(--surface-2); }
+.ab-chip-kicker { white-space: pre; }
+.ab-chip-name { font-weight: 500; }
+.ab-foot-share svg { width: 14px; height: 14px; }
 
-/* ---- Home card: last in the bento, one slim row ---- */
-.about-card { order: 10; display: flex; align-items: center; gap: var(--s4); flex-wrap: wrap; }
-.ab-card-text { flex: 1 1 14rem; min-width: 0; display: grid; gap: 2px; }
-.ab-card-text h2 { font-size: var(--fs-lg); line-height: 1.25; }
-.about-card .pill svg { width: 16px; height: 16px; }
+/* ---- Home: last card, one slim muted row with small ghost buttons ---- */
+.about-card {
+  order: 10; display: flex; align-items: center; justify-content: space-between; gap: var(--s2) var(--s4); flex-wrap: wrap;
+  padding-block: var(--s3); background: var(--surface-2); box-shadow: none;
+}
+.ab-card-text { flex: 1 1 16rem; min-width: 0; margin: 0; color: var(--muted); font-size: var(--fs-sm); }
+.ab-card-name { color: var(--ink); font-weight: 500; }
+.ab-card-actions { display: flex; gap: var(--s2); flex-wrap: wrap; }
+.pill.small { min-height: var(--tap, 44px); padding: 0 14px; font-size: var(--fs-sm); }
+.pill.small svg { width: 15px; height: 15px; }
 @media (min-width: 700px) { .about-card { grid-column: 1 / -1; } }
 
 /* ---- the dialog ---- */
@@ -62,9 +68,6 @@
 .ab-duas ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
 .ab-dua { padding: var(--s3) var(--s4); border-radius: var(--r2); background: var(--surface-2); text-align: center; }
 .ab-dua-ar { font-size: var(--ar-md); line-height: 1.8; }
-/* Home card: first dua on one line (wraps on phones) */
-.ab-card-dua { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--s3); margin-top: var(--s1); }
-.ab-card-dua-ar { font-size: var(--ar-sm); line-height: 1.7; }
 /* narrow card or big text: name goes under the avatar, close stays top right */
 .ab-body { container-type: inline-size; }
 @container (max-width: 17rem) {
@@ -74,13 +77,7 @@
   .ab-who { order: 2; flex-basis: 100%; }
 }
 
-/* ---- Share: a filled button in the sidebar footer, a card on Home, a row in the dialog ---- */
+/* ---- Share: a row in the dialog (small links in the sidebar and on Home) ---- */
 .share-btn svg { width: 18px; height: 18px; }
-.share-btn.wide { width: 100%; justify-content: center; margin-bottom: var(--s2); min-height: 48px; }
-.share-card { order: 9; display: flex; align-items: center; gap: var(--s4); flex-wrap: wrap; background: var(--t3-bg, var(--surface-2)); }
-.share-card h2 { font-size: var(--fs-lg); line-height: 1.25; }
-.share-icon { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--surface); color: var(--ink); }
-.share-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-@media (min-width: 700px) { .share-card { grid-column: 1 / -1; } }
 .ab-share { display: flex; align-items: center; gap: var(--s3); flex-wrap: wrap; }
 .ab-share p { margin: 0; flex: 1 1 12rem; }

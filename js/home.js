@@ -6,7 +6,7 @@ import { secId, icon, ICON } from "./views.js";
 import { flower, updateFlower, activity, streak, dayKey } from "./charts.js";
 import { lookedCount } from "./dict.js";
 import { answeredSteps } from "./profile.js";
-import { aboutCard, shareCard } from "./about.js";
+import { aboutCard } from "./about.js";
 import { startedCount } from "./srs.js";
 
 const KIND = { vocab: "Words", practice: "Dialogue", speech: "Speech", grammar: "Grammar" };
@@ -147,7 +147,6 @@ export function renderHome(root, data, items) {
         stat("t3", ICON.flame, "streak-count", "days in a row", "streak-delta")),
       unitsCard(data, items),
       trendsCard(),
-      shareCard(),
       aboutCard()));
 
   $("#word-count", root).textContent = data.words.length.toLocaleString("en");
