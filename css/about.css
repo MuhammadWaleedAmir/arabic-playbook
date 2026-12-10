@@ -5,9 +5,7 @@
   flex: none; display: grid; place-items: center; width: max(40px, 2.9em); height: max(40px, 2.9em); border-radius: 50%;
   background: var(--t1-bg); color: var(--t1); font-weight: 600; font-size: var(--fs-sm); letter-spacing: .02em;
 }
-.ab-avatar.lg { width: max(52px, 3.2em); height: max(52px, 3.2em); font-size: var(--fs-md); }
 .ab-muted { color: var(--muted); font-size: var(--fs-sm); }
-.ab-kicker { color: var(--muted); font-size: var(--fs-xs); font-weight: 500; }
 
 /* ---- sidebar footer: stays in view at the bottom while the unit list scrolls ---- */
 .side-foot {
@@ -17,18 +15,54 @@
 }
 .side-foot:empty { display: none; }
 /* one quiet row: "Made by" text link on the left, a small Share link on the right */
-.ab-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); flex-wrap: wrap; }
+.ab-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); }
 .ab-chip, .ab-foot-share {
   display: inline-flex; align-items: center; gap: 6px; min-height: 40px; min-width: 0; padding: 0 var(--s2); margin: 0 calc(-1 * var(--s2));
   border: 0; border-radius: var(--r2); background: none; color: var(--muted); font-size: var(--fs-xs); text-align: left;
   transition: color var(--fast), background var(--fast);
 }
-.ab-foot-share { margin: 0; }
+.ab-chip { margin-right: 0; flex: 0 1 auto; }   /* the name wraps before Share is pushed out */
 .ab-chip { flex-wrap: wrap; column-gap: .3em; }
-.ab-chip:hover, .ab-foot-share:hover { color: var(--ink); background: var(--surface-2); }
+.ab-chip:hover { color: var(--ink); background: color-mix(in srgb, var(--t1-bg) 70%, transparent); }
 .ab-chip-kicker { white-space: pre; }
-.ab-chip-name { font-weight: 500; }
+.ab-chip-name { font-weight: 600; color: var(--ink); }
 .ab-foot-share svg { width: 14px; height: 14px; }
+/* a soft violet band: tinted top fading into the card, a thin violet line on top, Share as a small tinted pill.
+   The band stays opaque, because the unit list scrolls under it. */
+#sidebar .side-foot {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--t1-bg) 75%, var(--surface)), var(--surface) 140%);
+  border-top: 1px solid color-mix(in srgb, var(--t1) 30%, transparent);
+}
+.ab-foot-share {
+  flex: none; margin: 0; min-height: 32px; padding: 0 10px; border-radius: 99px; font-weight: 500;
+  color: var(--t1); background: var(--surface); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--t1) 28%, transparent);
+}
+.ab-foot-share:hover { color: var(--t1); background: var(--t1-bg); }
+@media (pointer: coarse) { .ab-foot-share { min-height: 40px; } }
+
+/* hover or keyboard focus: the band brightens, the name gets an underline, the chevron nudges */
+#sidebar .side-foot:has(.ab-foot:hover), #sidebar .side-foot:has(:focus-visible) {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--t1-bg) 100%, var(--surface)), var(--surface) 160%);
+}
+.ab-chip:hover .ab-chip-name, .ab-chip:focus-visible .ab-chip-name { text-decoration: underline; text-decoration-color: var(--t1); text-underline-offset: 3px; }
+.ab-chip > svg { width: 14px; height: 14px; color: var(--t1); flex: none; transition: transform var(--fast); }
+.ab-chip:hover > svg, .ab-chip:focus-visible > svg { transform: translateX(2px); }
+
+/* ---- the tug (js/tug.js): hand and drawn cursor, clipped inside the band, never over the list above ---- */
+#sidebar .side-foot { overflow: hidden; }
+.tug-wrap { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 2; }
+.tug-hand, .tug-cur { position: absolute; left: 0; top: 0; overflow: visible; }
+.tug-hand { transform-origin: 14px 2px; }
+.tug-line rect { fill: var(--t1); stroke: var(--t1); stroke-width: 2.6; }
+.tug-fill rect { fill: var(--t1-bg); }
+.tug-finger { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .15s ease; }
+.tug-grab .tug-finger { transform: scaleY(.55); }      /* fingers close around the cursor */
+.tug-cur { opacity: 0; }
+.tug-cur path { fill: #111; stroke: #fff; stroke-width: 1.2; stroke-linejoin: round; }
+.tug-cur-on .tug-cur { opacity: 1; }
+/* while the tug plays the real cursor hides, so only the drawn one shows */
+#sidebar .side-foot.tugging, #sidebar .side-foot.tugging * { cursor: none; }
+@media (prefers-reduced-motion: reduce) { .tug-wrap { display: none; } .ab-chip > svg { transition: none; } }
 
 /* ---- Home: last card, one slim muted row with small ghost buttons ---- */
 .about-card {
@@ -42,42 +76,59 @@
 .pill.small svg { width: 15px; height: 15px; }
 @media (min-width: 700px) { .about-card { grid-column: 1 / -1; } }
 
-/* ---- the dialog ---- */
+/* ---- the dialog: sticky header, then sections with small labels ---- */
 .ab-dialog {
-  width: min(440px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0;
+  width: min(480px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0;
   border-radius: var(--r-card); background: var(--surface); color: var(--ink); box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
   overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
 }
 .ab-dialog::backdrop { background: rgba(5, 5, 8, .55); backdrop-filter: blur(3px); }
 .ab-dialog[open] { animation: ab-in .18s cubic-bezier(.2, .7, .3, 1); }
 @keyframes ab-in { from { opacity: 0; transform: translateY(8px) scale(.98); } }
-.ab-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); padding: var(--pad); overflow-wrap: break-word; }
-.ab-head { display: flex; align-items: center; gap: var(--s3); }
-.ab-who { flex: 1; min-width: 0; }
-.ab-who h2 { font-size: var(--fs-xl); line-height: 1.2; }
-.ab-close { align-self: flex-start; background: var(--surface-2); box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .ab-dialog[open] { animation: none; } }
+
+/* header: avatar, name, one-line role, close. Stays at the top while the body scrolls */
+.ab-head {
+  position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: var(--s3);
+  padding: var(--s4) var(--s4) var(--s3) var(--pad); background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.ab-who { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.ab-who h2 { font-size: var(--fs-lg); line-height: 1.2; letter-spacing: -.01em; }
+.ab-who .ab-muted { line-height: 1.3; }
+.ab-close { flex: none; align-self: center; width: var(--tap); height: var(--tap); background: var(--surface-2); box-shadow: none; border-radius: 50%; }
+.ab-close:hover { background: var(--surface-3); }
+.ab-close:focus-visible { outline: 2px solid color-mix(in srgb, var(--t1) 55%, transparent); outline-offset: 1px; border-radius: 50%; }
 .ab-close svg { width: 18px; height: 18px; }
-.ab-bio { display: grid; gap: var(--s2); max-width: 60ch; }
-.ab-support { padding: var(--s3) var(--s4); border-radius: var(--r2); background: var(--surface-2); display: grid; gap: var(--s2); }
+
+.ab-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); padding: var(--s4) var(--pad) var(--pad); overflow-wrap: break-word; }
+.ab-sec { display: grid; gap: var(--s2); min-width: 0; }
+.ab-label { font-size: var(--fs-xs); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--t1); }
+.ab-story p { max-width: 58ch; line-height: 1.6; }
+
+/* actions: two equal buttons, the note under them */
+.ab-btns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--s2); }
+.ab-btns .pill { width: 100%; white-space: normal; text-align: center; padding: 8px 16px; }
+.ab-btns .ghost { background: var(--surface-2); box-shadow: none; }
+.ab-btns svg { width: 18px; height: 18px; flex: none; }
+.ab-note { text-align: center; }
+
+.ab-support { padding: var(--s3) var(--s4); border-radius: var(--r2); background: var(--surface-2); }
 .ab-support ul { margin: 0; padding-left: var(--s5); display: grid; gap: 4px; }
-.ab-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s2); }
-.ab-links .pill { white-space: normal; text-align: left; }
-.ab-links svg { width: 18px; height: 18px; }
-.ab-duas { display: grid; gap: var(--s3); }
-.ab-duas h3 { font-size: var(--fs-lg); line-height: 1.3; }
-.ab-duas ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
-.ab-dua { padding: var(--s3) var(--s4); border-radius: var(--r2); background: var(--surface-2); text-align: center; }
-.ab-dua-ar { font-size: var(--ar-md); line-height: 1.8; }
-/* narrow card or big text: name goes under the avatar, close stays top right */
-.ab-body { container-type: inline-size; }
-@container (max-width: 17rem) {
-  .ab-head { flex-wrap: wrap; }
-  .ab-avatar { order: 0; }
-  .ab-close { order: 1; margin-left: auto; }
+
+/* duas: one framed section, two matching cards */
+.ab-duas { padding: var(--s4); border-radius: var(--r2); background: color-mix(in srgb, var(--t1-bg) 55%, var(--surface)); }
+.ab-duas ul { list-style: none; margin: var(--s1) 0 0; padding: 0; display: grid; gap: var(--s2); }
+.ab-dua { display: grid; gap: 2px; padding: var(--s3) var(--s4); border-radius: var(--r2); background: var(--surface); text-align: center; }
+.ab-dua-ar { font-size: var(--ar-md); line-height: 1.9; }
+.ab-dua-en { color: var(--muted); font-size: var(--fs-sm); line-height: 1.45; }
+
+/* narrow dialog or big text: the name goes under the avatar, close stays top right */
+.ab-dialog { container-type: inline-size; }
+@container (max-width: 19rem) {
+  .ab-head { flex-wrap: wrap; position: static; }   /* a tall header would eat the screen, so it scrolls away */
+  .ab-close { margin-left: auto; align-self: flex-start; }
   .ab-who { order: 2; flex-basis: 100%; }
 }
 
 /* ---- Share: a row in the dialog (small links in the sidebar and on Home) ---- */
 .share-btn svg { width: 18px; height: 18px; }
-.ab-share { display: flex; align-items: center; gap: var(--s3); flex-wrap: wrap; }
-.ab-share p { margin: 0; flex: 1 1 12rem; }

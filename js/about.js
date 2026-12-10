@@ -2,6 +2,7 @@
 // and one small dialog they both open. Edit ABOUT to change the words or links.
 import { h } from "./dom.js";
 import { icon } from "./views.js";
+import { tug } from "./tug.js";
 
 // ---- edit here. Empty strings are not shown. ----
 export const ABOUT = {
@@ -65,24 +66,21 @@ export async function shareApp() {
 export const shareButton = (cls = "", label = "Share this app") =>
   h("button", { type: "button", class: `pill share-btn ${cls}`, "data-share": "" }, icon(PATH.share), h("span", { class: "share-label" }, label));
 
-// a link only when its value is set
+// links only when their value is set
 function links() {
-  const list = [
+  return [
     ABOUT.github && { href: ABOUT.github, label: "Project on GitHub", d: PATH.code },
     ABOUT.linkedin && { href: ABOUT.linkedin, label: "LinkedIn", d: PATH.link },
     ABOUT.email && { href: `mailto:${ABOUT.email}`, label: "Email", d: PATH.mail },
     ABOUT.showSupport && ABOUT.supportUrl && { href: ABOUT.supportUrl, label: "Support the work", d: PATH.heart },
-  ].filter(Boolean);
-  if (!list.length) return null;
-  return h("ul", { class: "ab-links" }, list.map((l) => h("li", {},
-    h("a", { class: "pill ghost", href: l.href, target: "_blank", rel: "noopener" }, icon(l.d), l.label,
-      h("span", { class: "sr-only" }, " (opens in a new tab)")))));
+  ].filter(Boolean).map((l) => h("a", { class: "pill ghost", href: l.href, target: "_blank", rel: "noopener" }, icon(l.d), l.label,
+    h("span", { class: "sr-only" }, " (opens in a new tab)")));
 }
 
 function supportNote() {
   if (!ABOUT.showSupport) return null;
   const s = ABOUT.support;
-  return h("div", { class: "ab-support" },
+  return h("section", { class: "ab-sec ab-support", "aria-label": "Support" },
     h("p", {}, s.lead),
     h("ul", {}, s.ways.map((w) => h("li", {}, w))),
     ABOUT.supportUrl && h("p", { class: "ab-muted" }, s.money));
@@ -91,40 +89,44 @@ function supportNote() {
 // plain text on purpose: the duas are not word cards
 function duaPart() {
   if (!ABOUT.duas.length) return null;
-  return h("section", { class: "ab-duas", "aria-labelledby": "about-duas" },
-    h("h3", { id: "about-duas" }, ABOUT.duaTitle),
-    ABOUT.duaIntro && h("p", {}, ABOUT.duaIntro),
+  return h("section", { class: "ab-sec ab-duas", "aria-labelledby": "about-duas" },
+    h("h3", { class: "ab-label", id: "about-duas" }, ABOUT.duaTitle),
+    ABOUT.duaIntro && h("p", { class: "ab-muted" }, ABOUT.duaIntro),
     h("ul", {}, ABOUT.duas.map((d) => h("li", { class: "ab-dua" },
       h("p", { class: "ab-dua-ar", lang: "ar", dir: "rtl" }, d.ar),
-      h("p", { class: "ab-muted" }, d.en)))),
-    null);
+      h("p", { class: "ab-dua-en" }, d.en)))));
 }
 
 const avatar = (cls = "") => h("span", { class: `ab-avatar ${cls}`, "aria-hidden": "true" }, ABOUT.initials);
 
+// header (sticky on phones), my story, actions, support (when on), duas
 function dialog() {
-  const dlg = h("dialog", { class: "ab-dialog", id: "about-dialog", "aria-labelledby": "about-title" }, h("div", { class: "ab-body" },
-    h("div", { class: "ab-head" },
-      avatar("lg"),
+  const dlg = h("dialog", { class: "ab-dialog", id: "about-dialog", "aria-labelledby": "about-title" },
+    h("header", { class: "ab-head" },
+      avatar(),
       h("div", { class: "ab-who" },
-        h("p", { class: "ab-kicker" }, "About the developer"),
         h("h2", { id: "about-title" }, ABOUT.name),
-        h("p", { class: "ab-muted" }, ABOUT.roleLong)),
+        h("p", { class: "ab-muted" }, ABOUT.role)),
       h("button", { type: "button", class: "icon-btn ab-close", "aria-label": "Close" }, icon(PATH.close))),
-    h("div", { class: "ab-bio" }, ABOUT.bio.map((p) => h("p", {}, p))),
-    h("div", { class: "ab-share" }, shareButton(), h("p", { class: "ab-muted" }, ABOUT.shareLine)),
-    supportNote(),
-    links(),
-    duaPart()));
+    h("div", { class: "ab-body" },
+      h("section", { class: "ab-sec ab-story", "aria-labelledby": "about-story" },
+        h("h3", { class: "ab-label", id: "about-story" }, "My story"),
+        ABOUT.bio.map((p) => h("p", {}, p))),
+      h("section", { class: "ab-sec ab-actions", "aria-label": "Share and links" },
+        h("div", { class: "ab-btns" }, shareButton(), links()),
+        h("p", { class: "ab-muted ab-note" }, ABOUT.shareLine)),
+      supportNote(),
+      duaPart()));
   document.body.append(dlg);
   return dlg;
 }
 
-// sidebar footer: one quiet row, a "Made by" text link and a small Share link
+// sidebar footer: one quiet row, a "Made by" text link (with a small chevron) and a small Share link.
+// On desktop, a little hand tugs the mouse toward the name (js/tug.js).
 function sideFoot() {
   return h("div", { class: "ab-foot" },
     h("button", { type: "button", class: "ab-chip", "data-about": "", "aria-haspopup": "dialog" },
-      h("span", { class: "ab-chip-kicker" }, "Made by "), h("span", { class: "ab-chip-name" }, ABOUT.name)),
+      h("span", { class: "ab-chip-kicker" }, "Made by "), h("span", { class: "ab-chip-name" }, ABOUT.name), icon(PATH.chev)),
     h("button", { type: "button", class: "ab-foot-share", "data-share": "" }, icon(PATH.share),
       h("span", { class: "share-label" }, "Share")));
 }
@@ -139,7 +141,12 @@ export function aboutCard() {
 }
 
 export function setupAbout() {
-  document.querySelector("#sidebar .side-foot")?.append(sideFoot());
+  const band = document.querySelector("#sidebar .side-foot");
+  if (band) {
+    const row = sideFoot();
+    band.append(row);
+    tug(band, row.querySelector(".ab-chip-name"));
+  }
   const dlg = dialog();
   let opener = null;
   document.addEventListener("click", async (e) => {
