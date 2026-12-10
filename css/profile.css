@@ -1,59 +1,121 @@
-/* My profile: intro card, the step by step questions, live speech preview, backup card.
-   Also the "Make your own speech" card at the top of Speeches. Uses the tokens in app.css. */
+/* My profile: header card, step cards, the step by step questions, live speech preview, reading size, backup.
+   Also the "Make your own speech" card at the top of Speeches and the ring on the sidebar avatar. Uses the tokens in app.css.
+   Each step has a tint (t1 to t5). --tint and --tint-bg carry it into chips, the progress bar and the step tile. */
+
+[data-tint="t1"] { --tint: var(--t1); --tint-bg: var(--t1-bg); }
+[data-tint="t2"] { --tint: var(--t2); --tint-bg: var(--t2-bg); }
+[data-tint="t3"] { --tint: var(--t3); --tint-bg: var(--t3-bg); }
+[data-tint="t4"] { --tint: var(--t4); --tint-bg: var(--t4-bg); }
+[data-tint="t5"] { --tint: var(--t5); --tint-bg: var(--t5-bg); }
 
 .pf-layout { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); align-items: start; }
-.pf-main, .pf-data, .pf-preview { min-width: 0; }
+.pf-main, .pf-data, .pf-preview, .pf-read { min-width: 0; }
 .pf-layout h3 { font-size: var(--fs-xl); line-height: 1.2; }
+.pf-card-head { display: flex; align-items: center; gap: var(--s3); min-width: 0; }
+.pf-card-head h3 { min-width: 0; }
 
-/* intro */
-.pf-intro { display: grid; gap: var(--s3); justify-items: start; }
-.pf-lead { max-width: 60ch; }
-.pf-steps-list { margin: 0; padding: 0 0 0 var(--s5); display: grid; gap: 4px; color: var(--muted); }
-.pf-steps-list strong { color: var(--ink); font-weight: 500; }
+/* ---- header card: avatar ring, hello, three numbers ---- */
+.pf-hero {
+  display: grid; gap: var(--s5); margin: var(--s2) 0 12px; position: relative; overflow: hidden;
+  background: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--t1-bg) 85%, transparent), transparent 60%), var(--surface);
+}
+.pf-me { display: flex; align-items: center; gap: var(--s4) var(--s5); flex-wrap: wrap; min-width: 0; }
+.pf-hello { flex: 1 1 14rem; min-width: 0; }
+.pf-hello h2 { margin: 0; font-size: var(--fs-2xl); line-height: 1.1; letter-spacing: -.03em; overflow-wrap: anywhere; }
+.pf-arname { font-size: var(--ar-md); line-height: 1.5; color: var(--t1); text-align: left; overflow-wrap: anywhere; }
+.pf-arname:empty { display: none; }
+.pf-line { flex: 1 1 100%; }
+/* the avatar: a violet ring fills a quarter for every answered step */
+.pf-avatar {
+  --pct: 0; flex: none; display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%;
+  background: conic-gradient(var(--ring) calc(var(--pct) * 1%), var(--ring-track) 0);
+  transition: background var(--fast);
+}
+.pf-avatar > span {
+  display: grid; place-items: center; width: calc(100% - 14px); height: calc(100% - 14px); border-radius: 50%;
+  background: var(--surface); box-shadow: inset 0 0 0 5px var(--t1-bg);
+  color: var(--t1); font-size: 36px; font-weight: 600;   /* px: the letter must fit the ring at 200% text */ letter-spacing: -.02em;
+}
+.pf-stats { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); }
+.pf-stat { display: flex; flex-direction: column; gap: 2px; padding: var(--s3) var(--s4) var(--s4); border-radius: var(--r2); background: var(--surface-2); min-width: 0; }
+.pf-stat .tile { width: 32px; height: 32px; border-radius: 10px; margin-bottom: var(--s2); }
+.pf-stat .tile svg { width: 16px; height: 16px; }
+.pf-stat .stat-num { font-size: clamp(1.75rem, 6vw, 2.25rem); font-weight: 500; line-height: 1.05; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.pf-stat .stat-cap { color: var(--muted); font-size: var(--fs-sm); line-height: 1.3; }
+
+/* ---- intro: four step cards and the start button ---- */
+.pf-intro { display: grid; gap: var(--s4); container-type: inline-size; }
+.pf-intro, .pf-flow, .pf-preview, .pf-read, .pf-data, .pf-hero { grid-template-columns: minmax(0, 1fr); }
+.pf-intro-head { display: grid; gap: 4px; }
+.pf-stepcards { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+.pf-stepcard {
+  display: flex; align-items: center; gap: var(--s3); width: 100%; min-height: 72px; padding: var(--s3);
+  border: 1px solid var(--line); border-radius: var(--r2); background: var(--surface); color: var(--ink); text-align: left;
+  transition: border-color var(--fast), box-shadow var(--fast), transform var(--fast);
+}
+.pf-stepcard:hover { border-color: var(--tint); box-shadow: var(--shadow-lift); transform: translateY(-1px); }
+.pf-stepcard-text { flex: 1; min-width: 0; display: grid; line-height: 1.3; }
+.pf-stepcard-title { font-weight: 600; }
+.pf-stepcard-sub { color: var(--muted); font-size: var(--fs-sm); }
+.pf-state { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--surface-2); }
+.pf-state svg { width: 15px; height: 15px; stroke-width: 2.6; }
+.pf-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dot-off); }
+.pf-stepcard.is-done { background: color-mix(in srgb, var(--tint-bg) 45%, var(--surface)); }
+.pf-stepcard.is-done .pf-state { background: var(--t5); color: var(--surface); }
+.pf-start-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s4); }
 .pf-sum:empty { display: none; }
+.pf-start { min-height: 52px; padding: 0 26px; font-size: var(--fs-md); white-space: normal; max-width: 100%; }
 .pf-start .fill-icon { width: 14px; height: 14px; }
 
-/* flow head: progress dots, "Step 2 of 5", close */
-.pf-flow { display: grid; gap: var(--s2); }
-.pf-flow-head { display: flex; align-items: center; gap: var(--s3); }
-.pf-prog { flex: 1; display: flex; align-items: center; gap: var(--s3); flex-wrap: wrap; min-width: 0; }
-.pf-dots { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.pf-dots li span { display: block; width: 10px; height: 10px; border-radius: var(--r3); background: var(--dot-off); transition: width var(--fast), background var(--fast); }
-.pf-dots li.past span { background: var(--accent); }
-.pf-dots li.now span { width: 28px; background: var(--ink); }
-.pf-count { color: var(--muted); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
-.pf-close { background: var(--surface-2); box-shadow: none; }
-.pf-close svg { width: 18px; height: 18px; }
-.pf-title { margin-top: var(--s2); }
+/* ---- the questions ---- */
+.pf-flow { display: grid; gap: var(--s3); }   /* --tint comes from data-tint, set per step */
+.pf-flow-head { display: flex; align-items: center; gap: var(--s3); min-width: 0; }
+.pf-steptile { width: 52px; height: 52px; border-radius: 16px; }
+.pf-steptile svg { width: 24px; height: 24px; }
+.pf-flow-text { flex: 1; min-width: 0; }
+.pf-count { color: var(--tint); font-size: var(--fs-sm); font-weight: 600; font-variant-numeric: tabular-nums; }
+.pf-title { font-size: var(--fs-xl); line-height: 1.2; }
 .pf-title:focus { outline: none; }
 .pf-title:focus-visible { outline: 2px solid var(--accent); }
+.pf-close { flex: none; width: var(--tap); height: var(--tap); border: 0; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); color: var(--ink); box-shadow: none; }
+.pf-close svg { width: 18px; height: 18px; }
+/* progress: five segments, done and current in the step's colour */
+.pf-prog { min-width: 0; }
+.pf-dots { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.pf-dots li { flex: 1; }
+.pf-dots li span { display: block; height: 6px; border-radius: var(--r3); background: var(--dot-off); transition: background var(--fast); }
+.pf-dots li.past span { background: color-mix(in srgb, var(--tint) 55%, var(--dot-off)); }
+.pf-dots li.now span { background: var(--tint); }
+.pf-stepsub { margin-top: -2px; }
 
-/* questions */
 .pf-form { margin-top: var(--s2); }
-.pf-pane { display: grid; gap: var(--s4); }
+.pf-pane { display: grid; gap: var(--s3); }
+.pf-pane.pf-enter { animation: pf-in .28s cubic-bezier(.2, .7, .3, 1); }
+@keyframes pf-in { from { opacity: 0; transform: translateX(14px); } }
 .pf-group { min-width: 0; margin: 0; padding: var(--s3) var(--s4) var(--s4); border: 0; border-radius: var(--r2); background: var(--surface-2); }
-.pf-group legend { float: left; width: 100%; margin-bottom: var(--s2); padding: 0; font-weight: 500; }
+.pf-group legend { float: left; width: 100%; margin-bottom: var(--s2); padding: 0; font-weight: 600; }
 .pf-group legend + * { clear: left; }
 .pf-hint { color: var(--muted); font-size: var(--fs-sm); font-weight: 400; }
 .pf-group > .pf-hint { margin: -4px 0 var(--s2); }
 
-/* radio and checkbox chips: big tap targets, the solid pill is the chosen one */
+/* radio and checkbox chips: big tap targets, the chosen one takes the step's colour and a filled mark */
 .ch-row { display: flex; flex-wrap: wrap; gap: var(--s2); }
-.ch { position: relative; display: inline-flex; }
+.ch { position: relative; display: inline-flex; max-width: 100%; }
 .ch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .ch span {
-  display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap); padding: 4px 18px; border-radius: var(--r3);
+  display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 4px 18px 4px 14px; border-radius: var(--r3);
   background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong); font-size: var(--fs-sm); font-weight: 500; line-height: 1.25;
   transition: background var(--fast), color var(--fast), box-shadow var(--fast);
 }
-.ch input[type="checkbox"] + span::before {
-  content: ""; width: 14px; height: 14px; border-radius: 5px; box-shadow: inset 0 0 0 1.5px currentColor; flex: none;
-}
-.ch input[type="checkbox"]:checked + span::before { background: currentColor; box-shadow: inset 0 0 0 3px var(--pill-bg), inset 0 0 0 10px var(--pill-ink); }
-.ch:hover span { box-shadow: inset 0 0 0 1px var(--ink); }
-.ch input:checked + span { background: var(--pill-bg); color: var(--pill-ink); box-shadow: none; }
+.ch span::before { content: ""; flex: none; width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--line-strong); transition: box-shadow var(--fast), background var(--fast); }
+.ch input[type="checkbox"] + span::before { border-radius: 5px; }
+.ch:hover span { box-shadow: inset 0 0 0 1px var(--tint); }
+.ch input:checked + span { background: var(--tint-bg); color: var(--ink); box-shadow: inset 0 0 0 2px var(--tint); }
+.ch input:checked + span::before { background: var(--tint); box-shadow: inset 0 0 0 3px var(--tint-bg); }
+.ch input[type="checkbox"]:checked + span::before { box-shadow: none; background: var(--tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 8.5 2.5 2.5L12 5.5'/%3E%3C/svg%3E") center / 100% no-repeat; }
 .ch input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
 .ch input[value=""]:not(:checked) + span { color: var(--muted); }
+.ch input[value=""] + span::before { display: none; }
 
 /* text fields: Arabic is big, right to left; English next to it */
 .pf-pair { display: grid; gap: var(--s3); grid-template-columns: minmax(0, 1fr); }
@@ -64,8 +126,8 @@
   background: var(--surface); color: var(--ink); font: inherit; transition: border-color var(--fast), box-shadow var(--fast);
 }
 .pf-field input:hover, .pf-field select:hover { border-color: var(--muted); }
-.pf-field input:focus, .pf-field select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
-.pf-field input.pf-ar { min-height: 60px; font-family: var(--ar-font); font-size: var(--ar-sm); line-height: 1.6; text-align: right; }
+.pf-field input:focus, .pf-field select:focus { outline: none; border-color: var(--tint); box-shadow: 0 0 0 4px var(--tint-bg); }
+.pf-field input.pf-ar { min-height: 64px; font-family: var(--ar-font); font-size: var(--ar-sm); line-height: 1.6; text-align: right; }
 .pf-field select {
   appearance: none; -webkit-appearance: none; padding-right: 44px; font-size: var(--fs-sm); font-weight: 500;
   background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238a93a3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 18px center;
@@ -73,39 +135,88 @@
 .pf-time { display: grid; gap: var(--s3); grid-template-columns: minmax(0, 1fr); }
 .pf-prayers { display: grid; gap: var(--s3); grid-template-columns: minmax(0, 1fr); }
 
-/* Back | gap | Skip, Next */
-.pf-nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-top: var(--s4); }
+/* Back | gap | Skip for now, Next. Sticks to the bottom so Skip is always in reach (above the phone bar). */
+.pf-nav {
+  position: sticky; z-index: 5; bottom: calc(var(--bar-h) + 18px + env(safe-area-inset-bottom, 0px));
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin: var(--s3) calc(var(--s2) * -1) 0; padding: var(--s2);
+  border-radius: calc(var(--r2) + 4px); background: color-mix(in srgb, var(--surface) 86%, transparent);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 0 0 1px var(--line), 0 10px 30px -16px rgba(0, 0, 0, .35);
+}
 .pf-gap { flex: 1; }
 .pf-nav .pill:disabled { opacity: .4; cursor: default; }
-.pf-nav [data-step-go="next"] { min-width: 112px; }
-.pf-done { font-size: var(--fs-lg); }
+.pf-nav .pill svg { width: 16px; height: 16px; stroke-width: 2.2; }
+.pf-next { min-width: 112px; padding: 0 16px 0 22px; }
+@media (min-width: 900px) { .pf-nav { bottom: 16px; } }
+/* narrow phones: Back shows only its arrow so the three buttons fit on one row */
+@media (max-width: 439px) {
+  .pf-back { width: var(--tap); padding: 0; }
+  .pf-back-text { display: none; }
+  .pf-skip { padding: 0 16px; }
+}
 
-.pf-actions { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s3); }
-.pf-actions .pill { white-space: normal; text-align: left; }
+/* last step: a calm "saved" card */
+.pf-done { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s4); padding: var(--s4); border-radius: var(--r2); background: var(--t5-bg); }
+.pf-done > div { flex: 1 1 14rem; min-width: 0; }
+.pf-done .tile { background: var(--surface); }
+.pf-done-title { font-size: var(--fs-lg); font-weight: 600; }
+.pf-done .card-sub { color: var(--ink); opacity: .8; }
+
+/* ---- backup: small secondary actions ---- */
+.pf-data { display: grid; gap: var(--s3); }
+.pf-actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.pf-actions .pill { white-space: normal; text-align: left; max-width: 100%; }
+.pf-actions .pill svg { width: 18px; height: 18px; }
 .pf-file { cursor: pointer; }
 .pf-data:focus-within .pf-file:has(+ input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
-.pill.danger { color: var(--bad); }
-.pf-data { display: grid; gap: var(--s2); }
+.pill.danger { color: var(--bad); background: none; box-shadow: inset 0 0 0 1px var(--line); margin-left: auto; }
 .pf-msg { font-size: var(--fs-sm); color: var(--accent); }
 .pf-msg:empty { display: none; }
 .pf-msg.bad { color: var(--bad); }
 
-/* live preview: numbered English + big Arabic */
-.pf-preview .card-head { margin-bottom: var(--s2); }
-.pf-preview .card-sub { margin-bottom: var(--s3); }
+/* ---- live preview: numbered English + big Arabic, words from your answers in violet ---- */
+.pf-preview { display: grid; gap: var(--s3); }
+.pf-prev-head { display: flex; align-items: center; gap: var(--s3); min-width: 0; }
+.pf-prev-title { min-width: 0; }
+.pf-key { font-size: var(--fs-sm); color: var(--muted); }
+.pf-swatch { display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 4px; vertical-align: -1px; background: var(--t1-bg); box-shadow: inset 0 0 0 1.5px var(--t1); }
+.pf-empty { display: flex; align-items: center; gap: var(--s3); padding: var(--s3) var(--s4); border-radius: var(--r2); border: 1.5px dashed var(--line-strong); color: var(--muted); font-size: var(--fs-sm); }
+.pf-empty svg { color: var(--t1); }
 .pf-sents { margin: 0; padding: 0; list-style: none; counter-reset: s; }
 .pf-sents li { counter-increment: s; position: relative; padding: var(--s3) 0 var(--s3) 40px; border-top: 1px solid var(--line); }
 .pf-sents li:first-child { border-top: 0; }
 .pf-sents li::before {
   content: counter(s); position: absolute; left: 0; top: var(--s3); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px;
-  background: var(--t3-bg); color: var(--t3); font-size: var(--fs-xs); font-weight: 600; font-variant-numeric: tabular-nums;
+  background: var(--surface-2); color: var(--muted); font-size: var(--fs-xs); font-weight: 600; font-variant-numeric: tabular-nums;
 }
+.pf-sents li.is-mine::before { background: var(--t1-bg); color: var(--t1); }
 .pf-en { font-size: var(--fs-sm); color: var(--muted); }
-.pf-arline { margin-top: 2px; direction: rtl; text-align: right; font-size: var(--ar-sm); line-height: 1.9; overflow-wrap: break-word; color: var(--ink); }
+.pf-arline { margin-top: 2px; direction: rtl; text-align: right; font-size: var(--ar-sm); line-height: 2; overflow-wrap: break-word; color: var(--ink); }
+.pf-arline .pf-slot { color: var(--t1); background: color-mix(in srgb, var(--t1-bg) 80%, transparent); border-radius: 8px; padding: 0 .12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* ---- reading size: live sample, then two segmented controls ---- */
+.pf-read { display: grid; gap: var(--s3); }
+.pf-read .pf-size { display: grid; gap: var(--s2); }
+.pf-size-label { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.pf-glyph { display: grid; place-items: center; min-width: 30px; height: 30px; padding: 0 6px; border-radius: 9px; background: var(--surface-2); font-size: var(--fs-sm); font-weight: 600; color: var(--muted); }
+.pf-glyph[lang="ar"] { font-size: 1.2rem; line-height: 1; padding-bottom: 4px; }
+.pf-read .seg { flex-wrap: wrap; justify-self: start; max-width: 100%; }
+.pf-sample { padding: var(--s4) var(--s5); border-radius: var(--r2); display: grid; gap: var(--s2); background: var(--surface-2); box-shadow: inset 4px 0 0 var(--t4); }
+.pf-sample p { margin: 0; }
+.pf-sample .arabic-answer { overflow-wrap: break-word; }
 
 /* phones: the preview shows under the intro, or at the last step of the questions */
 @media (max-width: 1099px) {
   .pf-layout.flow-open:not(.at-end) .pf-preview { display: none; }
+}
+@media (max-width: 559px) {
+  .pf-avatar { width: 76px; height: 76px; }
+  .pf-avatar > span { font-size: 28px; width: calc(100% - 12px); height: calc(100% - 12px); }
+  .pf-stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.2rem), 1fr)); gap: 8px; }
+  .pf-stat { padding: var(--s3); }
+  .pf-stat .stat-cap { font-size: var(--fs-xs); }
+}
+@container (min-width: 520px) {
+  .pf-stepcards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 560px) {
   .pf-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -113,14 +224,18 @@
   .pf-time { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
   .pf-prayers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (min-width: 900px) {
+  .pf-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+  .pf-stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr)); }
+  .pf-hello h2 { font-size: 2.5rem; }
+}
 /* desktop: questions on the left, the speech on the right, sticky so it stays in view */
 @media (min-width: 1100px) {
   .pf-layout { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "main prev" "read prev" "data prev"; }
   .pf-main { grid-area: main; }
   .pf-data { grid-area: data; }
   .pf-read { grid-area: read; }
-  .pf-preview { grid-area: prev; }
-  .pf-preview { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; }
+  .pf-preview { grid-area: prev; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; }
 }
 
 /* ---- Speeches: "Make your own speech" card and the "My speech" section ---- */
@@ -131,10 +246,11 @@
 details.sec.me { box-shadow: var(--shadow-card), inset 0 0 0 2px var(--t3-bg); }
 .me-edit { margin: 0 0 var(--s3); }
 
-/* reading size: two controls and a live sample */
-.pf-read { display: grid; gap: var(--s3); }
-.pf-read .pf-size { display: grid; gap: var(--s2); }
-.pf-read .pf-size > span { font-weight: 600; }
-.pf-read .seg { flex-wrap: wrap; justify-self: start; }
-.pf-sample { padding: var(--s4); border-radius: var(--r2); background: var(--surface-2); display: grid; gap: var(--s2); }
-.pf-sample p { margin: 0; }
+/* ---- sidebar profile card: a thin violet ring around the initial shows the answered steps ---- */
+.pcard-avatar { position: relative; }
+.pcard-avatar::after {
+  content: ""; position: absolute; inset: -4px; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(var(--ring) calc(var(--pct, 0) * 1%), transparent 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+}

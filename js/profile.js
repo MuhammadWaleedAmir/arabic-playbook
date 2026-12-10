@@ -2,7 +2,7 @@
 // The speech itself is built by personal.js. Here: the form, the step flow, the preview,
 // backup buttons, and the "My speech" card at the top of Speeches.
 import { h } from "./dom.js";
-import { icon, ICON, head, speechSection } from "./views.js";
+import { icon, ICON, speechSection } from "./views.js";
 import { tappable } from "./dict.js";
 import { SIZES, getSize, setSize } from "./prefs.js";
 import {
@@ -14,6 +14,19 @@ const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const PRAYERS = [["fajr", "Fajr"], ["dhuhr", "Dhuhr"], ["asr", "Asr"], ["maghrib", "Maghrib"], ["isha", "Isha"]];
 const RULE = "It only uses words from your lessons. Names of people and places you type are allowed.";
+// small line icons used only on this page
+const SVG = {
+  work: "M4 8h16v11H4zM9 8V5h6v3M4 13h16",
+  sun: "M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z",
+  moon: "M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z",
+  text: "M4 7V5h10v2M9 5v14M7 19h4M14 12v-1h6v1M17 11v8M16 19h2",
+  lock: "M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3",
+  spark: "M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6",
+};
+// words that are the frame of a sentence; every other word in the speech came from an answer
+const FRAME = new Set(["w_ismi_my_name", "w_ana", "w_min", "w_askunu", "w_fi", "w_amalu", "w_mina", "w_ila", "w_as_saata", "w_as_saati",
+  "w_uhibbu", "w_amali", "w_astayqizu", "w_usalli", "w_ahyanan", "w_wa_ahyanan", "w_yawma", "w_al_jumuati", "w_al_jumuata", "w_bada_after",
+  "w_salati", "w_al_fajri_the_dawn", "w_anamu", "w_akulu", "w_abra", "w_al_intirniti", "w_al_yawmi", "w_wajbatayni"]);
 
 // ---------- small form parts ----------
 let uid = 0;
@@ -69,13 +82,13 @@ const YN = [["yes", "Yes"], ["no", "No"], ["", "Not set"]];
 
 // ---------- the steps ----------
 const STEPS = [
-  { id: "about", title: "About you", sub: "Your name and where you live.", body: () => [
+  { id: "about", title: "About you", sub: "Your name and where you live.", tint: "t1", icon: ICON.profile, body: () => [
     choice("gender", "You are", [["m", "A man"], ["f", "A woman"], ["", "Not set"]], "This changes some word endings, for example the job."),
     pair("name", "Your name", "(vowel marks are optional)", "(as you write it)"),
     pair("country", "Your country", ["(for example ", h("bdi", { lang: "ar" }, "باكستان"), ")"], ""),
     pair("city", "Your city", ["(for example ", h("bdi", { lang: "ar" }, "لاهور"), ")"], ""),
   ] },
-  { id: "work", title: "Work", sub: "What you do and when.", body: () => [
+  { id: "work", title: "Work", sub: "What you do and when.", tint: "t2", icon: SVG.work, body: () => [
     choice("job", "Your job", [...CHOICES.job.map((j) => [j.id, j.en[0].toUpperCase() + j.en.slice(1)]), ["", "Not set"]]),
     choice("online", "Do you work online?", YN),
     time("work_from", "You start work at"),
@@ -83,20 +96,20 @@ const STEPS = [
     choice("work_hours", "Hours of work in a day", [...CHOICES.work_hours.map((n) => [String(n), `${n} hours`]), ["", "Not set"]]),
     choice("likes_work", "Do you like your work?", YN),
   ] },
-  { id: "day", title: "Your day", sub: "When you wake up and what you eat.", body: () => [
+  { id: "day", title: "Your day", sub: "When you wake up and what you eat.", tint: "t4", icon: SVG.sun, body: () => [
     time("wake", "You wake up at"),
     choice("sleep_after_fajr", "Do you sleep after Fajr?", YN),
     choice("meals", "Do you eat two meals a day?", [["2", "Yes"], ["", "No or not set"]]),
     multi("foods", "Foods you eat (pick any)", CHOICES.foods.map((f) => [f.id, f.en[0].toUpperCase() + f.en.slice(1)])),
   ] },
-  { id: "prayer", title: "Prayer", sub: "Where you usually pray.", body: () => [
+  { id: "prayer", title: "Prayer", sub: "Where you usually pray.", tint: "t5", icon: SVG.moon, body: () => [
     h("fieldset", { class: "pf-group" },
       h("legend", {}, "Where do you pray?"),
       h("div", { class: "pf-prayers" }, PRAYERS.map(([k, t]) => select(`pr_${k}`, t,
         [["", "Not set"], ...CHOICES.places.map((p) => [p.id, p.id === "both" ? "Mosque or home" : p.en])])))),
     choice("pr_jumuah", "Jumuah (Friday prayer)", [["mosque", "In the mosque"], ["big", "In the big mosque"], ["", "Not set"]]),
   ] },
-  { id: "done", title: "Your speech", sub: "Read it out loud. You can change any answer.", body: () => [] },
+  { id: "done", title: "Your speech", sub: "Read it out loud. You can change any answer.", tint: "t3", icon: ICON.speech, body: () => [] },
 ];
 
 // ---------- form <-> profile ----------
@@ -139,34 +152,47 @@ function fillForm(form, p) {
   $$('input[name="foods"]', form).forEach((c) => { c.checked = (p.foods || []).includes(c.value); });
 }
 
-// how many of the 4 question steps have at least one answer (Home and the page head show it)
-export function answeredSteps(p = loadProfile()) {
+// which of the 4 question steps have at least one answer
+function stepsDone(p = loadProfile()) {
   const pr = p.prayers || {};
   return [
     p.gender || p.name || p.country || p.city,
     p.job || p.online != null || p.work_from || p.work_to || p.work_hours || p.likes_work != null,
     p.wake || p.sleep_after_fajr != null || p.meals || (p.foods || []).length,
     Object.keys(pr).length,
-  ].filter(Boolean).length;
+  ].map(Boolean);
 }
+// how many of the 4 question steps have an answer (Home and the page head show it)
+export const answeredSteps = (p = loadProfile()) => stepsDone(p).filter(Boolean).length;
+const initial = (p) => { const n = (p.name_en || "").trim(); return n ? [...n][0].toUpperCase() : "?"; };
 
 // builds the speech, or returns an error message instead of breaking the page
 function safeSpeech(p, data) {
   try { return { sp: buildSpeech(p, data) }; } catch (err) { console.warn(err); return { error: err.message }; }
 }
 
-// ---------- the preview list ----------
+// ---------- the live preview: words that came from your answers are coloured ----------
 function preview(box, data) {
-  const { sp, error } = safeSpeech(loadProfile(), data);
+  const p = loadProfile();
+  const { sp, error } = safeSpeech(p, data);
   const list = h("ol", { class: "pf-sents" });
-  if (sp) list.append(...sp.sentences.map((s) => h("li", {},
-    h("p", { class: "pf-en" }, s.en),
-    h("p", { class: "pf-arline", lang: "ar", dir: "rtl" }, tappable(s.ar, s.words, data.wordById)))));
+  if (sp) list.append(...sp.sentences.map((s, i) => {
+    const mine = i > 0 && i < sp.sentences.length - 1;   // the first and last lines are the same for everyone
+    const ar = tappable(s.ar, s.words, data.wordById);
+    if (mine) ar.forEach((n) => { if (n.dataset && !FRAME.has(n.dataset.w)) n.classList.add("pf-slot"); });
+    return h("li", { class: mine ? "is-mine" : "" },
+      h("p", { class: "pf-en" }, s.en),
+      h("p", { class: "pf-arline", lang: "ar", dir: "rtl" }, ar));
+  }));
+  const few = sp && sp.sentences.length <= 2;
   box.replaceChildren(
-    h("div", { class: "card-head" },
-      h("h3", {}, "Your speech, live"),
-      sp && h("span", { class: "level" }, `${sp.sentences.length} sentences · about ${sp.minutes} min`)),
-    h("p", { class: "card-sub" }, RULE),
+    h("div", { class: "pf-prev-head" },
+      h("span", { class: "tile t3", "aria-hidden": "true" }, icon(ICON.speech)),
+      h("div", { class: "pf-prev-title" },
+        h("h3", {}, "Your speech, live"),
+        sp && h("p", { class: "card-sub" }, h("strong", {}, sp.sentences.length), " sentences · about ", h("strong", {}, sp.minutes), " min"))),
+    h("p", { class: "pf-key" }, h("span", { class: "pf-swatch", "aria-hidden": "true" }), "Coloured words come from your answers. ", RULE),
+    ...(few ? [h("p", { class: "pf-empty" }, icon(SVG.spark), "Answer a step and watch your speech grow, one sentence at a time.")] : []),
     error ? h("p", { class: "pf-msg bad", role: "alert" }, "Sorry, the speech could not be built from these answers.") : list);
 }
 
@@ -175,49 +201,84 @@ export function renderProfile(root, data) {
   const form = h("form", { class: "pf-form", novalidate: true, "aria-describedby": "pf-privacy" });
   let step = 0;
 
-  // flow: dots, step title, the fields of every step (only one shows), and the buttons
-  const dots = h("ol", { class: "pf-dots", "aria-hidden": "true" }, STEPS.map((s) => h("li", {}, h("span", {}))));
+  // ---- header card: avatar with a progress ring, hello, three numbers ----
+  const avatar = h("span", { class: "pf-avatar", "aria-hidden": "true" }, h("span", {}, "?"));
+  const hello = h("h2", { id: "h-profile" }, "My profile");
+  const arName = h("p", { class: "pf-arname", lang: "ar", dir: "rtl" });
+  const line = h("p", { class: "lead pf-line" });
+  const statSent = h("p", { class: "stat-num" }, "0");
+  const statMin = h("p", { class: "stat-num" }, "0");
+  const ministat = (tint, path, num, cap) => h("div", { class: "pf-stat" },
+    h("span", { class: `tile ${tint}`, "aria-hidden": "true" }, icon(path)), num, h("p", { class: "stat-cap" }, cap));
+  const hero = h("header", { class: "card pf-hero" },
+    h("div", { class: "pf-me" }, avatar,
+      h("div", { class: "pf-hello" },
+        h("p", { class: "level kicker" }, icon(ICON.profile), "My profile · 4 steps"),
+        hello, arName),
+      line),
+    h("div", { class: "pf-stats" },
+      ministat("t1", ICON.check, h("p", { class: "stat-num", "data-opened": "profile" }, "0"), "of 4 steps answered"),
+      ministat("t3", ICON.speech, statSent, "sentences in your speech"),
+      ministat("t2", ICON.play, statMin, "minutes to say it")));
+
+  // ---- the questions: one step shows at a time ----
+  const dots = h("ol", { class: "pf-dots", "aria-hidden": "true" }, STEPS.map(() => h("li", {}, h("span", {}))));
   const counter = h("p", { class: "pf-count" });
   const title = h("h3", { class: "pf-title", tabindex: "-1" });
-  const sub = h("p", { class: "card-sub" });
+  const stepTile = h("span", { class: "tile pf-steptile", "aria-hidden": "true" });
+  const sub = h("p", { class: "card-sub pf-stepsub" });
   const panes = STEPS.map((s) => h("div", { class: "pf-pane", "data-step": s.id, hidden: true }, s.body()));
   const done = panes[panes.length - 1];
-  done.append(
-    h("p", { class: "pf-done" }, "Your answers are saved. Your speech is at the top of Speeches."),
-    h("div", { class: "pf-actions" },
-      h("button", { type: "button", class: "pill", "data-area": "speech" }, icon(ICON.speech), "Open in Speeches")));
+  done.append(h("div", { class: "pf-done" },
+    h("span", { class: "tile t5", "aria-hidden": "true" }, icon(ICON.check)),
+    h("div", {},
+      h("p", { class: "pf-done-title" }, "Your answers are saved"),
+      h("p", { class: "card-sub" }, "Your speech is at the top of Speeches. Read it out loud, one sentence at a time.")),
+    h("button", { type: "button", class: "pill", "data-area": "speech" }, icon(ICON.speech), "Open in Speeches")));
   form.append(...panes);
 
-  const back = h("button", { type: "button", class: "pill ghost", "data-step-go": "back" }, "Back");
-  const skip = h("button", { type: "button", class: "pill ghost", "data-step-go": "skip" }, "Skip");
-  const next = h("button", { type: "button", class: "pill", "data-step-go": "next" }, "Next");
+  const back = h("button", { type: "button", class: "pill ghost pf-back", "data-step-go": "back", "aria-label": "Back" }, icon("m15 6-6 6 6 6"), h("span", { class: "pf-back-text" }, "Back"));
+  const skip = h("button", { type: "button", class: "pill ghost pf-skip", "data-step-go": "skip" }, "Skip for now");
+  const next = h("button", { type: "button", class: "pill pf-next", "data-step-go": "next" }, h("span", {}, "Next"), icon(ICON.chev));
   const close = h("button", { type: "button", class: "icon-btn pf-close", "aria-label": "Close the questions" }, icon("M6 6l12 12M18 6 6 18"));
   const flow = h("section", { class: "card pf-flow", "aria-labelledby": "pf-flow-title", hidden: true },
-    h("div", { class: "pf-flow-head" },
-      h("div", { class: "pf-prog" }, dots, counter),
-      close),
     h("h2", { id: "pf-flow-title", class: "sr-only" }, "Questions"),
-    title, sub, form,
+    h("div", { class: "pf-flow-head" },
+      stepTile,
+      h("div", { class: "pf-flow-text" }, counter, title),
+      close),
+    h("div", { class: "pf-prog" }, dots),
+    sub, form,
     h("div", { class: "pf-nav" }, back, h("span", { class: "pf-gap" }), skip, next));
 
-  // intro card: shown while the flow is closed
+  // ---- intro card (shown while the questions are closed): four step cards and the start button ----
+  const stepCards = STEPS.slice(0, -1).map((s, i) => h("li", {},
+    h("button", { type: "button", class: "pf-stepcard", "data-tint": s.tint, "data-open-step": i },
+      h("span", { class: `tile ${s.tint}`, "aria-hidden": "true" }, icon(s.icon)),
+      h("span", { class: "pf-stepcard-text" },
+        h("span", { class: "pf-stepcard-title" }, s.title),
+        h("span", { class: "pf-stepcard-sub" }, s.sub)),
+      h("span", { class: "pf-state" }))));
   const start = h("button", { type: "button", class: "pill pf-start" }, icon(ICON.play, "fill-icon"), "Start the questions");
   const summary = h("p", { class: "card-sub pf-sum" });
   const intro = h("section", { class: "card pf-intro", "aria-labelledby": "pf-intro-title" },
-    h("h3", { id: "pf-intro-title" }, "Make a speech about you"),
-    h("p", { class: "pf-lead" }, "Answer a few short questions. The app writes a speech in Arabic about your day. Every question is optional, and you can skip any step."),
-    h("ul", { class: "pf-steps-list" }, STEPS.slice(0, -1).map((s) => h("li", {}, h("strong", {}, s.title), ` ${s.sub}`))),
-    summary, start);
+    h("div", { class: "pf-intro-head" },
+      h("h3", { id: "pf-intro-title" }, "Make a speech about you"),
+      h("p", { class: "card-sub" }, "Every question is optional. Skip any step. Tap a step to jump to it.")),
+    h("ol", { class: "pf-stepcards" }, stepCards),
+    h("div", { class: "pf-start-row" }, start, summary));
 
-  // preview of the speech (beside the form on desktop)
+  // ---- preview of the speech (beside the questions on desktop) ----
   const prev = h("section", { class: "card pf-preview", "aria-label": "Your speech preview", "aria-live": "off" });
 
-  // backup and privacy
+  // ---- backup and privacy ----
   const msg = h("p", { class: "pf-msg", role: "status" });
   const fileId = nextId("file");
   const fileIn = h("input", { type: "file", id: fileId, accept: ".json,application/json", class: "sr-only" });
   const backup = h("section", { class: "card pf-data", "aria-labelledby": "pf-data-title" },
-    h("h3", { id: "pf-data-title" }, "Your answers"),
+    h("div", { class: "pf-card-head" },
+      h("span", { class: "tile t2", "aria-hidden": "true" }, icon(SVG.lock)),
+      h("h3", { id: "pf-data-title" }, "Your answers")),
     h("p", { id: "pf-privacy", class: "card-sub" }, "Your answers stay only in this browser, on this device. Nothing is sent anywhere. Download a copy to move them to another phone or computer."),
     h("div", { class: "pf-actions" },
       h("button", { type: "button", class: "pill ghost", "data-pf": "download" }, icon("M12 4v11M7 10l5 5 5-5M5 20h14"), "Download profile"),
@@ -226,19 +287,21 @@ export function renderProfile(root, data) {
       h("button", { type: "button", class: "pill ghost danger", "data-pf": "clear" }, icon("M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"), "Clear answers")),
     msg);
 
-  // reading size: changes the whole app at once, the sample shows it live
-  const sizeRow = (kind, label) => {
+  // ---- reading size: changes the whole app at once, the sample shows it live ----
+  const sizeRow = (kind, label, hint) => {
     const seg = h("div", { class: "seg", role: "group", "aria-label": label },
       ...SIZES[kind].map(([t, v]) => h("button", { type: "button", "data-size": `${kind}:${v}`, "aria-pressed": String(getSize(kind) === v) }, t)));
-    return h("div", { class: "pf-size" }, h("span", {}, label), seg);
+    return h("div", { class: "pf-size" }, h("span", { class: "pf-size-label" }, h("span", { class: "pf-glyph", "aria-hidden": "true", lang: kind === "ar" ? "ar" : null }, hint), label), seg);
   };
   const reading = h("section", { class: "card pf-read", "aria-labelledby": "pf-read-title" },
-    h("h3", { id: "pf-read-title" }, "Reading size"),
-    h("p", { class: "card-sub" }, "Pick a size that is easy on your eyes. It changes the whole app, and the sample below changes with it."),
-    sizeRow("ar", "Arabic size"), sizeRow("ui", "Text size"),
+    h("div", { class: "pf-card-head" },
+      h("span", { class: "tile t4", "aria-hidden": "true" }, icon(SVG.text)),
+      h("h3", { id: "pf-read-title" }, "Reading size")),
+    h("p", { class: "card-sub" }, "Pick a size that is easy on your eyes. It changes the whole app, and the sample changes with it."),
     h("div", { class: "pf-sample" },
       h("p", { class: "arabic-answer", lang: "ar", dir: "rtl" }, "السَّلَامُ عَلَيْكُمْ. أَهْلًا وَسَهْلًا."),
-      h("p", {}, "Peace be upon you. Welcome.")));
+      h("p", {}, "Peace be upon you. Welcome.")),
+    sizeRow("ar", "Arabic size", "ع"), sizeRow("ui", "Text size", "Aa"));
   reading.addEventListener("click", (e) => {
     const b = e.target.closest("[data-size]");
     if (!b) return;
@@ -248,23 +311,28 @@ export function renderProfile(root, data) {
   });
 
   const layout = h("div", { class: "pf-layout" }, h("div", { class: "pf-main" }, intro, flow), prev, reading, backup);
-  root.append(
-    head("profile", 4, "steps", "My profile", "A few questions about your life. Your answers turn into your own speech, with words from the lessons only.", "answered"),
-    layout);
+  root.append(hero, layout);
 
   // ---- flow control ----
   function show(i, focus = true) {
     step = Math.max(0, Math.min(STEPS.length - 1, i));
+    const s = STEPS[step];
     panes.forEach((p, j) => { p.hidden = j !== step; });
     $$("li", dots).forEach((d, j) => { d.className = j < step ? "past" : j === step ? "now" : ""; });
     counter.textContent = `Step ${step + 1} of ${STEPS.length}`;
-    title.textContent = STEPS[step].title;
-    sub.textContent = STEPS[step].sub;
+    title.textContent = s.title;
+    sub.textContent = s.sub;
+    stepTile.className = `tile pf-steptile ${s.tint}`;
+    stepTile.replaceChildren(icon(s.icon));
+    flow.dataset.tint = s.tint;
     back.disabled = step === 0;
     const last = step === STEPS.length - 1;
     skip.hidden = last;
-    next.textContent = last ? "Done" : "Next";
+    next.firstChild.textContent = last ? "Done" : "Next";
     layout.classList.toggle("at-end", last);
+    // a soft slide in for the new step (switched off by prefers-reduced-motion in app.css)
+    const pane = panes[step];
+    pane.classList.remove("pf-enter"); void pane.offsetWidth; pane.classList.add("pf-enter");
     if (focus) title.focus({ preventScroll: true });
     if (focus) flow.scrollIntoView({ block: "nearest" });
   }
@@ -281,6 +349,10 @@ export function renderProfile(root, data) {
     start.focus({ preventScroll: true });
   }
   start.addEventListener("click", () => openFlow(0));
+  intro.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-open-step]");
+    if (b) openFlow(Number(b.dataset.openStep));
+  });
   close.addEventListener("click", closeFlow);
   flow.addEventListener("keydown", (e) => {
     if (e.key === "Escape") { e.preventDefault(); closeFlow(); }
@@ -302,8 +374,25 @@ export function renderProfile(root, data) {
 
   function refresh() {
     const p = loadProfile();
-    const n = answeredSteps(p);
-    summary.textContent = hasProfile(p) ? `You answered ${n} of 4 steps. Change them any time.` : "";
+    const doneList = stepsDone(p);
+    const n = doneList.filter(Boolean).length;
+    const name = (p.name_en || "").trim();
+    avatar.style.setProperty("--pct", n * 25);
+    avatar.firstChild.textContent = initial(p);
+    hello.textContent = name ? `Salam, ${name}` : "My profile";
+    arName.textContent = p.name || "";
+    line.textContent = n === 4 ? "All four steps answered. Your speech is ready at the top of Speeches."
+      : n ? `Good start. Answer ${4 - n} more step${4 - n > 1 ? "s" : ""} to make your speech longer.`
+      : "Answer a few short questions. The app writes a speech in Arabic about your day, with words from the lessons only.";
+    const { sp } = safeSpeech(p, data);
+    statSent.textContent = sp ? sp.sentences.length : 0;
+    statMin.textContent = sp ? sp.minutes : 0;
+    $$(".pf-stepcard", intro).forEach((b, i) => {
+      b.classList.toggle("is-done", doneList[i]);
+      $(".pf-state", b).replaceChildren(doneList[i] ? icon(ICON.check) : h("span", { class: "pf-dot" }),
+        h("span", { class: "sr-only" }, doneList[i] ? "answered" : "not answered yet"));
+    });
+    summary.textContent = hasProfile(p) ? `You answered ${n} of 4 steps. Change them any time.` : "About 2 minutes. Nothing leaves your device.";
     start.lastChild.textContent = hasProfile(p) ? "Change my answers" : "Start the questions";
     $$('[data-opened="profile"]').forEach((el) => { el.textContent = n; });
     preview(prev, data);
@@ -388,7 +477,9 @@ export function setupProfileCard() {
     const p = loadProfile();
     const name = (p.name_en || "").trim();
     const n = answeredSteps(p);
-    $(".pcard-avatar", card).textContent = name ? [...name][0].toUpperCase() : "?";
+    const av = $(".pcard-avatar", card);
+    av.textContent = initial(p);
+    av.style.setProperty("--pct", n * 25);   // a thin ring around the initial shows how far you are
     $(".pcard-name", card).textContent = name || "Your profile";
     $(".pcard-sub", card).textContent = n ? `${n} of 4 steps done` : "Set up your speech";
   };
